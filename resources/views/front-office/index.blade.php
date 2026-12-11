@@ -257,11 +257,11 @@
                                         default => 'bg-slate-100 border-slate-300 text-slate-700',
                                     };
                                 @endphp
-                                <div class="p-4 rounded-2xl border {{ $cardStyle }} flex flex-col justify-between space-y-3">
+                                <div id="room-card-{{ $room->id }}" class="p-4 rounded-2xl border {{ $cardStyle }} flex flex-col justify-between space-y-3 transition-colors duration-200">
                                     <div>
                                         <div class="flex items-center justify-between">
                                             <span class="text-xl font-bold">{{ $room->room_number }}</span>
-                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/80 shadow-xs">
+                                            <span id="room-badge-{{ $room->id }}" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/80 shadow-xs">
                                                 {{ str_replace('_', ' ', $room->status) }}
                                             </span>
                                         </div>
@@ -276,20 +276,10 @@
                                     @else
                                         <div class="pt-2 border-t border-black/10 flex items-center justify-between gap-1">
                                             <span class="text-[11px] opacity-60">Housekeeping:</span>
-                                            <form action="{{ route('fo.rooms.status', $room) }}" method="POST" class="flex gap-1">
-                                                @csrf
-                                                @method('PATCH')
-                                                @if($room->status !== 'vacant_clean')
-                                                    <button type="submit" name="status" value="vacant_clean" class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800">
-                                                        Set Clean
-                                                    </button>
-                                                @endif
-                                                @if($room->status !== 'out_of_order')
-                                                    <button type="submit" name="status" value="out_of_order" class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-slate-600 text-white hover:bg-slate-700">
-                                                        OOO
-                                                    </button>
-                                                @endif
-                                            </form>
+                                            <div class="flex gap-1" data-room-actions="{{ $room->id }}">
+        <button type="button" onclick="instantRoomStatus({{ $room->id }}, '{{ route('fo.rooms.status', $room) }}', 'vacant_clean')" class="{{ $room->status === 'vacant_clean' ? 'hidden' : '' }} btn-set-clean text-[10px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 active:scale-95 transition">Set Clean</button>
+        <button type="button" onclick="instantRoomStatus({{ $room->id }}, '{{ route('fo.rooms.status', $room) }}', 'out_of_order')" class="{{ $room->status === 'out_of_order' ? 'hidden' : '' }} btn-set-ooo text-[10px] font-semibold px-2.5 py-1 rounded-lg bg-slate-600 text-white hover:bg-slate-700 active:scale-95 transition">OOO</button>
+    </div>
                                         </div>
                                     @endif
                                 </div>
@@ -320,39 +310,75 @@
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">No. Telepon / WhatsApp</label>
                                 <input type="text" name="phone" placeholder="0812xxxxxxxx" class="w-full rounded-xl border-slate-300 border px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                             </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tipe Pemesanan (Booking Source)</label>
-                                <select name="booking_source" class="w-full rounded-xl border-slate-300 border px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
-                                    <option value="walk_in">Walk-In (Datang Langsung)</option>
-                                    <option value="individual">Individual Reservation</option>
-                                    <option value="group">Group / Rombongan</option>
-                                    <option value="ota">OTA / Travel Agent</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama OTA / Group (Opsional)</label>
-                                <input type="text" name="ota_or_group_name" placeholder="Contoh: Traveloka / Diklat Pemda" class="w-full rounded-xl border-slate-300 border px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Kamar (Vacant Clean) *</label>
-                                <select id="res-room-select" name="room_id" onchange="updateRatePreview()" required class="w-full rounded-xl border-slate-300 border px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
-                                    @foreach($vacantCleanRooms as $room)
-                                        <option value="{{ $room->id }}" data-rate="{{ $room->roomType->base_rate }}">
-                                            Kamar {{ $room->room_number }} — {{ $room->roomType->name }} (Base Rp {{ number_format($room->roomType->base_rate, 0, ',', '.') }})
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Room Rate Plan (Meal Plan) *</label>
-                                <select id="res-plan-select" name="rate_plan" onchange="updateRatePreview()" required class="w-full rounded-xl border-emerald-400 bg-emerald-50/40 border px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-emerald-600 focus:outline-none">
-                                    <option value="RB" data-supp="100000" selected>RB — Room & Breakfast (+Rp 100.000/mlm)</option>
-                                    <option value="RO" data-supp="0">RO — Room Only / Kamar Saja (+Rp 0)</option>
-                                    <option value="HB" data-supp="225000">HB — Half Board: Sarapan + Dinner (+Rp 225.000/mlm)</option>
-                                    <option value="FB" data-supp="350000">FB — Full Board: 3x Makan (+Rp 350.000/mlm)</option>
-                                </select>
-                                <p id="rate-preview-text" class="text-[11px] font-semibold text-emerald-700 mt-1"></p>
-                            </div>
+                            <div class="md:col-span-2">
+    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tipe Pemesanan (Booking Source) *</label>
+    <input type="hidden" name="booking_source" id="input-booking-source" value="walk_in">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" onclick="selectBookingSource('walk_in', this)" class="bs-card text-left p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 transition">
+            <div class="text-xs font-bold text-emerald-950">Walk-In</div>
+            <div class="text-[10px] text-emerald-700">Datang Langsung</div>
+        </button>
+        <button type="button" onclick="selectBookingSource('individual', this)" class="bs-card text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition">
+            <div class="text-xs font-bold text-slate-800">Individual</div>
+            <div class="text-[10px] text-slate-500">Reservasi Pribadi</div>
+        </button>
+        <button type="button" onclick="selectBookingSource('group', this)" class="bs-card text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition">
+            <div class="text-xs font-bold text-slate-800">Group</div>
+            <div class="text-[10px] text-slate-500">Rombongan / Instansi</div>
+        </button>
+        <button type="button" onclick="selectBookingSource('ota', this)" class="bs-card text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition">
+            <div class="text-xs font-bold text-slate-800">OTA / Agent</div>
+            <div class="text-[10px] text-slate-500">Traveloka / Tiket</div>
+        </button>
+    </div>
+</div>
+<div class="md:col-span-2">
+    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama OTA / Group (Opsional)</label>
+    <input type="text" name="ota_or_group_name" placeholder="Contoh: Traveloka / Diklat Pemda" class="w-full rounded-xl border-slate-300 border px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+</div>
+<div class="md:col-span-2">
+    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih Kamar (Vacant Clean) *</label>
+    @php $firstRoom = $vacantCleanRooms->first(); @endphp
+    <input type="hidden" name="room_id" id="res-room-input" value="{{ $firstRoom?->id }}" data-rate="{{ $firstRoom?->roomType->base_rate ?? 0 }}" required>
+    <button type="button" onclick="document.getElementById('room-picker-menu').classList.toggle('hidden')" class="w-full flex items-center justify-between rounded-xl border border-slate-300 bg-white hover:border-emerald-500 px-3.5 py-2.5 text-left transition">
+        <div>
+            <div id="room-picker-title" class="text-sm font-bold text-slate-900">{{ $firstRoom ? "Kamar {$firstRoom->room_number} - {$firstRoom->roomType->name}" : "Tidak ada kamar Vacant Clean" }}</div>
+            <div id="room-picker-sub" class="text-xs text-emerald-700 font-medium">{{ $firstRoom ? "Base Rate: Rp " . number_format($firstRoom->roomType->base_rate, 0, ",", ".") . " / malam" : "Set clean kamar di Visual Room Rack" }}</div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-semibold">Pilih Kamar</span>
+    </button>
+    <div id="room-picker-menu" class="hidden mt-1.5 max-h-60 overflow-y-auto rounded-2xl border border-emerald-200 bg-white shadow-xl divide-y divide-slate-100">
+        @foreach($vacantCleanRooms as $room)
+            <button type="button" onclick="pickRoom('{{ $room->id }}', '{{ $room->room_number }}', '{{ $room->roomType->name }}', {{ $room->roomType->base_rate }})" class="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-emerald-50 transition">
+                <div><span class="font-bold text-sm text-slate-900">Kamar {{ $room->room_number }}</span><span class="text-xs text-slate-600 ml-1.5">&bull; {{ $room->roomType->name }}</span></div>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Rp {{ number_format($room->roomType->base_rate, 0, ",", ".") }}</span>
+            </button>
+        @endforeach
+    </div>
+</div>
+<div class="md:col-span-2">
+    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Room Rate Plan (Meal Plan) *</label>
+    <input type="hidden" name="rate_plan" id="res-plan-input" value="RB" data-supp="100000">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <button type="button" onclick="selectRatePlan('RB', 100000, this)" class="rp-card text-left p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-emerald-900">RB &bull; Breakfast</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900">+100rb</span></div>
+            <div class="text-[11px] text-slate-600 mt-1">Kamar + Sarapan Pagi</div>
+        </button>
+        <button type="button" onclick="selectRatePlan('RO', 0, this)" class="rp-card text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-800">RO &bull; Room Only</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">+Rp 0</span></div>
+            <div class="text-[11px] text-slate-500 mt-1">Kamar Saja Tanpa Makan</div>
+        </button>
+        <button type="button" onclick="selectRatePlan('HB', 225000, this)" class="rp-card text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-800">HB &bull; Half Board</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">+225rb</span></div>
+            <div class="text-[11px] text-slate-500 mt-1">Sarapan + Dinner</div>
+        </button>
+        <button type="button" onclick="selectRatePlan('FB', 350000, this)" class="rp-card text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-800">FB &bull; Full Board</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">+350rb</span></div>
+            <div class="text-[11px] text-slate-500 mt-1">Sarapan + Lunch + Dinner</div>
+        </button>
+    </div>
+    <div id="rate-preview-text" class="mt-2 px-3 py-2 rounded-xl bg-emerald-900 text-emerald-50 text-xs font-semibold flex items-center justify-between"></div>
+</div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Check-In *</label>
                                 <input type="date" name="check_in_date" value="{{ date('Y-m-d') }}" required class="w-full rounded-xl border-slate-300 border px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
@@ -685,6 +711,122 @@
             out.textContent = 'Total Rate: Rp ' + total.toLocaleString('id-ID') + ' / malam (incl. meal plan)';
         }
         document.addEventListener('DOMContentLoaded', updateRatePreview);
-    </script>
+    function selectBookingSource(val, btn) {
+    document.getElementById("input-booking-source").value = val;
+    document.querySelectorAll(".bs-card").forEach(el => {
+        el.className = "bs-card text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition";
+    });
+    btn.className = "bs-card text-left p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 transition";
+}
+function pickRoom(id, num, type, rate) {
+    const i = document.getElementById("res-room-input");
+    i.value = id;
+    i.dataset.rate = rate;
+    document.getElementById("room-picker-title").textContent = "Kamar " + num + " - " + type;
+    document.getElementById("room-picker-sub").textContent = "Base Rate: Rp " + Number(rate).toLocaleString("id-ID") + " / malam";
+    document.getElementById("room-picker-menu").classList.add("hidden");
+    updateRatePreview();
+}
+function selectRatePlan(code, supp, btn) {
+    const i = document.getElementById("res-plan-input");
+    i.value = code;
+    i.dataset.supp = supp;
+    document.querySelectorAll(".rp-card").forEach(el => {
+        el.className = "rp-card text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition";
+    });
+    btn.className = "rp-card text-left p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 transition";
+    updateRatePreview();
+}
+function updateRatePreview() {
+    const r = document.getElementById("res-room-input"), p = document.getElementById("res-plan-input"), o = document.getElementById("rate-preview-text");
+    if (!r || !p || !o) return;
+    const t = parseFloat(r.dataset.rate || 0) + parseFloat(p.dataset.supp || 0);
+    o.innerHTML = "<span>Estimasi Tarif Kamar (" + p.value + "):</span><span>Rp " + t.toLocaleString("id-ID") + " / malam</span>";
+}
+async function instantRoomStatus(id, url, st) {
+    const c = document.getElementById("room-card-" + id), b = document.getElementById("room-badge-" + id), a = document.querySelector("[data-room-actions=\"" + id + "\"]");
+    if (c && b) {
+        if (st === "vacant_clean") {
+            c.className = "p-4 rounded-2xl border bg-emerald-50/80 border-emerald-300 text-emerald-950 flex flex-col justify-between space-y-3 transition-colors duration-200";
+            b.textContent = "VACANT CLEAN";
+            a?.querySelector(".btn-set-clean")?.classList.add("hidden");
+            a?.querySelector(".btn-set-ooo")?.classList.remove("hidden");
+        } else {
+            c.className = "p-4 rounded-2xl border bg-slate-100 border-slate-300 text-slate-700 flex flex-col justify-between space-y-3 transition-colors duration-200";
+            b.textContent = "OUT OF ORDER";
+            a?.querySelector(".btn-set-ooo")?.classList.add("hidden");
+            a?.querySelector(".btn-set-clean")?.classList.remove("hidden");
+        }
+    }
+    await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "X-CSRF-TOKEN": "{{ csrf_token() }}"
+        },
+        body: JSON.stringify({ _method: "PATCH", status: st })
+    });
+}
+document.addEventListener("DOMContentLoaded", updateRatePreview);
+function selectBookingSource(val, btn) {
+    document.getElementById("input-booking-source").value = val;
+    document.querySelectorAll(".bs-card").forEach(el => {
+        el.className = "bs-card text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition";
+    });
+    btn.className = "bs-card text-left p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 transition";
+}
+function pickRoom(id, num, type, rate) {
+    const i = document.getElementById("res-room-input");
+    i.value = id;
+    i.dataset.rate = rate;
+    document.getElementById("room-picker-title").textContent = "Kamar " + num + " - " + type;
+    document.getElementById("room-picker-sub").textContent = "Base Rate: Rp " + Number(rate).toLocaleString("id-ID") + " / malam";
+    document.getElementById("room-picker-menu").classList.add("hidden");
+    updateRatePreview();
+}
+function selectRatePlan(code, supp, btn) {
+    const i = document.getElementById("res-plan-input");
+    i.value = code;
+    i.dataset.supp = supp;
+    document.querySelectorAll(".rp-card").forEach(el => {
+        el.className = "rp-card text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition";
+    });
+    btn.className = "rp-card text-left p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 transition";
+    updateRatePreview();
+}
+function updateRatePreview() {
+    const r = document.getElementById("res-room-input"), p = document.getElementById("res-plan-input"), o = document.getElementById("rate-preview-text");
+    if (!r || !p || !o) return;
+    const t = parseFloat(r.dataset.rate || 0) + parseFloat(p.dataset.supp || 0);
+    o.innerHTML = "<span>Estimasi Tarif Kamar (" + p.value + "):</span><span>Rp " + t.toLocaleString("id-ID") + " / malam</span>";
+}
+async function instantRoomStatus(id, url, st) {
+    const c = document.getElementById("room-card-" + id), b = document.getElementById("room-badge-" + id), a = document.querySelector("[data-room-actions=\"" + id + "\"]");
+    if (c && b) {
+        if (st === "vacant_clean") {
+            c.className = "p-4 rounded-2xl border bg-emerald-50/80 border-emerald-300 text-emerald-950 flex flex-col justify-between space-y-3 transition-colors duration-200";
+            b.textContent = "VACANT CLEAN";
+            a?.querySelector(".btn-set-clean")?.classList.add("hidden");
+            a?.querySelector(".btn-set-ooo")?.classList.remove("hidden");
+        } else {
+            c.className = "p-4 rounded-2xl border bg-slate-100 border-slate-300 text-slate-700 flex flex-col justify-between space-y-3 transition-colors duration-200";
+            b.textContent = "OUT OF ORDER";
+            a?.querySelector(".btn-set-ooo")?.classList.add("hidden");
+            a?.querySelector(".btn-set-clean")?.classList.remove("hidden");
+        }
+    }
+    await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "X-CSRF-TOKEN": "{{ csrf_token() }}"
+        },
+        body: JSON.stringify({ _method: "PATCH", status: st })
+    });
+}
+document.addEventListener("DOMContentLoaded", updateRatePreview);
+</script>
 </body>
 </html>

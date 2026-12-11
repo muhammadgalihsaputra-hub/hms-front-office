@@ -280,7 +280,7 @@ class FrontOfficeController extends Controller
 
         $room->update(['status' => $validated['status']]);
 
-        return back()->with('success', "Status kamar {$room->room_number} diubah menjadi " . strtoupper(str_replace('_', ' ', $validated['status'])) . ".");
+        if ($request->expectsJson()) { return response()->json(['ok' => true, 'status' => $validated['status']]); } if ($request->expectsJson()) { return response()->json(['ok' => true, 'status' => $validated['status']]); } return back()->with('success', "Status kamar {$room->room_number} diubah menjadi " . strtoupper(str_replace('_', ' ', $validated['status'])) . ".");
     }
 
     public function resetSandbox()
