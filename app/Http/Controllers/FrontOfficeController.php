@@ -93,6 +93,7 @@ class FrontOfficeController extends Controller
             'preferences' => 'nullable|string',
             'room_id' => 'required|exists:rooms,id',
             'booking_source' => 'required|in:walk_in,individual,group,ota',
+            'rate_plan' => 'required|in:RO,RB,HB,FB',
             'ota_or_group_name' => 'nullable|string|max:100',
             'check_in_date' => 'required|date',
             'check_out_date' => 'required|date|after:check_in_date',

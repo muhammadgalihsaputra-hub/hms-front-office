@@ -193,7 +193,7 @@
                                                 Kamar {{ $res->room->room_number }} — {{ $res->guest->full_name }}
                                             </div>
                                             <div class="text-xs text-slate-500">
-                                                {{ $res->booking_code }} • {{ $res->check_in_date }} s/d {{ $res->check_out_date }}
+                                                {{ $res->booking_code }} • <span class="font-semibold text-emerald-700">{{ $res->rate_plan_label }}</span> • {{ $res->check_in_date }} s/d {{ $res->check_out_date }}
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-2">
@@ -664,6 +664,17 @@
                 document.getElementById('sidebar').classList.add('is-minimized');
             }
         });
+            function updateRatePreview() {
+            const roomSel = document.getElementById('res-room-select');
+            const planSel = document.getElementById('res-plan-select');
+            const out = document.getElementById('rate-preview-text');
+            if (!roomSel || !planSel || !out || roomSel.selectedIndex < 0) return;
+            const baseRate = parseFloat(roomSel.options[roomSel.selectedIndex].dataset.rate || 0);
+            const supp = parseFloat(planSel.options[planSel.selectedIndex].dataset.supp || 0);
+            const total = baseRate + supp;
+            out.textContent = 'Total Rate: Rp ' + total.toLocaleString('id-ID') + ' / malam (incl. meal plan)';
+        }
+        document.addEventListener('DOMContentLoaded', updateRatePreview);
     </script>
 </body>
 </html>
