@@ -862,6 +862,30 @@ function showInstantToast(msg, isError = false) {
     clearTimeout(window._toastTimer);
     window._toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 3200);
 }
+async function refreshAppView(targetTab) {
+    const freshRes = await fetch(window.location.pathname + '?_t=' + Date.now(), {
+        cache: 'no-store',
+        headers: { 'Cache-Control': 'no-cache' }
+    });
+    const freshHtml = await freshRes.text();
+    const doc = new DOMParser().parseFromString(freshHtml, 'text/html');
+
+    const newMain = doc.querySelector('main');
+    const curMain = document.querySelector('main');
+    if (newMain && curMain) {
+        curMain.innerHTML = newMain.innerHTML;
+    }
+
+    const newAside = doc.querySelector('aside');
+    const curAside = document.querySelector('aside');
+    if (newAside && curAside) {
+        curAside.innerHTML = newAside.innerHTML;
+    }
+
+    if (typeof switchTab === 'function') switchTab(targetTab);
+    if (typeof updateRatePreview === 'function') updateRatePreview();
+}
+
 document.addEventListener('submit', async function(e) {
     const form = e.target;
     if (!form || form.method.toUpperCase() !== 'POST') return;
@@ -871,11 +895,21 @@ document.addEventListener('submit', async function(e) {
     const origText = submitter ? submitter.innerHTML : '';
     if (submitter) {
         submitter.disabled = true;
-        submitter.innerHTML = 'Memproses...';
+        submitter.innerHTML = 'Menyimpan...';
     }
 
     const activePanel = document.querySelector('.tab-panel:not(.hidden)');
-    const activeTabName = activePanel ? activePanel.id.replace('tab-', '') : 'dashboard';
+    let targetTab = activePanel ? activePanel.id.replace('tab-', '') : 'dashboard';
+
+    if (submitter && submitter.value === 'checkin_now') {
+        targetTab = 'in-house';
+    } else if (submitter && submitter.value === 'reserve') {
+        targetTab = 'dashboard';
+    } else if (form.action.includes('/checkin')) {
+        targetTab = 'in-house';
+    } else if (form.action.includes('/checkout')) {
+        targetTab = 'room-rack';
+    }
 
     try {
         const fd = new FormData(form);
@@ -887,22 +921,13 @@ document.addEventListener('submit', async function(e) {
             body: fd,
             headers: { 'X-Requested-With': 'XMLHttpRequest' }
         });
-        const html = await res.text();
         if (!res.ok) {
             showInstantToast('Gagal menyimpan data. Periksa kembali input Anda.', true);
             if (submitter) { submitter.disabled = false; submitter.innerHTML = origText; }
             return;
         }
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        const newMain = doc.querySelector('main');
-        const curMain = document.querySelector('main');
-        if (newMain && curMain) {
-            curMain.innerHTML = newMain.innerHTML;
-            if (typeof switchTab === 'function') switchTab(activeTabName);
-            if (typeof updateRatePreview === 'function') updateRatePreview();
-        }
-        const flashText = doc.querySelector('.bg-emerald-50.border-emerald-300')?.textContent?.trim() || 'Berhasil disimpan!';
-        showInstantToast('✓ ' + flashText);
+        await refreshAppView(targetTab);
+        showInstantToast('✓ Data tersimpan & tampilan diperbarui otomatis!');
     } catch (err) {
         showInstantToast('Terjadi gangguan koneksi.', true);
         if (submitter) { submitter.disabled = false; submitter.innerHTML = origText; }
