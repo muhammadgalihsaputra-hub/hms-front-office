@@ -124,24 +124,30 @@ class FrontOfficeController extends Controller
                 1,
                 Carbon::parse($validated['check_in_date'])->diffInDays(Carbon::parse($validated['check_out_date']))
             );
-            $rate = $room->roomType->base_rate;
+            $planCode = $validated['rate_plan'];
+            $supplement = Reservation::RATE_PLANS[$planCode]['supplement'] ?? 0;
+            $rate = $room->roomType->base_rate + $supplement;
 
             $reservation = Reservation::create([
                 'booking_code' => 'HMS-' . strtoupper(Str::random(6)),
                 'guest_id' => $guest->id,
                 'room_id' => $room->id,
                 'booking_source' => $validated['booking_source'],
+                'rate_plan' => $planCode,
+                'rate_plan' => $planCode,
                 'ota_or_group_name' => $validated['ota_or_group_name'],
                 'check_in_date' => $validated['check_in_date'],
                 'check_out_date' => $validated['check_out_date'],
                 'room_rate' => $rate,
+                'meal_supplement' => $supplement,
+                'meal_supplement' => $supplement,
                 'status' => $isCheckInNow ? 'checked_in' : 'reserved',
                 'checked_in_at' => $isCheckInNow ? now() : null,
             ]);
 
             FolioItem::create([
                 'reservation_id' => $reservation->id,
-                'description' => "Room Charge ({$nights} malam @ Rp " . number_format($rate, 0, ',', '.') . ")",
+                'description' => "Room Charge [{$planCode}] ({$nights} malam @ Rp " . number_format($rate, 0, ',', '.') . ")",
                 'type' => 'charge',
                 'amount' => $nights * $rate,
             ]);

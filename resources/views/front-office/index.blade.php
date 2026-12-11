@@ -335,13 +335,23 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Kamar (Vacant Clean) *</label>
-                                <select name="room_id" required class="w-full rounded-xl border-slate-300 border px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                <select id="res-room-select" name="room_id" onchange="updateRatePreview()" required class="w-full rounded-xl border-slate-300 border px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                                     @foreach($vacantCleanRooms as $room)
-                                        <option value="{{ $room->id }}">
-                                            Kamar {{ $room->room_number }} — {{ $room->roomType->name }} (Rp {{ number_format($room->roomType->base_rate, 0, ',', '.') }})
+                                        <option value="{{ $room->id }}" data-rate="{{ $room->roomType->base_rate }}">
+                                            Kamar {{ $room->room_number }} — {{ $room->roomType->name }} (Base Rp {{ number_format($room->roomType->base_rate, 0, ',', '.') }})
                                         </option>
                                     @endforeach
                                 </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Room Rate Plan (Meal Plan) *</label>
+                                <select id="res-plan-select" name="rate_plan" onchange="updateRatePreview()" required class="w-full rounded-xl border-emerald-400 bg-emerald-50/40 border px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                                    <option value="RB" data-supp="100000" selected>RB — Room & Breakfast (+Rp 100.000/mlm)</option>
+                                    <option value="RO" data-supp="0">RO — Room Only / Kamar Saja (+Rp 0)</option>
+                                    <option value="HB" data-supp="225000">HB — Half Board: Sarapan + Dinner (+Rp 225.000/mlm)</option>
+                                    <option value="FB" data-supp="350000">FB — Full Board: 3x Makan (+Rp 350.000/mlm)</option>
+                                </select>
+                                <p id="rate-preview-text" class="text-[11px] font-semibold text-emerald-700 mt-1"></p>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Check-In *</label>
