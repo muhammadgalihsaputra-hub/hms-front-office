@@ -22,8 +22,39 @@
             #sidebar.is-minimized .reset-btn-text { display: none; }
         }
     </style>
+<style>
+@keyframes hmsPulseGlow {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.35)); }
+    50% { transform: scale(1.07); filter: drop-shadow(0 0 20px rgba(234, 179, 8, 0.75)); }
+}
+@keyframes hmsSpinRing {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.hms-logo-pulse {
+    animation: hmsPulseGlow 1.5s ease-in-out infinite;
+}
+.hms-gold-ring {
+    border: 3px solid rgba(234, 179, 8, 0.2);
+    border-top-color: #eab308;
+    border-right-color: #10b981;
+    animation: hmsSpinRing 0.9s linear infinite;
+}
+</style>
 </head>
 <body class="bg-stone-100 text-slate-800 antialiased">
+<div id="hms-global-loader" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm transition-opacity duration-200">
+    <div class="bg-white/95 border border-amber-200/80 rounded-3xl px-8 py-6 shadow-2xl flex flex-col items-center space-y-3 max-w-xs mx-4 text-center">
+        <div class="relative w-24 h-24 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full hms-gold-ring"></div>
+            <img src="/images/logo-hms.png" alt="HMS Logo" class="w-16 h-16 object-contain hms-logo-pulse">
+        </div>
+        <div>
+            <div id="hms-loader-title" class="text-sm font-extrabold text-slate-900 tracking-wide">Memproses Data...</div>
+            <div class="text-[11px] font-medium text-amber-700 mt-0.5">Integrity &bull; Character &bull; Brilliance</div>
+        </div>
+    </div>
+</div>
 
     {{-- Overlay Gelap untuk Mobile saat Sidebar Terbuka --}}
     <div id="mobileOverlay" onclick="handleSidebarToggle()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
@@ -849,6 +880,20 @@ function pickMoveRoom(btn, id, num) {
     box.querySelector('.move-room-label').textContent = 'Pindah ke ' + num;
     btn.parentElement.classList.add('hidden');
 }
+function toggleHmsLoader(show, title = 'Memproses Data...') {
+    const loader = document.getElementById('hms-global-loader');
+    const titleEl = document.getElementById('hms-loader-title');
+    if (!loader) return;
+    if (titleEl) titleEl.textContent = title;
+    if (show) {
+        loader.classList.remove('hidden');
+        loader.classList.add('flex');
+    } else {
+        loader.classList.add('hidden');
+        loader.classList.remove('flex');
+    }
+}
+
 function showInstantToast(msg, isError = false) {
     let t = document.getElementById('hms-instant-toast');
     if (!t) {
@@ -856,12 +901,13 @@ function showInstantToast(msg, isError = false) {
         t.id = 'hms-instant-toast';
         document.body.appendChild(t);
     }
-    t.className = 'fixed bottom-5 right-5 left-5 sm:left-auto z-50 px-4 py-3 rounded-2xl shadow-xl text-xs font-bold text-white transition-all duration-300 ' + (isError ? 'bg-rose-600' : 'bg-emerald-800');
-    t.textContent = msg;
+    t.className = 'fixed bottom-5 right-5 left-5 sm:left-auto z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-2xl border text-xs font-bold text-white transition-all duration-300 ' + (isError ? 'bg-rose-700 border-rose-400' : 'bg-slate-900 border-amber-400/60');
+    t.innerHTML = '<img src="/images/logo-hms.png" class="w-6 h-6 object-contain bg-white rounded-full p-0.5 shrink-0"><span>' + msg + '</span>';
     t.style.opacity = '1';
     clearTimeout(window._toastTimer);
     window._toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 3200);
 }
+
 async function refreshAppView(targetTab) {
     const freshRes = await fetch(window.location.pathname + '?_t=' + Date.now(), {
         cache: 'no-store',
@@ -895,21 +941,31 @@ document.addEventListener('submit', async function(e) {
     const origText = submitter ? submitter.innerHTML : '';
     if (submitter) {
         submitter.disabled = true;
-        submitter.innerHTML = 'Menyimpan...';
     }
 
     const activePanel = document.querySelector('.tab-panel:not(.hidden)');
     let targetTab = activePanel ? activePanel.id.replace('tab-', '') : 'dashboard';
+    let loaderText = 'Menyimpan Data...';
 
     if (submitter && submitter.value === 'checkin_now') {
         targetTab = 'in-house';
+        loaderText = 'Memproses Check-In Tamu...';
     } else if (submitter && submitter.value === 'reserve') {
         targetTab = 'dashboard';
+        loaderText = 'Menyimpan Reservasi...';
     } else if (form.action.includes('/checkin')) {
         targetTab = 'in-house';
+        loaderText = 'Memproses Check-In...';
     } else if (form.action.includes('/checkout')) {
         targetTab = 'room-rack';
+        loaderText = 'Menyelesaikan Check-Out...';
+    } else if (form.action.includes('/folio')) {
+        loaderText = 'Mencatat Transaksi Folio...';
+    } else if (form.action.includes('/room-move')) {
+        loaderText = 'Memindahkan Kamar...';
     }
+
+    toggleHmsLoader(true, loaderText);
 
     try {
         const fd = new FormData(form);
@@ -922,13 +978,16 @@ document.addEventListener('submit', async function(e) {
             headers: { 'X-Requested-With': 'XMLHttpRequest' }
         });
         if (!res.ok) {
+            toggleHmsLoader(false);
             showInstantToast('Gagal menyimpan data. Periksa kembali input Anda.', true);
             if (submitter) { submitter.disabled = false; submitter.innerHTML = origText; }
             return;
         }
         await refreshAppView(targetTab);
-        showInstantToast('✓ Data tersimpan & tampilan diperbarui otomatis!');
+        toggleHmsLoader(false);
+        showInstantToast('Data tersimpan & tampilan diperbarui otomatis!');
     } catch (err) {
+        toggleHmsLoader(false);
         showInstantToast('Terjadi gangguan koneksi.', true);
         if (submitter) { submitter.disabled = false; submitter.innerHTML = origText; }
     }
