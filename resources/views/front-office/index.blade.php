@@ -827,6 +827,87 @@ async function instantRoomStatus(id, url, st) {
     });
 }
 document.addEventListener("DOMContentLoaded", updateRatePreview);
+function pickFolioType(btn, val) {
+    const wrap = btn.parentElement;
+    wrap.querySelector('.folio-type-val').value = val;
+    wrap.querySelectorAll('.ft-btn').forEach(b => {
+        b.className = "ft-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-emerald-400 transition";
+    });
+    btn.className = "ft-btn py-1.5 px-2.5 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-emerald-50 text-emerald-900 transition";
+}
+function pickFolioPm(btn, val) {
+    const wrap = btn.parentElement;
+    wrap.querySelector('.folio-pm-val').value = val;
+    wrap.querySelectorAll('.fpm-btn').forEach(b => {
+        b.className = "fpm-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-600 hover:border-emerald-400 transition";
+    });
+    btn.className = "fpm-btn py-1 px-1.5 rounded-lg text-[11px] font-bold border-2 border-emerald-600 bg-emerald-50 text-emerald-900 transition";
+}
+function pickMoveRoom(btn, id, num) {
+    const box = btn.closest('.relative');
+    box.querySelector('.move-room-val').value = id;
+    box.querySelector('.move-room-label').textContent = 'Pindah ke ' + num;
+    btn.parentElement.classList.add('hidden');
+}
+function showInstantToast(msg, isError = false) {
+    let t = document.getElementById('hms-instant-toast');
+    if (!t) {
+        t = document.createElement('div');
+        t.id = 'hms-instant-toast';
+        document.body.appendChild(t);
+    }
+    t.className = 'fixed bottom-5 right-5 left-5 sm:left-auto z-50 px-4 py-3 rounded-2xl shadow-xl text-xs font-bold text-white transition-all duration-300 ' + (isError ? 'bg-rose-600' : 'bg-emerald-800');
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 3200);
+}
+document.addEventListener('submit', async function(e) {
+    const form = e.target;
+    if (!form || form.method.toUpperCase() !== 'POST') return;
+    e.preventDefault();
+
+    const submitter = e.submitter || form.querySelector('button[type="submit"], button:not([type])');
+    const origText = submitter ? submitter.innerHTML : '';
+    if (submitter) {
+        submitter.disabled = true;
+        submitter.innerHTML = 'Memproses...';
+    }
+
+    const activePanel = document.querySelector('.tab-panel:not(.hidden)');
+    const activeTabName = activePanel ? activePanel.id.replace('tab-', '') : 'dashboard';
+
+    try {
+        const fd = new FormData(form);
+        if (submitter && submitter.name) {
+            fd.append(submitter.name, submitter.value);
+        }
+        const res = await fetch(form.action, {
+            method: 'POST',
+            body: fd,
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        const html = await res.text();
+        if (!res.ok) {
+            showInstantToast('Gagal menyimpan data. Periksa kembali input Anda.', true);
+            if (submitter) { submitter.disabled = false; submitter.innerHTML = origText; }
+            return;
+        }
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const newMain = doc.querySelector('main');
+        const curMain = document.querySelector('main');
+        if (newMain && curMain) {
+            curMain.innerHTML = newMain.innerHTML;
+            if (typeof switchTab === 'function') switchTab(activeTabName);
+            if (typeof updateRatePreview === 'function') updateRatePreview();
+        }
+        const flashText = doc.querySelector('.bg-emerald-50.border-emerald-300')?.textContent?.trim() || 'Berhasil disimpan!';
+        showInstantToast('✓ ' + flashText);
+    } catch (err) {
+        showInstantToast('Terjadi gangguan koneksi.', true);
+        if (submitter) { submitter.disabled = false; submitter.innerHTML = origText; }
+    }
+});
 </script>
 </body>
 </html>
