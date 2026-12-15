@@ -601,67 +601,88 @@ setInterval(() => {
                         </form>
                     </div>
 
-                    {{-- KANAN (7 KOLOM): SESI BERLANGSUNG + REKAPITULASI & LOG RENTANG TANGGAL MAJU-MUNDUR --}}
+                    {{-- KANAN (7 KOLOM): PAPAN DOSEN MENGAJAR HARI INI (MULTI-DOSEN 1-KLIK CHECK-OUT) + REKAPITULASI --}}
                     <div class="lg:col-span-7 space-y-6">
-                        {{-- 1. SESI MENGAJAR BERLANGSUNG (REALTIME CHECK-IN / CHECK-OUT) --}}
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    Sesi Mengajar Berlangsung ({{ $activeAttendances->count() }})
-                                </h3>
-                                <span class="text-[11px] text-slate-400 font-semibold">Berjalan realtime &bull; Klik Check-Out saat selesai</span>
+                        {{-- 1. PAPAN DOSEN SEDANG MENGAJAR HARI INI (BISA BANYAK DOSEN SEKALIGUS & PILIH SIAPA DULUAN SELESAI) --}}
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                                <div>
+                                    <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                        Dosen Mengajar Hari Ini / Sedang Aktif ({{ $activeAttendances->count() }})
+                                    </h3>
+                                    <p class="text-[11px] text-slate-500">Pilih kartu dosen yang sudah mengembalikan absensi ke FO untuk langsung Check-Out</p>
+                                </div>
+
+                                @if($activeAttendances->count() > 1)
+                                    <input type="text" id="filter-active-lecturer" oninput="filterActiveLecturers(this.value)"
+                                        placeholder="🔍 Cari nama / kelas dosen..."
+                                        class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold w-full sm:w-52">
+                                @endif
                             </div>
 
-                            @forelse($activeAttendances as $act)
-                                <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                    <div class="space-y-1">
-                                        <div class="flex flex-wrap items-center gap-1.5">
-                                            <span class="text-sm font-extrabold text-slate-900">{{ $act->displayName() }}</span>
-                                            @if($act->study_program)
-                                                <span class="px-2 py-0.5 rounded-md bg-emerald-800 text-white text-[10px] font-bold">{{ $act->study_program }}</span>
-                                            @endif
-                                        </div>
-                                        <div class="text-xs font-bold text-emerald-950">
-                                            {{ $act->course_name }}
-                                            @if($act->class_group) &bull; Kelas {{ $act->class_group }} @endif
-                                            @if($act->semester) &bull; {{ $act->semester }} @endif
-                                        </div>
-                                        <div class="text-[11px] text-slate-600">
-                                            📅 {{ $act->checked_in_at?->format('d/m/Y') }} &bull; Masuk: <span class="font-extrabold text-slate-900">{{ $act->checked_in_at?->format('H:i') }}</span>
-                                            @if($act->duration_minutes)
-                                                &bull; Target: <span class="font-extrabold text-amber-800">{{ $act->formatted_duration }}</span>
-                                                (s/d <span class="font-extrabold text-slate-900">{{ $act->checked_in_at?->copy()->addMinutes($act->duration_minutes)->format('H:i') }}</span>)
-                                            @endif
-                                        </div>
-                                        <div class="text-[11px] font-extrabold text-emerald-700" data-realtime-start="{{ $act->checked_in_at?->toIso8601String() }}">
-                                            ⏱️ Berjalan realtime: {{ $act->checked_in_at?->diffForHumans(null, true) }}
-                                        </div>
-                                    </div>
+                            @if($activeAttendances->isEmpty())
+                                <div class="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-400">
+                                    Belum ada dosen yang sedang mengajar saat ini. Input data dosen di form kiri lalu klik <strong>▶ Check-In (Sedang Berlangsung)</strong> saat dosen mengambil absensi di FO.
+                                </div>
+                            @else
+                                <div id="active-lecturers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    @foreach($activeAttendances as $act)
+                                        <div class="active-lecturer-card p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:border-emerald-400 transition flex flex-col justify-between gap-3"
+                                            data-search="{{ strtolower($act->displayName() . ' ' . $act->course_name . ' ' . $act->class_group . ' ' . $act->study_program) }}">
+                                            <div class="space-y-1.5">
+                                                <div class="flex items-start justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-sm font-black text-slate-900 leading-snug">{{ $act->displayName() }}</div>
+                                                        @if($act->study_program)
+                                                            <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-emerald-800 text-white text-[10px] font-bold">{{ $act->study_program }}</span>
+                                                        @endif
+                                                    </div>
+                                                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold shrink-0">
+                                                        Masuk {{ $act->checked_in_at?->format('H:i') }}
+                                                    </span>
+                                                </div>
 
-                                    <form action="{{ route('fo.lecturer.checkout', $act) }}" method="POST" data-no-ajax="true" class="flex flex-wrap items-end gap-2">
-                                        @csrf
-                                        <div>
-                                            <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Jam Keluar</label>
-                                            <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="border border-slate-300 bg-white rounded-lg px-2 py-1 text-xs font-bold">
+                                                <div class="text-xs font-bold text-emerald-950">
+                                                    📚 {{ $act->course_name }}
+                                                </div>
+                                                <div class="text-[11px] text-slate-600">
+                                                    @if($act->class_group) <span>Kelas: <strong>{{ $act->class_group }}</strong></span> @endif
+                                                    @if($act->semester) <span>&bull; {{ $act->semester }}</span> @endif
+                                                    @if($act->duration_minutes)
+                                                        <div class="text-amber-800 font-semibold mt-0.5">
+                                                            Estimasi: {{ $act->formatted_duration }} (s/d {{ $act->checked_in_at?->copy()->addMinutes($act->duration_minutes)->format('H:i') }})
+                                                        </div>
+                                                    @endif
+                                                </div>
+
+                                                <div class="text-[11px] font-extrabold text-emerald-700" data-realtime-start="{{ $act->checked_in_at?->toIso8601String() }}">
+                                                    ⏱️ Sedang mengajar: {{ $act->checked_in_at?->diffForHumans(null, true) }}
+                                                </div>
+                                            </div>
+
+                                            {{-- AKSI 1-KLIK CHECK-OUT SAAT DOSEN MENGEMBALIKAN ABSENSI --}}
+                                            <form action="{{ route('fo.lecturer.checkout', $act) }}" method="POST" data-no-ajax="true" class="pt-2.5 border-t border-emerald-200/80 flex items-center justify-between gap-2">
+                                                @csrf
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="text-[10px] font-bold text-slate-600">Jam Keluar:</span>
+                                                    <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="border border-slate-300 bg-white rounded-lg px-2 py-1 text-xs font-bold">
+                                                </div>
+                                                <button type="submit" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-xs transition">
+                                                    ⏹ Check-Out
+                                                </button>
+                                            </form>
                                         </div>
-                                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-xs transition">
-                                            ⏹ Check-Out
-                                        </button>
-                                    </form>
+                                    @endforeach
                                 </div>
-                            @empty
-                                <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-400">
-                                    Tidak ada sesi mengajar yang sedang berlangsung. Klik <strong>▶ Check-In (Sedang Berlangsung)</strong> di form kiri untuk memulai sesi.
-                                </div>
-                            @endforelse
+                            @endif
                         </div>
 
                         {{-- 2. NAVIGASI MAJU / MUNDUR RENTANG TANGGAL & REKAPITULASI MENGAJAR --}}
                         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                 <div>
-                                    <h3 class="text-sm font-extrabold text-slate-900">📊 Rekapitulasi & Log Presensi Mengajar</h3>
+                                    <h3 class="text-sm font-extrabold text-slate-900">📊 Rekapitulasi & Daftar Kehadiran Dosen</h3>
                                     <p class="text-[11px] text-slate-500">Periode: <strong>{{ $sCarbon->format('d M Y') }}</strong> s/d <strong>{{ $eCarbon->format('d M Y') }}</strong> ({{ $spanDays }} hari)</p>
                                 </div>
 
@@ -736,20 +757,23 @@ setInterval(() => {
                                             <th class="p-2.5">Status</th>
                                             <th class="p-2.5">Tanggal & Jam</th>
                                             <th class="p-2.5">Durasi</th>
+                                            <th class="p-2.5 text-right">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-100">
                                         @forelse($attendanceHistory as $att)
                                             @php
                                                 $st = $att->teaching_status ?? 'mengajar';
-                                                $badgeClass = match($st) {
-                                                    'tidak_mengajar' => 'bg-rose-100 text-rose-800',
-                                                    'izin' => 'bg-amber-100 text-amber-900',
-                                                    'digantikan' => 'bg-indigo-100 text-indigo-800',
+                                                $isLive = ($st === 'mengajar' && !$att->checked_out_at);
+                                                $badgeClass = match(true) {
+                                                    $isLive => 'bg-emerald-600 text-white animate-pulse',
+                                                    $st === 'tidak_mengajar' => 'bg-rose-100 text-rose-800',
+                                                    $st === 'izin' => 'bg-amber-100 text-amber-900',
+                                                    $st === 'digantikan' => 'bg-indigo-100 text-indigo-800',
                                                     default => 'bg-emerald-100 text-emerald-900',
                                                 };
                                             @endphp
-                                            <tr>
+                                            <tr class="{{ $isLive ? 'bg-emerald-50/50' : '' }}">
                                                 <td class="p-2.5">
                                                     <div class="font-extrabold text-slate-900">{{ $att->displayName() }}</div>
                                                     @if($att->study_program)
@@ -768,24 +792,50 @@ setInterval(() => {
                                                 </td>
                                                 <td class="p-2.5">
                                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold {{ $badgeClass }}">
-                                                        {{ $att->statusLabel() }}
+                                                        {{ $isLive ? 'Sedang Mengajar' : $att->statusLabel() }}
                                                     </span>
                                                 </td>
                                                 <td class="p-2.5 whitespace-nowrap">
                                                     <div class="font-bold text-slate-800">{{ $att->checked_in_at?->format('d/m/Y') }}</div>
                                                     @if($st === 'mengajar')
                                                         <div class="text-[10px] text-slate-500">
-                                                            {{ $att->checked_in_at?->format('H:i') }} – {{ $att->checked_out_at ? $att->checked_out_at->format('H:i') : 'Berlangsung' }}
+                                                            {{ $att->checked_in_at?->format('H:i') }} – {{ $att->checked_out_at ? $att->checked_out_at->format('H:i') : 'Aktif' }}
                                                         </div>
                                                     @endif
                                                 </td>
                                                 <td class="p-2.5 font-extrabold text-slate-700 whitespace-nowrap">
                                                     {{ $st === 'mengajar' ? $att->formatted_duration : '-' }}
                                                 </td>
+                                                <td class="p-2.5 text-right whitespace-nowrap">
+                                                    <div class="inline-flex items-center justify-end gap-1">
+                                                        @if($isLive)
+                                                            <form action="{{ route('fo.lecturer.checkout', $att) }}" method="POST" data-no-ajax="true" class="inline-flex items-center gap-1">
+                                                                @csrf
+                                                                <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="border border-slate-300 rounded px-1.5 py-0.5 text-[10px] font-bold">
+                                                                <button type="submit" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold">
+                                                                    ⏹ Check-Out
+                                                                </button>
+                                                            </form>
+                                                        @else
+                                                            <form action="{{ route('fo.lecturer.reopen', $att) }}" method="POST" data-no-ajax="true" class="inline" title="Aktifkan kembali sesi ini agar bisa di-Check-Out">
+                                                                @csrf
+                                                                <button type="submit" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-extrabold">
+                                                                    🔄 Aktifkan
+                                                                </button>
+                                                            </form>
+                                                        @endif
+                                                        <form action="{{ route('fo.lecturer.destroy', $att) }}" method="POST" data-no-ajax="true" class="inline" onsubmit="return confirm('Hapus catatan presensi ini?')">
+                                                            @csrf @method('DELETE')
+                                                            <button type="submit" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Hapus catatan">
+                                                                🗑️
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                </td>
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="5" class="p-6 text-center text-slate-400">Belum ada data presensi mengajar pada rentang tanggal ini.</td>
+                                                <td colspan="6" class="p-6 text-center text-slate-400">Belum ada data presensi mengajar pada rentang tanggal ini.</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -796,6 +846,14 @@ setInterval(() => {
                 </div>
 
                 <script>
+                    function filterActiveLecturers(q) {
+                        const term = (q || '').toLowerCase().trim();
+                        document.querySelectorAll('.active-lecturer-card').forEach(card => {
+                            const hay = card.dataset.search || '';
+                            card.style.display = hay.includes(term) ? '' : 'none';
+                        });
+                    }
+
                     function toggleTeachingFields(status) {
                         const isTeaching = status === 'mengajar';
                         const btnLive = document.getElementById('btn-checkin-live');
