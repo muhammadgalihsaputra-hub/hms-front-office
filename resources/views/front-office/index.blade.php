@@ -178,8 +178,9 @@ setInterval(() => {
             </div>
 
             <nav class="p-3 space-y-1 text-sm">
-                <div class="sidebar-section-title px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300/80">
-                    Menu Operasional & Akademik
+                {{-- 1. RINGKASAN & AKADEMIK --}}
+                <div class="sidebar-section-title px-3 pt-1 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80">
+                    Ringkasan & Akademik
                 </div>
 
                 <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm">
@@ -192,6 +193,11 @@ setInterval(() => {
                     <span class="sidebar-label flex-1 truncate">Presensi Pengajar</span>
                     <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Aktif</span>
                 </button>
+
+                {{-- 2. OPERASIONAL FRONT OFFICE --}}
+                <div class="sidebar-section-title px-3 pt-3.5 pb-1.5 mt-2 border-t border-emerald-800/70 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80">
+                    Operasional Front Office
+                </div>
 
                 <button onclick="switchTab('room-rack')" data-tab="room-rack" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="text-base shrink-0">🛏️</span>
@@ -210,6 +216,11 @@ setInterval(() => {
                     <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $reservations->count() }}</span>
                 </button>
 
+                {{-- 3. KASIR, FOLIO & LAPORAN --}}
+                <div class="sidebar-section-title px-3 pt-3.5 pb-1.5 mt-2 border-t border-emerald-800/70 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80">
+                    Kasir, Folio & Laporan
+                </div>
+
                 <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="text-base shrink-0">💳</span>
                     <span class="sidebar-label flex-1 truncate">Pembayaran & Settlement</span>
@@ -226,6 +237,11 @@ setInterval(() => {
                     <span class="text-base shrink-0">💰</span>
                     <span class="sidebar-label flex-1 truncate">Cash Report & CRM</span>
                 </button>
+
+                {{-- 4. MASTER DATA & PENGATURAN --}}
+                <div class="sidebar-section-title px-3 pt-3.5 pb-1.5 mt-2 border-t border-emerald-800/70 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80">
+                    Master Data & Sistem
+                </div>
 
                 <button onclick="switchTab('master-data')" data-tab="master-data" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="text-base shrink-0">⚙️</span>
