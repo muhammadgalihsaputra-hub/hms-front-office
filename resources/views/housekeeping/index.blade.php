@@ -439,7 +439,7 @@
 
                 @if($rooms->isEmpty())
                     <div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">
-                        Belum ada data kamar di tabel <code>rooms</code>. Silakan tambahkan kamar melalui menu <strong>Front Office → Master Kamar & Vacation</strong>.
+                        Belum ada data kamar di tabel <code>rooms</code>. @if(in_array(auth()->user()->role, ['admin', 'master'])) Silakan tambahkan kamar melalui menu <strong>Front Office → Master Kamar & Vacation</strong>. @else Hubungi Admin / Dosen Pengampu untuk menambahkan master kamar. @endif
                     </div>
                 @else
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">
@@ -575,7 +575,7 @@
                                         </td>
                                         <td class="py-3 px-2 text-right whitespace-nowrap space-x-1">
                                             <button type="button" onclick='openEditItem(@json($item))' class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">Edit</button>
-                                            <button type="button" onclick="confirmDelete('/hk/items/{{ $item->id }}', 'Hapus amenity {{ $item->name }}?')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
+                                            @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/items/{{ $item->id }}', 'Hapus amenity {{ $item->name }}?')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button> @endif
                                         </td>
                                     </tr>
                                 @endforeach
@@ -670,7 +670,7 @@
                                         </td>
                                         <td class="py-3 px-2 text-right whitespace-nowrap space-x-1">
                                             <button type="button" onclick='openEditItem(@json($item))' class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">Edit</button>
-                                            <button type="button" onclick="confirmDelete('/hk/items/{{ $item->id }}', 'Hapus linen {{ $item->name }}?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
+                                            @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/items/{{ $item->id }}', 'Hapus linen {{ $item->name }}?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button> @endif
                                         </td>
                                     </tr>
                                 @endforeach

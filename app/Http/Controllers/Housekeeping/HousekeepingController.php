@@ -79,6 +79,9 @@ class HousekeepingController extends Controller
 
     public function storeItem(Request $request)
     {
+        /* GUARD_HK_storeItem */
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses ditolak: Pengaturan Master Item HK hanya untuk Admin atau Master.'); }
+
         $data = $request->validate([
             'code'         => 'required|string|max:30|unique:hk_items,code',
             'name'         => 'required|string|max:120',
@@ -119,6 +122,9 @@ class HousekeepingController extends Controller
 
     public function updateItem(Request $request, HkItem $item)
     {
+        /* GUARD_HK_updateItem */
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses ditolak: Pengaturan Master Item HK hanya untuk Admin atau Master.'); }
+
         $data = $request->validate([
             'code'      => 'required|string|max:30|unique:hk_items,code,' . $item->id,
             'name'      => 'required|string|max:120',
@@ -141,6 +147,9 @@ class HousekeepingController extends Controller
 
     public function destroyItem(HkItem $item)
     {
+        /* GUARD_HK_destroyItem */
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses ditolak: Pengaturan Master Item HK hanya untuk Admin atau Master.'); }
+
         $name = $item->name;
         $item->delete();
 

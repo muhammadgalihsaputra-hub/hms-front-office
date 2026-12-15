@@ -777,12 +777,18 @@ class FrontOfficeController extends Controller
 
         public function lecturerReopen(LecturerAttendance $attendance)
     {
+        /* GUARD_lecturerReopen */
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses ditolak: Hanya Admin atau Master yang dapat mengelola arsip presensi dosen.'); }
+
         return redirect('/?tab=lecturer-attendance')
             ->withErrors(['attendance' => 'Sesi mengajar yang sudah di-Check-Out bersifat final dan tidak dapat dibuka kembali.']);
     }
 
         public function lecturerDestroy($attendance)
     {
+        /* GUARD_lecturerDestroy */
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses ditolak: Hanya Admin atau Master yang dapat mengelola arsip presensi dosen.'); }
+
         $record = $attendance instanceof LecturerAttendance
             ? $attendance
             : LecturerAttendance::withoutGlobalScopes()->find($attendance);
