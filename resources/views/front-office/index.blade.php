@@ -1635,7 +1635,17 @@ function handleSidebarToggle() {
     }
 }
 
+function saveActiveTabState(tabName) {
+    try {
+        sessionStorage.setItem('hms_active_tab', tabName);
+        const url = new URL(window.location.href);
+        url.searchParams.set('tab', tabName);
+        window.history.replaceState({}, '', url.toString());
+    } catch (e) {}
+}
+
 function switchTab(tabName) {
+    saveActiveTabState(tabName);
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
     const target = document.getElementById('tab-' + tabName);
     if (target) target.classList.remove('hidden');
@@ -2079,13 +2089,131 @@ setInterval(() => {
 }, 1000);
 </script>
 <script>
+(function () {
+    function showCleanToast(msg, isError) {
+        let toast = document.getElementById('hms-live-toast');
+        let textEl = document.getElementById('hms-live-toast-text');
+        if (!toast) {
+            const mainEl = document.querySelector('main');
+            if (!mainEl) return;
+            toast = document.createElement('div');
+            toast.id = 'hms-live-toast';
+            toast.className = 'p-3.5 rounded-2xl text-xs font-bold mb-4';
+            textEl = document.createElement('span');
+            textEl.id = 'hms-live-toast-text';
+            toast.appendChild(textEl);
+            mainEl.prepend(toast);
+        }
+        toast.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-800');
+        if (isError) {
+            toast.classList.add('bg-rose-50', 'border', 'border-rose-300', 'text-rose-800');
+            textEl.textContent = '⚠ ' + (msg || 'Terjadi kesalahan saat menyimpan data.');
+        } else {
+            toast.classList.add('bg-emerald-50', 'border', 'border-emerald-300', 'text-emerald-900');
+            textEl.textContent = '✓ ' + (msg || 'Data berhasil disimpan.');
+        }
+        toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function getCurrentTab() {
+        const activePanel = document.querySelector('.tab-panel:not(.hidden)');
+        if (activePanel && activePanel.id && activePanel.id.startsWith('tab-')) {
+            return activePanel.id.replace('tab-', '');
+        }
+        return sessionStorage.getItem('hms_active_tab') || 'dashboard';
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         const urlParams = new URLSearchParams(window.location.search);
-        const requestedTab = urlParams.get('tab');
+        const requestedTab = urlParams.get('tab') || sessionStorage.getItem('hms_active_tab');
         if (requestedTab && typeof switchTab === 'function') {
             switchTab(requestedTab);
         }
+
+        document.addEventListener('submit', async function (e) {
+            const form = e.target;
+            if (!(form instanceof HTMLFormElement)) return;
+            const method = (form.getAttribute('method') || 'GET').toUpperCase();
+            if (method === 'GET') return; // Filter tanggal GET tetap berjalan normal
+
+            e.preventDefault();
+            const currentTab = getCurrentTab();
+            const submitBtns = form.querySelectorAll('button[type="submit"]');
+            submitBtns.forEach(b => { b.disabled = true; b.dataset.origOpacity = b.style.opacity || ''; b.style.opacity = '0.6'; });
+
+            try {
+                const formData = new FormData(form);
+                if (!formData.has('tab')) {
+                    formData.append('tab', currentTab);
+                }
+
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'text/html,application/xhtml+xml'
+                    },
+                    body: formData,
+                    credentials: 'same-origin'
+                });
+
+                const htmlText = await res.text();
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlText, 'text/html');
+
+                if (!res.ok) {
+                    const errBox = doc.querySelector('.bg-rose-50');
+                    const errMsg = errBox ? errBox.textContent.replace(/^[⚠✓\s]+/, '').trim() : 'Gagal menyimpan perubahan.';
+                    showCleanToast(errMsg, true);
+                    return;
+                }
+
+                // Ambil pesan sukses asli dari server jika ada
+                const serverToast = doc.querySelector('#hms-live-toast-text');
+                const serverFlash = doc.querySelector('.bg-emerald-50');
+                let successMsg = 'Data berhasil diperbarui!';
+                if (serverToast && serverToast.textContent.trim()) {
+                    successMsg = serverToast.textContent.trim();
+                } else if (serverFlash) {
+                    const raw = serverFlash.textContent.replace(/^[✓\s]+/, '').trim();
+                    if (raw && raw.length < 220 && !/tidak mengajar\s+\d+/i.test(raw)) {
+                        successMsg = raw;
+                    }
+                }
+
+                // Perbarui isi <main> secara langsung tanpa perlu refresh manual
+                const currentMain = document.querySelector('main');
+                const nextMain = doc.querySelector('main');
+                if (currentMain && nextMain) {
+                    currentMain.innerHTML = nextMain.innerHTML;
+                }
+
+                // Perbarui badge/counter di sidebar jika ada
+                const currentSidebar = document.getElementById('sidebar');
+                const nextSidebar = doc.getElementById('sidebar');
+                if (currentSidebar && nextSidebar) {
+                    currentSidebar.innerHTML = nextSidebar.innerHTML;
+                }
+
+                if (typeof switchTab === 'function') {
+                    switchTab(currentTab);
+                }
+                if (typeof updateAutoRoomNumber === 'function') {
+                    const flInp = document.getElementById('rm-floor-inp');
+                    if (flInp) updateAutoRoomNumber(flInp.value || 1);
+                }
+                showCleanToast(successMsg, false);
+            } catch (err) {
+                showCleanToast('Koneksi terganggu saat menyimpan data. Silakan coba lagi.', true);
+            } finally {
+                document.querySelectorAll('button[type="submit"]').forEach(b => {
+                    b.disabled = false;
+                    b.style.opacity = b.dataset.origOpacity || '';
+                });
+            }
+        });
     });
+})();
 </script>
 </body>
 </html>
