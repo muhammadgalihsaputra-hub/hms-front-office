@@ -165,6 +165,17 @@ class FrontOfficeController extends Controller
             : collect();
         view()->share('chargeIndicators', $chargeIndicators);
 
+                $hkSummary = [
+            "vacant_dirty" => \App\Models\Room::where("status", "vacant_dirty")->count(),
+            "occupied_dirty" => \App\Models\Room::where("status", "occupied_dirty")->count(),
+            "out_of_order" => \App\Models\Room::where("status", "out_of_order")->count(),
+            "low_stocks" => class_exists(\App\Models\Housekeeping\HkItem::class)
+                ? \App\Models\Housekeeping\HkItem::whereColumn("clean_stock", "<=", "min_stock")->count()
+                : 0,
+            "open_reports" => class_exists(\App\Models\Housekeeping\HkReport::class)
+                ? \App\Models\Housekeeping\HkReport::where("status", "open")->count()
+                : 0,
+        ];
         return view('front-office.index', compact(
             'rooms',
             'roomTypes',
@@ -183,7 +194,7 @@ class FrontOfficeController extends Controller
             'attEndDate',
             'attendanceRecap',
             'users'
-        ));
+        , 'hkSummary'));
     }
 
     public function storeReservation(Request $request)
