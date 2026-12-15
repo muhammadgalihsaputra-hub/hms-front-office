@@ -64,7 +64,7 @@ class HousekeepingController extends Controller
             if (Schema::hasTable('hk_room_tasks')) {
                 $taskPayload = [
                     'room_id'        => $room->id,
-                    'attendant_name' => $data['attendant_name'] ?: (auth()->user()->name ?? 'Petugas HK'),
+                    'attendant_name' => ($data['attendant_name'] ?? null) ?: (auth()->user()->name ?? 'Petugas HK'),
                     'task_type'      => substr((string) ($data['task_type'] ?: 'status_update'), 0, 40),
                     'status_before'  => $before,
                     'status_after'   => $after,
@@ -216,7 +216,7 @@ class HousekeepingController extends Controller
                 'action_type' => $act,
                 'qty'         => $qty,
                 'room_number' => $data['room_number'] ?? null,
-                'actor_name'  => $data['actor_name'] ?: auth()->user()->name,
+                'actor_name'  => ($data['actor_name'] ?? null) ?: auth()->user()->name,
                 'notes'       => $data['notes'] ?? null,
             ]);
         });
