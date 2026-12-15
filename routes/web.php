@@ -44,6 +44,8 @@ Route::middleware('auth')->group(function () {
     // Lecturer Attendance
     Route::post('/lecturer-attendance/checkin', [FrontOfficeController::class, 'lecturerCheckIn'])->name('fo.lecturer.checkin');
     Route::post('/lecturer-attendance/{attendance}/checkout', [FrontOfficeController::class, 'lecturerCheckOut'])->name('fo.lecturer.checkout');
+    Route::post('/lecturer-attendance/{attendance}/reopen', [FrontOfficeController::class, 'lecturerReopen'])->name('fo.lecturer.reopen');
+    Route::delete('/lecturer-attendance/{attendance}', [FrontOfficeController::class, 'lecturerDestroy'])->name('fo.lecturer.destroy');
 
     // Dedicated User & Role Management Web Page (Khusus Role MASTER)
     Route::get('/users', [AuthController::class, 'usersIndex'])->name('fo.users.index');

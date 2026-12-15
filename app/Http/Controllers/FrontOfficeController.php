@@ -734,4 +734,24 @@ class FrontOfficeController extends Controller
 
         return back()->with('success', 'Mode Praktikum: Data transaksi dibersihkan ke Rp 0 tanpa menghapus user & master kamar.');
     }
+
+    public function lecturerReopen(LecturerAttendance $attendance)
+    {
+        $attendance->update([
+            'teaching_status' => 'mengajar',
+            'checked_out_at' => null,
+        ]);
+
+        return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+            ->with('success', "Sesi {$attendance->displayName()} ({$attendance->course_name}) diaktifkan kembali! Silakan klik Check-Out saat selesai.");
+    }
+
+    public function lecturerDestroy(LecturerAttendance $attendance)
+    {
+        $name = $attendance->displayName();
+        $attendance->delete();
+
+        return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+            ->with('success', "Catatan presensi {$name} berhasil dihapus.");
+    }
 }
