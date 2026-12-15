@@ -137,46 +137,6 @@ setInterval(() => {
         }
         .hms-logo-pulse { animation: hmsPulseGlow 1.5s ease-in-out infinite; }
     </style>
-<style id="hms-sidebar-lock">
-    /* Kunci semua button & link di sidebar agar layout ikon-label-badge 100% konsisten saat diklik di Web & Mobile */
-    aside .nav-btn,
-    #sidebar .nav-btn,
-    nav .nav-btn {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 0.75rem !important;
-        width: 100% !important;
-        padding: 0.625rem 0.875rem !important;
-        text-align: left !important;
-        border-radius: 0.75rem !important;
-        box-sizing: border-box !important;
-    }
-    aside .nav-btn > span:first-child,
-    #sidebar .nav-btn > span:first-child,
-    nav .nav-btn > span:first-child {
-        flex-shrink: 0 !important;
-        width: 1.25rem !important;
-        text-align: center !important;
-    }
-    aside .nav-btn .sidebar-label,
-    #sidebar .nav-btn .sidebar-label,
-    nav .nav-btn .sidebar-label {
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-        text-align: left !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-    }
-    aside .nav-btn > span:last-child:not(.sidebar-label),
-    #sidebar .nav-btn > span:last-child:not(.sidebar-label),
-    nav .nav-btn > span:last-child:not(.sidebar-label) {
-        margin-left: auto !important;
-        flex-shrink: 0 !important;
-        white-space: nowrap !important;
-    }
-</style>
 </head>
 <body class="bg-stone-100 text-slate-800 antialiased">
 
@@ -213,12 +173,12 @@ setInterval(() => {
                     Menu Operasional & Akademik
                 </div>
 
-                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold transition text-left bg-emerald-700 text-white shadow-sm">
+                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm">
                     <span class="text-base shrink-0">📊</span>
                     <span class="sidebar-label whitespace-nowrap">Dashboard Utama</span>
                 </button>
 
-                <button onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                <button onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="flex items-center gap-3">
                         <span class="text-base shrink-0">🎓</span>
                         <span class="sidebar-label whitespace-nowrap">Presensi Pengajar</span>
@@ -226,7 +186,7 @@ setInterval(() => {
                     <span class="sidebar-badge text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Aktif</span>
                 </button>
 
-                <button onclick="switchTab('room-rack')" data-tab="room-rack" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                <button onclick="switchTab('room-rack')" data-tab="room-rack" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="flex items-center gap-3">
                         <span class="text-base shrink-0">🛏️</span>
                         <span class="sidebar-label whitespace-nowrap">Visual Room Rack</span>
@@ -239,7 +199,7 @@ setInterval(() => {
                     <span class="sidebar-label whitespace-nowrap">Reservasi & Walk-In</span>
                 </button>
 
-                <button onclick="switchTab('inhouse')" data-tab="inhouse" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                <button onclick="switchTab('inhouse')" data-tab="inhouse" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="flex items-center gap-3">
                         <span class="text-base shrink-0">🧾</span>
                         <span class="sidebar-label whitespace-nowrap">In-House & Folio</span>
@@ -247,7 +207,7 @@ setInterval(() => {
                     <span class="sidebar-badge text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $reservations->count() }}</span>
                 </button>
 
-                                <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold transition text-left text-emerald-100 hover:bg-emerald-800">
+                                <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="flex items-center gap-3">
                         <span class="text-base shrink-0">💳</span>
                         <span class="sidebar-label whitespace-nowrap">Pembayaran & Settlement</span>
@@ -257,7 +217,7 @@ setInterval(() => {
 
                 
                 @if(in_array(auth()->user()->role, ['admin', 'master']))
-                    <a href="{{ route('fo.charge-indicators.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold transition text-left text-emerald-100 hover:bg-emerald-800">
+                    <a href="{{ route('fo.charge-indicators.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                         <span class="text-base shrink-0">⚠️</span>
                         <span class="sidebar-label whitespace-nowrap">Indikator Charge</span>
                     </a>
@@ -268,7 +228,7 @@ setInterval(() => {
                     <span class="sidebar-label whitespace-nowrap">Cash Report & CRM</span>
                 </button>
 
-                <button onclick="switchTab('master-data')" data-tab="master-data" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                <button onclick="switchTab('master-data')" data-tab="master-data" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="flex items-center gap-3">
                         <span class="text-base shrink-0">⚙️</span>
                         <span class="sidebar-label whitespace-nowrap">Master Kamar & Vacation</span>
@@ -278,7 +238,7 @@ setInterval(() => {
                 
 
                 @if(auth()->user()->isMaster())
-                    <a href="{{ route('fo.users.index') }}" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-amber-500/20 text-amber-200 border border-amber-400/30 hover:bg-amber-500/30 mt-2">
+                    <a href="{{ route('fo.users.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                         <span class="flex items-center gap-3">
                             <span class="text-base shrink-0">👑</span>
                             <span class="sidebar-label whitespace-nowrap">Database User (Master)</span>
@@ -457,7 +417,7 @@ setInterval(() => {
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-extrabold text-slate-900">💳 Riwayat Pelunasan & Pembayaran Terkini</h2>
-                                        <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold transition text-left text-emerald-100 hover:bg-emerald-800">
+                                        <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="flex items-center gap-3">
                         <span class="text-base shrink-0">💳</span>
                         <span class="sidebar-label whitespace-nowrap">Pembayaran & Settlement</span>
@@ -467,7 +427,7 @@ setInterval(() => {
 
                 
                 @if(in_array(auth()->user()->role, ['admin', 'master']))
-                    <a href="{{ route('fo.charge-indicators.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold transition text-left text-emerald-100 hover:bg-emerald-800">
+                    <a href="{{ route('fo.charge-indicators.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                         <span class="text-base shrink-0">⚠️</span>
                         <span class="sidebar-label whitespace-nowrap">Indikator Charge</span>
                     </a>
@@ -533,11 +493,11 @@ setInterval(() => {
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengajar / Dosen *</label>
-                                    <input type="text" id="lec-name-inp" name="lecturer_name" required placeholder="Nama lengkap & gelar" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <input type="text" id="lec-name-inp" name="lecturer_name" required placeholder="Masukkan nama lengkap & gelar pengajar" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Program Studi (Prodi) *</label>
-                                    <input type="text" name="study_program" required list="prodi-list" placeholder="Contoh: Perhotelan" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <input type="text" name="study_program" required list="prodi-list" placeholder="Masukkan nama program studi" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                     <datalist id="prodi-list">
                                         <option value="Perhotelan">
                                         <option value="Usaha Perjalanan Wisata">
@@ -550,13 +510,13 @@ setInterval(() => {
 
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Mata Kuliah / Sesi Praktik *</label>
-                                <input type="text" name="course_name" required placeholder="Contoh: Front Office Operation / Housekeeping" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                <input type="text" name="course_name" required placeholder="Masukkan nama mata kuliah atau sesi praktik" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                             </div>
 
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Kelas / Shift</label>
-                                    <input type="text" name="class_group" placeholder="Contoh: PH-A / Pagi" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <input type="text" name="class_group" placeholder="Masukkan nama kelas atau shift" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Semester</label>
