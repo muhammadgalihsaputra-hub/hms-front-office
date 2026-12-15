@@ -665,7 +665,8 @@ function smoothGoBack(fallbackUrl) {
 </script>
 
 
-<!-- HMS_STACKED_TOAST_V4 -->
+
+<!-- HMS_STACKED_TOAST_V5 -->
 <style>
     @keyframes hmsStackBar {
         from { transform: scaleX(1); }
@@ -679,7 +680,7 @@ function smoothGoBack(fallbackUrl) {
         display: flex;
         flex-direction: column;
         gap: 0.65rem;
-        width: min(92vw, 25.5rem);
+        width: min(92vw, 25rem);
         pointer-events: none;
     }
     .hms-stack-item {
@@ -696,10 +697,7 @@ function smoothGoBack(fallbackUrl) {
         border: 1px solid rgba(255, 255, 255, 0.25);
         opacity: 0;
         transform: translateX(115%) scale(0.96);
-        transition:
-            transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.32s ease,
-            margin-top 0.3s ease;
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
     }
     .hms-stack-item.hms-in {
         opacity: 1;
@@ -710,19 +708,14 @@ function smoothGoBack(fallbackUrl) {
         transform: translateX(115%) scale(0.95);
     }
     .hms-stack-item.hms-success {
-        background: rgba(6, 78, 59, 0.95);
+        background: rgba(6, 78, 59, 0.96);
         color: #ecfdf5;
         border-color: rgba(52, 211, 153, 0.45);
     }
     .hms-stack-item.hms-error {
-        background: rgba(136, 19, 55, 0.95);
+        background: rgba(136, 19, 55, 0.96);
         color: #fff1f2;
         border-color: rgba(251, 113, 133, 0.45);
-    }
-    .hms-stack-item.hms-info {
-        background: rgba(15, 23, 42, 0.95);
-        color: #f8fafc;
-        border-color: rgba(251, 191, 36, 0.45);
     }
     .hms-stack-progress {
         position: absolute;
@@ -755,10 +748,9 @@ function smoothGoBack(fallbackUrl) {
         const cleanMsg = String(message || '').replace(/^[✓✔⚠️❌\s]+/, '').trim();
         if (!cleanMsg) return;
 
-        const kind = type || (/gagal|error|salah|tidak|batal|hapus|peringatan/i.test(cleanMsg) && !/berhasil/i.test(cleanMsg) ? 'error' : 'success');
+        const kind = type === 'error' ? 'error' : 'success';
         const stack = getStackContainer();
 
-        // Batasi maksimal 5 tumpukan agar layar tetap rapi
         while (stack.children.length >= 5) {
             stack.removeChild(stack.firstElementChild);
         }
@@ -768,9 +760,9 @@ function smoothGoBack(fallbackUrl) {
 
         const iconBg = kind === 'error'
             ? 'bg-rose-500/25 text-rose-200 border-rose-400/40'
-            : (kind === 'info' ? 'bg-amber-400/25 text-amber-200 border-amber-400/40' : 'bg-emerald-400/25 text-emerald-200 border-emerald-400/40');
-        const iconChar = kind === 'error' ? '!' : (kind === 'info' ? 'i' : '✓');
-        const titleText = kind === 'error' ? 'Perhatian' : (kind === 'info' ? 'Informasi Sistem' : 'Berhasil');
+            : 'bg-emerald-400/25 text-emerald-200 border-emerald-400/40';
+        const iconChar = kind === 'error' ? '!' : '✓';
+        const titleText = kind === 'error' ? 'Perhatian' : 'Berhasil';
 
         item.innerHTML =
             '<div class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ' + iconBg + '">' + iconChar + '</div>' +
@@ -783,7 +775,6 @@ function smoothGoBack(fallbackUrl) {
 
         stack.appendChild(item);
 
-        // Trigger slide-in animasi
         requestAnimationFrame(function() {
             requestAnimationFrame(function() {
                 item.classList.add('hms-in');
@@ -800,9 +791,7 @@ function smoothGoBack(fallbackUrl) {
             clearTimeout(timerId);
             item.classList.remove('hms-in');
             item.classList.add('hms-out');
-            setTimeout(function() {
-                if (item.parentNode) item.remove();
-            }, 360);
+            setTimeout(function() { if (item.parentNode) item.remove(); }, 360);
         }
 
         function startTimer() {
@@ -820,50 +809,23 @@ function smoothGoBack(fallbackUrl) {
         startTimer();
     };
 
-    function convertStaticAlertsToStack(root) {
-        const scope = root || document;
-        const nodes = new Set();
-
-        scope.querySelectorAll('[data-hms-flash]').forEach(function(el) { nodes.add(el); });
-        scope.querySelectorAll('div').forEach(function(div) {
-            const cls = typeof div.className === 'string' ? div.className : '';
-            if ((cls.includes('bg-emerald-50') || cls.includes('bg-emerald-100') || cls.includes('bg-rose-50') || cls.includes('bg-red-50')) &&
-                (cls.includes('border-emerald') || cls.includes('border-rose') || cls.includes('border-red'))) {
-                if (!div.querySelector('.text-lg, .text-xl, .text-2xl, .text-3xl, input, select, table')) {
-                    const t = (div.textContent || '').trim();
-                    if (t.length > 0 && t.length <= 280) nodes.add(div);
-                }
-            }
-        });
-
-        nodes.forEach(function(el) {
+    // HANYA ambil elemen eksplisit [data-hms-flash] (hasil session Laravel), TIDAK memindai kartu statistik halaman!
+    function initExplicitFlashOnly() {
+        document.querySelectorAll('[data-hms-flash]').forEach(function(el) {
             if (el.dataset.convertedToast === '1') return;
             el.dataset.convertedToast = '1';
             const cls = typeof el.className === 'string' ? el.className : '';
             const type = (cls.includes('rose') || cls.includes('red')) ? 'error' : 'success';
             const text = (el.textContent || '').trim();
             el.remove();
-            window.hmsToast(text, type);
+            if (text) window.hmsToast(text, type);
         });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() { convertStaticAlertsToStack(document); });
+        document.addEventListener('DOMContentLoaded', initExplicitFlashOnly);
     } else {
-        convertStaticAlertsToStack(document);
-    }
-
-    const obs = new MutationObserver(function(mutations) {
-        mutations.forEach(function(m) {
-            m.addedNodes.forEach(function(node) {
-                if (node.nodeType === 1 && node.id !== 'hms-toast-stack' && !node.closest('#hms-toast-stack')) {
-                    convertStaticAlertsToStack(node);
-                }
-            });
-        });
-    });
-    if (document.body) {
-        obs.observe(document.body, { childList: true, subtree: true });
+        initExplicitFlashOnly();
     }
 })();
 </script>
