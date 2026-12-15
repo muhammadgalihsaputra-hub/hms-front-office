@@ -175,75 +175,58 @@ setInterval(() => {
 
                 <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm">
                     <span class="text-base shrink-0">📊</span>
-                    <span class="sidebar-label whitespace-nowrap">Dashboard Utama</span>
+                    <span class="sidebar-label flex-1 truncate">Dashboard Utama</span>
                 </button>
 
                 <button onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
-                    <span class="flex items-center gap-3">
-                        <span class="text-base shrink-0">🎓</span>
-                        <span class="sidebar-label whitespace-nowrap">Presensi Pengajar</span>
-                    </span>
-                    <span class="sidebar-badge text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Aktif</span>
+                    <span class="text-base shrink-0">🎓</span>
+                    <span class="sidebar-label flex-1 truncate">Presensi Pengajar</span>
+                    <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Aktif</span>
                 </button>
 
                 <button onclick="switchTab('room-rack')" data-tab="room-rack" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
-                    <span class="flex items-center gap-3">
-                        <span class="text-base shrink-0">🛏️</span>
-                        <span class="sidebar-label whitespace-nowrap">Visual Room Rack</span>
-                    </span>
-                    <span class="sidebar-badge text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $stats['vacant_clean'] }}/{{ $stats['total_rooms'] }}</span>
+                    <span class="text-base shrink-0">🛏️</span>
+                    <span class="sidebar-label flex-1 truncate">Visual Room Rack</span>
+                    <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $stats['vacant_clean'] }}/{{ $stats['total_rooms'] }}</span>
                 </button>
 
                 <button onclick="switchTab('reservation')" data-tab="reservation" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="text-base shrink-0">🛎️</span>
-                    <span class="sidebar-label whitespace-nowrap">Reservasi & Walk-In</span>
+                    <span class="sidebar-label flex-1 truncate">Reservasi & Walk-In</span>
                 </button>
 
                 <button onclick="switchTab('inhouse')" data-tab="inhouse" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
-                    <span class="flex items-center gap-3">
-                        <span class="text-base shrink-0">🧾</span>
-                        <span class="sidebar-label whitespace-nowrap">In-House & Folio</span>
-                    </span>
-                    <span class="sidebar-badge text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $reservations->count() }}</span>
+                    <span class="text-base shrink-0">🧾</span>
+                    <span class="sidebar-label flex-1 truncate">In-House & Folio</span>
+                    <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $reservations->count() }}</span>
                 </button>
 
-                                <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
-                    <span class="flex items-center gap-3">
-                        <span class="text-base shrink-0">💳</span>
-                        <span class="sidebar-label whitespace-nowrap">Pembayaran & Settlement</span>
-                    </span>
-                    
+                <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                    <span class="text-base shrink-0">💳</span>
+                    <span class="sidebar-label flex-1 truncate">Pembayaran & Settlement</span>
                 </a>
 
-                
                 @if(in_array(auth()->user()->role, ['admin', 'master']))
                     <a href="{{ route('fo.charge-indicators.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                         <span class="text-base shrink-0">⚠️</span>
-                        <span class="sidebar-label whitespace-nowrap">Indikator Charge</span>
+                        <span class="sidebar-label flex-1 truncate">Indikator Charge</span>
                     </a>
                 @endif
 
                 <button onclick="switchTab('reports')" data-tab="reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="text-base shrink-0">💰</span>
-                    <span class="sidebar-label whitespace-nowrap">Cash Report & CRM</span>
+                    <span class="sidebar-label flex-1 truncate">Cash Report & CRM</span>
                 </button>
 
                 <button onclick="switchTab('master-data')" data-tab="master-data" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
-                    <span class="flex items-center gap-3">
-                        <span class="text-base shrink-0">⚙️</span>
-                        <span class="sidebar-label whitespace-nowrap">Master Kamar & Vacation</span>
-                    </span>
-                    
+                    <span class="text-base shrink-0">⚙️</span>
+                    <span class="sidebar-label flex-1 truncate">Master Kamar & Vacation</span>
                 </button>
-                
 
                 @if(auth()->user()->isMaster())
                     <a href="{{ route('fo.users.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
-                        <span class="flex items-center gap-3">
-                            <span class="text-base shrink-0">👑</span>
-                            <span class="sidebar-label whitespace-nowrap">Database User (Master)</span>
-                        </span>
-                        
+                        <span class="text-base shrink-0">👑</span>
+                        <span class="sidebar-label flex-1 truncate">Database User (Master)</span>
                     </a>
                 @endif
             </nav>
