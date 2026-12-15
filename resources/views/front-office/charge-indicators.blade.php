@@ -97,7 +97,7 @@
                                     <td class="p-2.5 text-right whitespace-nowrap space-x-1">
                                         <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs">Simpan</button>
                                 </form>
-                                <form action="{{ route('fo.charge-indicators.destroy', $ci) }}" method="POST" class="inline" onsubmit="return confirm('Hapus indikator charge ini?')">
+                                <form action="{{ route('fo.charge-indicators.destroy', $ci) }}" method="POST" class="inline">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xs">Hapus</button>
                                 </form>
@@ -113,5 +113,46 @@
             </div>
         </div>
     </main>
+<div id="hms-delete-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4">
+        <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shrink-0">🗑️</div>
+            <div class="space-y-1">
+                <h3 id="hms-del-title" class="text-base font-extrabold text-slate-900">Konfirmasi Hapus Data</h3>
+                <p id="hms-del-msg" class="text-xs text-slate-600 leading-relaxed">Data yang dipilih akan dihapus permanen. Lanjutkan?</p>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+            <button type="button" id="hms-del-cancel" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-extrabold">Batal</button>
+            <button type="button" id="hms-del-confirm" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">Ya, Hapus</button>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+    let targetForm = null;
+    document.addEventListener('submit', function(e){
+        const f = e.target;
+        if (!(f instanceof HTMLFormElement) || f.dataset.hmsConfirmed === '1') return;
+        const m = f.querySelector('input[name="_method"]');
+        if (m && m.value.toUpperCase() === 'DELETE') {
+            e.preventDefault();
+            targetForm = f;
+            const tr = f.closest('tr');
+            const inp = tr ? tr.querySelector('input[type="text"]') : null;
+            const lbl = inp && inp.value ? inp.value.trim() : '';
+            document.getElementById('hms-del-title').textContent = lbl ? `Hapus "${lbl}"?` : 'Konfirmasi Hapus Data?';
+            document.getElementById('hms-del-msg').textContent = lbl ? `Data "${lbl}" akan dihapus permanen dari sistem. Lanjutkan?` : 'Data yang dipilih akan dihapus permanen. Lanjutkan?';
+            const modal = document.getElementById('hms-delete-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        }
+    }, true);
+    document.addEventListener('DOMContentLoaded', function(){
+        const modal = document.getElementById('hms-delete-modal');
+        document.getElementById('hms-del-cancel')?.addEventListener('click', () => { targetForm = null; modal.classList.add('hidden'); modal.classList.remove('flex'); });
+        document.getElementById('hms-del-confirm')?.addEventListener('click', () => { if (targetForm) { targetForm.dataset.hmsConfirmed = '1'; targetForm.submit(); } });
+    });
+})();
+</script>
 </body>
 </html>
