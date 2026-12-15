@@ -704,7 +704,7 @@ setInterval(() => {
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-100">
-                                        @forelse($recentAttendances as $att)
+                                        @forelse(($lecturerAttendances ?? collect()) as $att)
                                             <tr class="hover:bg-slate-50/70">
                                                 <td class="p-2.5">
                                                     <div class="font-extrabold text-slate-900">{{ $att->displayName() }}</div>
