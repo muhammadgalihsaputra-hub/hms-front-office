@@ -35,6 +35,11 @@ class FrontOfficeController extends Controller
                     $t->timestamps();
                 });
             }
+                        if (Schema::hasTable('lecturer_attendances') && !Schema::hasColumn('lecturer_attendances', 'duration_minutes')) {
+                Schema::table('lecturer_attendances', function ($t) {
+                    $t->integer('duration_minutes')->nullable()->after('checked_out_at');
+                });
+            }
             if (Schema::hasTable('lecturer_attendances') && !Schema::hasColumn('lecturer_attendances', 'lecturer_name')) {
                 Schema::table('lecturer_attendances', function ($t) {
                     $t->string('lecturer_name')->nullable()->after('user_id');

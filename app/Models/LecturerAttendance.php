@@ -14,21 +14,38 @@ class LecturerAttendance extends Model
         'topic',
         'checked_in_at',
         'checked_out_at',
+        'duration_minutes',
         'notes',
     ];
 
     protected $casts = [
         'checked_in_at' => 'datetime',
         'checked_out_at' => 'datetime',
+        'duration_minutes' => 'integer',
     ];
 
-    public function user()
+    public function lecturer()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function displayName(): string
+    public function getFormattedDurationAttribute(): string
     {
-        return $this->lecturer_name ?: ($this->user?->name ?? 'Pengajar');
+        $mins = (int) ($this->duration_minutes ?? 0);
+        if ($mins <= 0 && $this->checked_in_at && $this->checked_out_at) {
+            $mins = max(1, (int) $this->checked_in_at->diffInMinutes($this->checked_out_at));
+        }
+        if ($mins <= 0) {
+            return 'Sedang berlangsung';
+        }
+        $jam = intdiv($mins, 60);
+        $sisaMenit = $mins % 60;
+        if ($jam > 0 && $sisaMenit > 0) {
+            return "{$jam} Jam {$sisaMenit} Menit ({$mins} mnt)";
+        }
+        if ($jam > 0) {
+            return "{$jam} Jam ({$mins} mnt)";
+        }
+        return "{$mins} Menit";
     }
 }
