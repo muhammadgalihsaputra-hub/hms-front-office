@@ -490,7 +490,7 @@ class FrontOfficeController extends Controller
         if ($teachingStatus !== 'mengajar') {
             $checkedOutAt = $checkedInAt->copy();
             $totalMinutes = 0;
-        } elseif ($submitMode === 'completed' || !empty($validated['check_out_time'])) {
+        } elseif ($submitMode === 'completed') {
             if (!empty($validated['check_out_time'])) {
                 $checkedOutAt = Carbon::parse($dateStr . ' ' . $validated['check_out_time']);
                 if ($checkedOutAt->lessThan($checkedInAt)) {

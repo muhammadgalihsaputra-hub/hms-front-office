@@ -2480,24 +2480,12 @@ window.toggleSidebarGroup = function(groupName, btnEl) {
     } catch (e) {}
 };
 
-// Inisialisasi langsung (karena script ini diletakkan tepat sebelum @if(!in_array(auth()->user()->role, ['admin', 'master']))
-<script>
-/* BLOCK_STUDENT_MASTER_TAB */
-document.addEventListener('DOMContentLoaded', function() {
-    const secMaster = document.getElementById('section-master-data') || document.getElementById('tab-master-data');
-    if (secMaster) secMaster.remove();
-    if (window.location.hash === '#master-data' || window.location.search.includes('master-data')) {
-        if (typeof switchTab === 'function') switchTab('dashboard');
-    }
-});
-</script>
-@endif
-</body>)
+// Inisialisasi langsung saat DOM siap
 (function initDynamicSidebar() {
-    const sb = document.getElementById('sidebar');
+    const sb = document.getElementById('app-sidebar') || document.getElementById('sidebar');
     try {
         if (sb && localStorage.getItem('hms_sidebar_mini') === '1' && window.innerWidth >= 1024) {
-            sb.classList.add('is-minimized');
+            sb.classList.add('sidebar-mini');
         }
         const savedGroups = JSON.parse(localStorage.getItem('hms_sidebar_groups') || '{}');
         document.querySelectorAll('.sidebar-group').forEach(function(group) {
@@ -2515,7 +2503,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const pop = document.getElementById('sidebar-mini-popover');
         if (!pop || pop.classList.contains('hidden')) return;
         if (!pop.contains(e.target) && !e.target.closest('.sidebar-group-btn')) {
-            window.closeSidebarPopover();
+            if (typeof window.closeSidebarPopover === 'function') window.closeSidebarPopover();
         }
     });
 })();
@@ -2546,6 +2534,7 @@ if (_origSwitchTab) {
     };
 }
 </script>
+
 @if(!in_array(auth()->user()->role, ['admin', 'master']))
 <script>
 /* BLOCK_STUDENT_MASTER_TAB */
