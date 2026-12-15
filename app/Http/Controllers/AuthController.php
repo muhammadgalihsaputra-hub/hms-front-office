@@ -9,6 +9,13 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    private function authorizeMasterOnly(): void
+    {
+        if (!Auth::check() || !Auth::user()->isMaster()) {
+            abort(403, 'Akses ditolak: Halaman & database user hanya dapat diakses oleh role Master (Dosen / Petinggi).');
+        }
+    }
+
     public function showLogin()
     {
         if (Auth::check()) {
@@ -46,7 +53,7 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'nidn_nim' => 'nullable|string|max:50',
-            'role' => 'required|in:admin,dosen,front_office',
+            'role' => 'required|in:master,admin,front_office',
             'password' => 'required|string|min:6|confirmed',
         ]);
 
@@ -72,13 +79,45 @@ class AuthController extends Controller
         return redirect()->route('login')->with('success', 'Anda telah keluar dari sistem.');
     }
 
+    public function usersIndex(Request $request)
+    {
+        $this->authorizeMasterOnly();
+
+        $search = trim((string) $request->input('q', ''));
+        $roleFilter = $request->input('role', '');
+
+        $query = User::query();
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('nidn_nim', 'like', "%{$search}%");
+            });
+        }
+        if (in_array($roleFilter, ['master', 'admin', 'front_office'], true)) {
+            $query->where('role', $roleFilter);
+        }
+
+        $users = $query->orderByRaw("FIELD(role, 'master', 'admin', 'front_office')")->orderBy('name')->get();
+        $counts = [
+            'total' => User::count(),
+            'master' => User::where('role', 'master')->count(),
+            'admin' => User::where('role', 'admin')->count(),
+            'front_office' => User::where('role', 'front_office')->count(),
+        ];
+
+        return view('users.index', compact('users', 'counts', 'search', 'roleFilter'));
+    }
+
     public function storeUser(Request $request)
     {
+        $this->authorizeMasterOnly();
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'nidn_nim' => 'nullable|string|max:50',
-            'role' => 'required|in:admin,dosen,front_office',
+            'role' => 'required|in:master,admin,front_office',
             'password' => 'required|string|min:6',
         ]);
 
@@ -90,16 +129,18 @@ class AuthController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        return back()->with('success', 'User baru berhasil ditambahkan.');
+        return back()->with('success', 'User baru berhasil ditambahkan ke database.');
     }
 
     public function updateUser(Request $request, User $user)
     {
+        $this->authorizeMasterOnly();
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
             'nidn_nim' => 'nullable|string|max:50',
-            'role' => 'required|in:admin,dosen,front_office',
+            'role' => 'required|in:master,admin,front_office',
             'password' => 'nullable|string|min:6',
         ]);
 
@@ -121,10 +162,12 @@ class AuthController extends Controller
 
     public function destroyUser(User $user)
     {
+        $this->authorizeMasterOnly();
+
         if (Auth::id() === $user->id) {
-            return back()->with('error', 'Tidak dapat menghapus akun Anda sendiri yang sedang aktif.');
+            return back()->withErrors(['user' => 'Tidak dapat menghapus akun Anda sendiri yang sedang aktif.']);
         }
         $user->delete();
-        return back()->with('success', 'Akun user berhasil dihapus.');
+        return back()->with('success', 'Akun user berhasil dihapus dari database.');
     }
 }

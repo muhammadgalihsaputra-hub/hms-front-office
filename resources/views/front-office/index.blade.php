@@ -103,10 +103,19 @@
                 <button onclick="switchTab('master-data')" data-tab="master-data" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="flex items-center gap-3">
                         <span class="text-base shrink-0">⚙️</span>
-                        <span class="sidebar-label whitespace-nowrap">Master Kamar & User</span>
+                        <span class="sidebar-label whitespace-nowrap">Master Kamar & Vacation</span>
                     </span>
                     <span class="sidebar-badge text-[10px] bg-white/10 text-emerald-100 px-1.5 py-0.5 rounded">CRUD</span>
                 </button>
+                @if(auth()->user()->isMaster())
+                    <a href="{{ route('fo.users.index') }}" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-amber-500/20 text-amber-200 border border-amber-400/30 hover:bg-amber-500/30 mt-2">
+                        <span class="flex items-center gap-3">
+                            <span class="text-base shrink-0">👑</span>
+                            <span class="sidebar-label whitespace-nowrap">Database User (Master)</span>
+                        </span>
+                        <span class="sidebar-badge text-[10px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-extrabold">CRUD</span>
+                    </a>
+                @endif
             </nav>
         </div>
 
@@ -325,11 +334,11 @@
 
                         <form action="{{ route('fo.lecturer.checkin') }}" method="POST" class="space-y-3">
                             @csrf
-                            @if(auth()->user()->isAdmin())
+                            @if(auth()->user()->isMaster() || auth()->user()->isAdmin())
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Dosen Pengampu</label>
                                     <select name="user_id" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
-                                        @foreach($users->whereIn('role', ['dosen', 'admin']) as $u)
+                                        @foreach(\App\Models\User::whereIn('role', ['master', 'admin'])->orderBy('name')->get() as $u)
                                             <option value="{{ $u->id }}" {{ $u->id === auth()->id() ? 'selected' : '' }}>{{ $u->name }} ({{ $u->roleLabel() }})</option>
                                         @endforeach
                                     </select>
@@ -969,67 +978,17 @@
                     </div>
                 </div>
 
-                {{-- C. CRUD MANAJEMEN USER & ROLE --}}
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                    <h2 class="text-base font-extrabold text-slate-900">👥 Manajemen Akun Pengguna & Role (CRUD User)</h2>
-                    <form action="{{ route('fo.users.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-6 gap-2">
-                        @csrf
-                        <input type="text" name="name" required placeholder="Nama Lengkap" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <input type="email" name="email" required placeholder="Email Akun" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <input type="text" name="nidn_nim" placeholder="NIDN / NIM" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <select name="role" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
-                            <option value="front_office">Front Office / Mhs</option>
-                            <option value="dosen">Dosen Pengampu</option>
-                            <option value="admin">Admin / Koordinator</option>
-                        </select>
-                        <input type="password" name="password" required placeholder="Password (min 6)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <button type="submit" class="py-2 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs">+ Tambah User</button>
-                    </form>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
-                                <tr>
-                                    <th class="p-2.5">Nama</th>
-                                    <th class="p-2.5">Email</th>
-                                    <th class="p-2.5">NIDN / NIM</th>
-                                    <th class="p-2.5">Role</th>
-                                    <th class="p-2.5">Reset Password</th>
-                                    <th class="p-2.5 text-right">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                @foreach($users as $u)
-                                    <tr>
-                                        <form action="{{ route('fo.users.update', $u) }}" method="POST">
-                                            @csrf @method('PUT')
-                                            <td class="p-2"><input type="text" name="name" value="{{ $u->name }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold w-full"></td>
-                                            <td class="p-2"><input type="email" name="email" value="{{ $u->email }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs w-full"></td>
-                                            <td class="p-2"><input type="text" name="nidn_nim" value="{{ $u->nidn_nim }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs w-28"></td>
-                                            <td class="p-2">
-                                                <select name="role" class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold">
-                                                    <option value="front_office" {{ $u->role === 'front_office' ? 'selected' : '' }}>Front Office</option>
-                                                    <option value="dosen" {{ $u->role === 'dosen' ? 'selected' : '' }}>Dosen</option>
-                                                    <option value="admin" {{ $u->role === 'admin' ? 'selected' : '' }}>Admin</option>
-                                                </select>
-                                            </td>
-                                            <td class="p-2"><input type="password" name="password" placeholder="Kosongkan jika tetap" class="border border-slate-200 rounded-lg px-2 py-1 text-xs w-32"></td>
-                                            <td class="p-2 text-right space-x-1">
-                                                <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Update</button>
-                                        </form>
-                                        @if(auth()->id() !== $u->id)
-                                            <form action="{{ route('fo.users.destroy', $u) }}" method="POST" class="inline">
-                                                @csrf @method('DELETE')
-                                                <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
-                                            </form>
-                                        @endif
-                                            </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                                @if(auth()->user()->isMaster())
+                    <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="text-sm font-extrabold text-amber-950">👑 Akses Khusus Petinggi & Dosen (Master)</div>
+                            <div class="text-xs text-amber-800">Kelola seluruh database akun pengguna, role akses, dan reset password melalui halaman khusus Database User.</div>
+                        </div>
+                        <a href="{{ route('fo.users.index') }}" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-xs text-center shrink-0">
+                            Buka Halaman Database User →
+                        </a>
                     </div>
-                </div>
+                @endif
             </section>
 
         </main>
@@ -1044,7 +1003,7 @@ const TAB_TITLES = {
     'reservation': 'Reservasi & Check-In Tamu',
     'inhouse': 'In-House & Guest Folio',
     'reports': 'Cash Report & Keuangan',
-    'master-data': 'Master Kamar & User (CRUD)'
+    'master-data': 'Master Kamar & Vacation (CRUD)'
 };
 
 function handleSidebarToggle() {

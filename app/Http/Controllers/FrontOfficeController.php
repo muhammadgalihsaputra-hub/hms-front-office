@@ -100,7 +100,7 @@ class FrontOfficeController extends Controller
             ->take(20)
             ->get();
 
-        $users = User::orderBy('role')->orderBy('name')->get();
+        $users = Auth::user()->isMaster() ? User::orderBy('role')->orderBy('name')->get() : collect();
 
         return view('front-office.index', compact(
             'rooms',

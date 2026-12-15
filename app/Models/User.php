@@ -36,22 +36,42 @@ class User extends Authenticatable
         return $this->hasMany(LecturerAttendance::class);
     }
 
+    public function isMaster(): bool
+    {
+        return $this->role === 'master';
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }
 
-    public function isDosen(): bool
+    public function isFrontOffice(): bool
     {
-        return $this->role === 'dosen';
+        return $this->role === 'front_office';
+    }
+
+    public function canManageUsers(): bool
+    {
+        return $this->role === 'master';
+    }
+
+    public function canManageRooms(): bool
+    {
+        return in_array($this->role, ['master', 'admin', 'front_office'], true);
+    }
+
+    public function canTeachAttendance(): bool
+    {
+        return in_array($this->role, ['master', 'admin'], true);
     }
 
     public function roleLabel(): string
     {
         return match ($this->role) {
-            'admin' => 'Admin / Koordinator',
-            'dosen' => 'Dosen Pengampu',
-            default => 'Front Office / Mahasiswa',
+            'master' => 'Master (Dosen & Petinggi)',
+            'admin' => 'Admin (Staff Poljan)',
+            default => 'Front Office (Mahasiswa)',
         };
     }
 }
