@@ -603,7 +603,7 @@ setInterval(() => {
                                     </div>
 
                                     <form action="{{ route('fo.lecturer.checkout', $act, false) }}" method="POST" data-no-ajax="true"
-                                          onsubmit="return confirm('Konfirmasi Check-Out final untuk {{ addslashes($act->displayName()) }}? Sesi yang sudah di-Check-Out tidak dapat dibuka kembali.');"
+                                          data-confirm-checkout="Konfirmasi Check-Out final untuk {{ addslashes($act->displayName()) }}? Sesi yang sudah di-Check-Out tidak dapat dibuka kembali.. Sesi yang sudah di-Check-Out bersifat final dan tidak dapat dibuka kembali."
                                           class="pt-2.5 border-t border-white/15 flex items-center justify-between gap-2">
                                         @csrf
                                         <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="rounded-lg bg-slate-900 border border-slate-600 text-white px-2 py-1 text-xs font-bold">
@@ -737,16 +737,12 @@ setInterval(() => {
                             </div>
 
                             {{-- 2 TOMBOL AKSI JELAS: CHECK-IN BERLANGSUNG VS SIMPAN REKAP SELESAI --}}
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                                                        <div class="pt-1">
                                 <button type="submit" id="btn-checkin-live"
                                     onclick="document.getElementById('lec-submit-mode').value='checkin'"
-                                    class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-xs transition">
-                                    ▶ Check-In (Sedang Berlangsung)
-                                </button>
-                                <button type="submit"
-                                    onclick="document.getElementById('lec-submit-mode').value='completed'"
-                                    class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-amber-300 font-extrabold text-xs shadow-xs transition">
-                                    ✓ Simpan Sesi Selesai / Rekap
+                                    class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <span>▶</span>
+                                    <span>Check-In Mengajar (Mulai Sesi)</span>
                                 </button>
                             </div>
                         </form>
@@ -754,81 +750,6 @@ setInterval(() => {
 
                     {{-- KANAN (7 KOLOM): PAPAN DOSEN MENGAJAR HARI INI (MULTI-DOSEN 1-KLIK CHECK-OUT) + REKAPITULASI --}}
                     <div class="lg:col-span-7 space-y-6">
-                        {{-- 1. PAPAN DOSEN SEDANG MENGAJAR HARI INI (BISA BANYAK DOSEN SEKALIGUS & PILIH SIAPA DULUAN SELESAI) --}}
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3.5">
-                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                                <div>
-                                    <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                        Dosen Mengajar Hari Ini / Sedang Aktif ({{ $activeAttendances->count() }})
-                                    </h3>
-                                    <p class="text-[11px] text-slate-500">Pilih kartu dosen yang sudah mengembalikan absensi ke FO untuk langsung Check-Out</p>
-                                </div>
-
-                                @if($activeAttendances->count() > 1)
-                                    <input type="text" id="filter-active-lecturer" oninput="filterActiveLecturers(this.value)"
-                                        placeholder="🔍 Cari nama / kelas dosen..."
-                                        class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold w-full sm:w-52">
-                                @endif
-                            </div>
-
-                            @if($activeAttendances->isEmpty())
-                                <div class="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-400">
-                                    Belum ada dosen yang sedang mengajar saat ini. Input data dosen di form kiri lalu klik <strong>▶ Check-In (Sedang Berlangsung)</strong> saat dosen mengambil absensi di FO.
-                                </div>
-                            @else
-                                <div id="active-lecturers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                    @foreach($activeAttendances as $act)
-                                        <div class="active-lecturer-card p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:border-emerald-400 transition flex flex-col justify-between gap-3"
-                                            data-search="{{ strtolower($act->displayName() . ' ' . $act->course_name . ' ' . $act->class_group . ' ' . $act->study_program) }}">
-                                            <div class="space-y-1.5">
-                                                <div class="flex items-start justify-between gap-2">
-                                                    <div>
-                                                        <div class="text-sm font-black text-slate-900 leading-snug">{{ $act->displayName() }}</div>
-                                                        @if($act->study_program)
-                                                            <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-emerald-800 text-white text-[10px] font-bold">{{ $act->study_program }}</span>
-                                                        @endif
-                                                    </div>
-                                                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold shrink-0">
-                                                        Masuk {{ $act->checked_in_at?->format('H:i') }}
-                                                    </span>
-                                                </div>
-
-                                                <div class="text-xs font-bold text-emerald-950">
-                                                    📚 {{ $act->course_name }}
-                                                </div>
-                                                <div class="text-[11px] text-slate-600">
-                                                    @if($act->class_group) <span>Kelas: <strong>{{ $act->class_group }}</strong></span> @endif
-                                                    @if($act->semester) <span>&bull; {{ $act->semester }}</span> @endif
-                                                    @if($act->duration_minutes)
-                                                        <div class="text-amber-800 font-semibold mt-0.5">
-                                                            Estimasi: {{ $act->formatted_duration }} (s/d {{ $act->checked_in_at?->copy()->addMinutes($act->duration_minutes)->format('H:i') }})
-                                                        </div>
-                                                    @endif
-                                                </div>
-
-                                                <div class="text-[11px] font-extrabold text-emerald-700" data-realtime-start="{{ $act->checked_in_at?->toIso8601String() }}">
-                                                    ⏱️ Sedang mengajar: {{ $act->checked_in_at?->diffForHumans(null, true) }}
-                                                </div>
-                                            </div>
-
-                                            {{-- AKSI 1-KLIK CHECK-OUT SAAT DOSEN MENGEMBALIKAN ABSENSI --}}
-                                            <form action="{{ route('fo.lecturer.checkout', $act, false) }}" method="POST" data-no-ajax="true" class="pt-2.5 border-t border-emerald-200/80 flex items-center justify-between gap-2">
-                                                @csrf
-                                                <div class="flex items-center gap-1.5">
-                                                    <span class="text-[10px] font-bold text-slate-600">Jam Keluar:</span>
-                                                    <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="border border-slate-300 bg-white rounded-lg px-2 py-1 text-xs font-bold">
-                                                </div>
-                                                <button type="submit" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-xs transition">
-                                                    ⏹ Check-Out
-                                                </button>
-                                            </form>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            @endif
-                        </div>
-
                         {{-- 2. NAVIGASI MAJU / MUNDUR RENTANG TANGGAL & REKAPITULASI MENGAJAR --}}
                         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -2719,6 +2640,94 @@ setInterval(function() {
     } else {
         applyInitialSidebarState();
     }
+})();
+</script>
+{{-- ==================== MODAL KONFIRMASI AKSI / CHECK-OUT (TENGAH LAYAR) ==================== --}}
+<div id="hms-action-confirm-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs transition-opacity">
+    <div id="hms-action-confirm-card" class="bg-white w-full max-w-md rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 transform transition-all scale-95 opacity-0">
+        <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl shrink-0">
+                ⏹️
+            </div>
+            <div class="space-y-1">
+                <h3 id="hms-act-title" class="text-base font-extrabold text-slate-900">Konfirmasi Check-Out Mengajar</h3>
+                <p id="hms-act-msg" class="text-xs text-slate-600 leading-relaxed">
+                    Apakah Anda yakin ingin menyelesaikan sesi mengajar ini?
+                </p>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+            <button type="button" id="hms-act-cancel" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-extrabold transition cursor-pointer">
+                Batal
+            </button>
+            <button type="button" id="hms-act-confirm" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+                Ya, Check-Out Sekarang
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+(function() {
+    let pendingActionForm = null;
+
+    function openCenterConfirmModal(form, message) {
+        const modal = document.getElementById('hms-action-confirm-modal');
+        const card = document.getElementById('hms-action-confirm-card');
+        const msgEl = document.getElementById('hms-act-msg');
+        if (!modal || !card) {
+            form.submit();
+            return;
+        }
+        pendingActionForm = form;
+        if (msgEl) msgEl.textContent = message;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => {
+            card.classList.remove('scale-95', 'opacity-0');
+            card.classList.add('scale-100', 'opacity-100');
+        });
+    }
+
+    function closeCenterConfirmModal() {
+        const modal = document.getElementById('hms-action-confirm-modal');
+        const card = document.getElementById('hms-action-confirm-card');
+        pendingActionForm = null;
+        if (!modal || !card) return;
+        card.classList.remove('scale-100', 'opacity-100');
+        card.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }, 150);
+    }
+
+    document.addEventListener('submit', function(e) {
+        const form = e.target;
+        if (form && form.dataset && form.dataset.confirmCheckout) {
+            e.preventDefault();
+            e.stopPropagation();
+            openCenterConfirmModal(form, form.dataset.confirmCheckout);
+        }
+    }, true);
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const cancelBtn = document.getElementById('hms-act-cancel');
+        const confirmBtn = document.getElementById('hms-act-confirm');
+        const modal = document.getElementById('hms-action-confirm-modal');
+
+        if (cancelBtn) cancelBtn.addEventListener('click', closeCenterConfirmModal);
+        if (modal) modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeCenterConfirmModal();
+        });
+        if (confirmBtn) confirmBtn.addEventListener('click', function() {
+            if (pendingActionForm) {
+                const f = pendingActionForm;
+                delete f.dataset.confirmCheckout;
+                closeCenterConfirmModal();
+                f.submit();
+            }
+        });
+    });
 })();
 </script>
 </body>
