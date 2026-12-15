@@ -688,6 +688,9 @@ class FrontOfficeController extends Controller
     // ==================== CRUD INDIKATOR CHARGE ====================
     public function storeChargeIndicator(Request $request)
     {
+        /* GUARD_storeChargeIndicator */
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Indikator Charge hanya untuk Admin / Master.'); }
+
         $validated = $request->validate([
             'name' => 'required|string|max:120|unique:charge_indicators,name',
             'category' => 'required|string|max:50',
@@ -708,6 +711,9 @@ class FrontOfficeController extends Controller
 
     public function updateChargeIndicator(Request $request, ChargeIndicator $chargeIndicator)
     {
+        /* GUARD_updateChargeIndicator */
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Indikator Charge hanya untuk Admin / Master.'); }
+
         $validated = $request->validate([
             'name' => 'required|string|max:120|unique:charge_indicators,name,' . $chargeIndicator->id,
             'category' => 'required|string|max:50',
@@ -729,6 +735,9 @@ class FrontOfficeController extends Controller
 
     public function destroyChargeIndicator(ChargeIndicator $chargeIndicator)
     {
+        /* GUARD_destroyChargeIndicator */
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Indikator Charge hanya untuk Admin / Master.'); }
+
         $chargeIndicator->delete();
         return back()->with('success', 'Indikator charge berhasil dihapus.');
     }

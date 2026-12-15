@@ -21,21 +21,21 @@
     .sidebar-mini .nav-btn { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
 </style>
 <script>
-function handleSidebarToggle() {
+function _legacy_handleSidebarToggle() {
     const sb = document.getElementById('app-sidebar');
     const ov = document.getElementById('sidebar-backdrop');
     if (!sb) return;
     sb.classList.toggle('-translate-x-full');
     if (ov) ov.classList.toggle('hidden');
 }
-function toggleDesktopSidebarMini() {
+function _legacy_toggleDesktopSidebarMini() {
     const sb = document.getElementById('app-sidebar');
     const ic = document.getElementById('sidebar-collapse-icon');
     if (!sb) return;
     sb.classList.toggle('sidebar-mini');
     if (ic) ic.classList.toggle('rotate-180');
 }
-function toggleSidebarGroup(groupName, btn) {
+function _legacy_toggleSidebarGroup(groupName, btn) {
     const grp = btn.closest('.sidebar-group');
     if (!grp) return;
     const items = grp.querySelector('.sidebar-group-items');
@@ -54,7 +54,7 @@ function smoothGoBack(fallbackUrl) {
 </head>
 <body class="bg-stone-100 text-slate-800 antialiased min-h-screen">
 <!-- UNIFIED_SHELL_START -->
-<div id="sidebar-backdrop" onclick="handleSidebarToggle()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+<div id="sidebar-backdrop" onclick="window.handleSidebarToggle()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
 <div class="min-h-screen flex">
     <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-emerald-900 text-white flex flex-col justify-between transition-all duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto shrink-0 shadow-xl">
         <div>
@@ -68,12 +68,12 @@ function smoothGoBack(fallbackUrl) {
                         <div class="text-[11px] text-amber-300 font-medium">Lab Perhotelan Terpadu</div>
                     </div>
                 </a>
-                <button type="button" onclick="handleSidebarToggle()" class="lg:hidden text-emerald-200 hover:text-white p-1">✕</button>
+                <button type="button" onclick="window.handleSidebarToggle()" class="lg:hidden text-emerald-200 hover:text-white p-1">✕</button>
             </div>
 
             <div class="px-3 pt-2.5 pb-1 flex items-center justify-between">
                 <span class="sidebar-label text-[10px] font-bold uppercase tracking-widest text-emerald-300/60">Navigasi Terpadu</span>
-                <button type="button" onclick="toggleDesktopSidebarMini()" title="Perkecil / Perlebar Sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-950/60 text-emerald-200 hover:bg-emerald-700 hover:text-white transition mx-auto lg:mx-0">
+                <button type="button" onclick="window.toggleDesktopSidebarMini()" title="Perkecil / Perlebar Sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-950/60 text-emerald-200 hover:bg-emerald-700 hover:text-white transition mx-auto lg:mx-0">
                     <svg id="sidebar-collapse-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
                     </svg>
@@ -196,7 +196,7 @@ function smoothGoBack(fallbackUrl) {
 <div class="flex-1 flex flex-col min-w-0 pb-16 lg:pb-0">
     <header class="bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20 shadow-2xs">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <button type="button" onclick="handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition shrink-0" title="Menu Navigasi">☰</button>
+            <button type="button" onclick="window.handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition shrink-0" title="Menu Navigasi">☰</button>
             <button type="button" onclick="smoothGoBack('{{ route('fo.index') }}#dashboard')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 hover:border-emerald-300 text-xs font-bold transition shrink-0">
                 <span>←</span>
                 <span>Kembali</span>
@@ -351,14 +351,15 @@ function smoothGoBack(fallbackUrl) {
             <span>←</span>
             <span>Kembali ke Dashboard</span>
         </button>
-        <button type="button" onclick="handleSidebarToggle()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs">
+        <button type="button" onclick="window.handleSidebarToggle()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs">
             ☰ Menu
         </button>
     </div>
 </div>
 </div>
 <!-- UNIFIED_SHELL_END -->
-<!-- UNIFIED_SIDEBAR_ENGINE -->
+
+<!-- MASTER_UNIFIED_SIDEBAR_V2 -->
 <style>
     @media (min-width: 1024px) {
         #app-sidebar.sidebar-mini { width: 5.25rem !important; }
@@ -369,72 +370,86 @@ function smoothGoBack(fallbackUrl) {
         #app-sidebar.sidebar-mini .reset-btn-text { display: none !important; }
         #app-sidebar.sidebar-mini .sidebar-mini-icon { display: inline-block !important; }
         #app-sidebar.sidebar-mini .nav-btn,
+        #app-sidebar.sidebar-mini .hk-nav-btn,
         #app-sidebar.sidebar-mini .sidebar-group-btn { justify-content: center !important; padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
     }
 </style>
 <script>
-window.handleSidebarToggle = function() {
-    const sb = document.getElementById('app-sidebar') || document.getElementById('sidebar');
-    if (!sb) return;
-    let ov = document.getElementById('sidebar-backdrop') || document.getElementById('sidebar-overlay');
-    if (!ov) {
-        ov = document.createElement('div');
-        ov.id = 'sidebar-backdrop';
-        ov.className = 'fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden';
-        ov.onclick = window.handleSidebarToggle;
-        document.body.appendChild(ov);
+(function() {
+    function getSidebarEl() {
+        return document.getElementById('app-sidebar') || document.getElementById('sidebar');
     }
-
-    if (window.innerWidth >= 1024) {
-        // Di desktop, tombol hamburger ☰ juga bisa buka/tutup mini sidebar
-        window.toggleDesktopSidebarMini();
-    } else {
-        const isClosed = sb.classList.contains('-translate-x-full');
-        sb.classList.toggle('-translate-x-full', !isClosed);
-        ov.classList.toggle('hidden', !isClosed);
-    }
-};
-
-window.toggleDesktopSidebarMini = function() {
-    const sb = document.getElementById('app-sidebar') || document.getElementById('sidebar');
-    const ic = document.getElementById('sidebar-collapse-icon');
-    if (!sb) return;
-    const isMini = sb.classList.toggle('sidebar-mini');
-    if (ic) ic.classList.toggle('rotate-180', isMini);
-    try { localStorage.setItem('hms_sidebar_mini', isMini ? '1' : '0'); } catch (e) {}
-};
-
-window.toggleSidebarGroup = function(groupName, btn) {
-    const sb = document.getElementById('app-sidebar');
-    // Jika sidebar sedang mode mini di desktop, lebarkan dulu agar sub-menu terlihat jelas
-    if (sb && sb.classList.contains('sidebar-mini') && window.innerWidth >= 1024) {
-        window.toggleDesktopSidebarMini();
-    }
-    const grp = btn ? btn.closest('.sidebar-group') : document.querySelector('.sidebar-group[data-group="' + groupName + '"]');
-    if (!grp) return;
-    const items = grp.querySelector('.sidebar-group-items');
-    const chev = grp.querySelector('.sidebar-chevron');
-    if (!items) return;
-    const willOpen = items.classList.contains('hidden');
-    items.classList.toggle('hidden', !willOpen);
-    if (chev) chev.classList.toggle('rotate-180', willOpen);
-    try {
-        const state = JSON.parse(localStorage.getItem('hms_sidebar_groups') || '{}');
-        state[groupName] = willOpen;
-        localStorage.setItem('hms_sidebar_groups', JSON.stringify(state));
-    } catch (e) {}
-};
-
-document.addEventListener('DOMContentLoaded', function() {
-    const sb = document.getElementById('app-sidebar');
-    const ic = document.getElementById('sidebar-collapse-icon');
-    try {
-        if (sb && localStorage.getItem('hms_sidebar_mini') === '1' && window.innerWidth >= 1024) {
-            sb.classList.add('sidebar-mini');
-            if (ic) ic.classList.add('rotate-180');
+    function ensureBackdrop() {
+        let ov = document.getElementById('sidebar-backdrop') || document.getElementById('sidebar-overlay');
+        if (!ov) {
+            ov = document.createElement('div');
+            ov.id = 'sidebar-backdrop';
+            ov.className = 'fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden';
+            ov.addEventListener('click', function() { window.handleSidebarToggle(false); });
+            document.body.appendChild(ov);
         }
-    } catch (e) {}
-});
+        return ov;
+    }
+
+    window.toggleDesktopSidebarMini = function() {
+        const sb = getSidebarEl();
+        if (!sb) return;
+        const isMini = sb.classList.toggle('sidebar-mini');
+        const ic = document.getElementById('sidebar-collapse-icon');
+        if (ic) ic.classList.toggle('rotate-180', isMini);
+        try { localStorage.setItem('hms_sidebar_mini', isMini ? '1' : '0'); } catch (e) {}
+    };
+
+    window.handleSidebarToggle = function(forceState) {
+        const sb = getSidebarEl();
+        if (!sb) return;
+        if (window.innerWidth >= 1024) {
+            window.toggleDesktopSidebarMini();
+            return;
+        }
+        const ov = ensureBackdrop();
+        const willOpen = typeof forceState === 'boolean' ? forceState : sb.classList.contains('-translate-x-full');
+        sb.classList.toggle('-translate-x-full', !willOpen);
+        ov.classList.toggle('hidden', !willOpen);
+    };
+
+    window.toggleSidebarGroup = function(groupName, btn) {
+        const sb = getSidebarEl();
+        if (sb && sb.classList.contains('sidebar-mini') && window.innerWidth >= 1024) {
+            window.toggleDesktopSidebarMini();
+        }
+        const grp = btn ? btn.closest('.sidebar-group') : document.querySelector('.sidebar-group[data-group="' + groupName + '"]');
+        if (!grp) return;
+        const items = grp.querySelector('.sidebar-group-items');
+        const chev = grp.querySelector('.sidebar-chevron');
+        if (!items) return;
+        const willOpen = items.classList.contains('hidden');
+        items.classList.toggle('hidden', !willOpen);
+        if (chev) chev.classList.toggle('rotate-180', willOpen);
+        try {
+            const state = JSON.parse(localStorage.getItem('hms_sidebar_groups') || '{}');
+            state[groupName] = willOpen;
+            localStorage.setItem('hms_sidebar_groups', JSON.stringify(state));
+        } catch (e) {}
+    };
+
+    function applyInitialSidebarState() {
+        const sb = getSidebarEl();
+        const ic = document.getElementById('sidebar-collapse-icon');
+        try {
+            if (sb && localStorage.getItem('hms_sidebar_mini') === '1' && window.innerWidth >= 1024) {
+                sb.classList.add('sidebar-mini');
+                if (ic) ic.classList.add('rotate-180');
+            }
+        } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyInitialSidebarState);
+    } else {
+        applyInitialSidebarState();
+    }
+})();
 </script>
 </body>
 </html>
