@@ -44,6 +44,78 @@ function syncLecturerDurationFromTimes() {
         setLecturerPreset(diff);
     }
 }
+function setLecturerPreset(totalMins) {
+    const h = Math.floor(totalMins / 60);
+    const m = totalMins % 60;
+    document.getElementById('lec-dur-hours').value = h;
+    document.getElementById('lec-dur-mins').value = m;
+    updateLecturerDurPreview(true);
+}
+
+function updateLecturerDurPreview(autoFillOut = false) {
+    const h = parseInt(document.getElementById('lec-dur-hours')?.value || 0, 10);
+    const m = parseInt(document.getElementById('lec-dur-mins')?.value || 0, 10);
+    const total = (h * 60) + m;
+    const prev = document.getElementById('lec-dur-preview');
+    if (prev) {
+        if (total <= 0) {
+            prev.textContent = '0 Menit';
+        } else if (h > 0 && m > 0) {
+            prev.textContent = `${h} Jam ${m} Menit (${total} Menit)`;
+        } else if (h > 0) {
+            prev.textContent = `${h} Jam (${total} Menit)`;
+        } else {
+            prev.textContent = `${total} Menit`;
+        }
+    }
+    if (autoFillOut && total > 0) {
+        syncEndTimeFromDuration();
+    }
+}
+
+function syncEndTimeFromDuration() {
+    const inVal = document.getElementById('lec-checkin-time')?.value;
+    const outEl = document.getElementById('lec-checkout-time');
+    if (!inVal || !outEl) return;
+    const h = parseInt(document.getElementById('lec-dur-hours')?.value || 0, 10);
+    const m = parseInt(document.getElementById('lec-dur-mins')?.value || 0, 10);
+    const total = (h * 60) + m;
+    if (total <= 0) return;
+    const [ih, im] = inVal.split(':').map(Number);
+    const endTotal = ((ih * 60) + im + total) % 1440;
+    const eh = String(Math.floor(endTotal / 60)).padStart(2, '0');
+    const em = String(endTotal % 60).padStart(2, '0');
+    outEl.value = `${eh}:${em}`;
+}
+
+function syncLecturerDurationFromTimes() {
+    const inVal = document.getElementById('lec-checkin-time')?.value;
+    const outVal = document.getElementById('lec-checkout-time')?.value;
+    if (!inVal || !outVal) return;
+    const [ih, im] = inVal.split(':').map(Number);
+    const [oh, om] = outVal.split(':').map(Number);
+    let diff = (oh * 60 + om) - (ih * 60 + im);
+    if (diff < 0) diff += 1440;
+    if (diff > 0) {
+        const h = Math.floor(diff / 60);
+        const m = diff % 60;
+        document.getElementById('lec-dur-hours').value = h;
+        document.getElementById('lec-dur-mins').value = m;
+        updateLecturerDurPreview(false);
+    }
+}
+
+setInterval(() => {
+    document.querySelectorAll('[data-realtime-start]').forEach(el => {
+        const start = new Date(el.getAttribute('data-realtime-start'));
+        if (isNaN(start.getTime())) return;
+        const diffSec = Math.max(0, Math.floor((Date.now() - start.getTime()) / 1000));
+        const hrs = Math.floor(diffSec / 3600);
+        const mins = Math.floor((diffSec % 3600) / 60);
+        const secs = diffSec % 60;
+        el.textContent = `⏱️ Berjalan realtime: ${hrs > 0 ? hrs + ' jam ' : ''}${mins} menit ${secs} detik`;
+    });
+}, 1000);
 </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1546,6 +1618,78 @@ function syncLecturerDurationFromTimes() {
         setLecturerPreset(diff);
     }
 }
+function setLecturerPreset(totalMins) {
+    const h = Math.floor(totalMins / 60);
+    const m = totalMins % 60;
+    document.getElementById('lec-dur-hours').value = h;
+    document.getElementById('lec-dur-mins').value = m;
+    updateLecturerDurPreview(true);
+}
+
+function updateLecturerDurPreview(autoFillOut = false) {
+    const h = parseInt(document.getElementById('lec-dur-hours')?.value || 0, 10);
+    const m = parseInt(document.getElementById('lec-dur-mins')?.value || 0, 10);
+    const total = (h * 60) + m;
+    const prev = document.getElementById('lec-dur-preview');
+    if (prev) {
+        if (total <= 0) {
+            prev.textContent = '0 Menit';
+        } else if (h > 0 && m > 0) {
+            prev.textContent = `${h} Jam ${m} Menit (${total} Menit)`;
+        } else if (h > 0) {
+            prev.textContent = `${h} Jam (${total} Menit)`;
+        } else {
+            prev.textContent = `${total} Menit`;
+        }
+    }
+    if (autoFillOut && total > 0) {
+        syncEndTimeFromDuration();
+    }
+}
+
+function syncEndTimeFromDuration() {
+    const inVal = document.getElementById('lec-checkin-time')?.value;
+    const outEl = document.getElementById('lec-checkout-time');
+    if (!inVal || !outEl) return;
+    const h = parseInt(document.getElementById('lec-dur-hours')?.value || 0, 10);
+    const m = parseInt(document.getElementById('lec-dur-mins')?.value || 0, 10);
+    const total = (h * 60) + m;
+    if (total <= 0) return;
+    const [ih, im] = inVal.split(':').map(Number);
+    const endTotal = ((ih * 60) + im + total) % 1440;
+    const eh = String(Math.floor(endTotal / 60)).padStart(2, '0');
+    const em = String(endTotal % 60).padStart(2, '0');
+    outEl.value = `${eh}:${em}`;
+}
+
+function syncLecturerDurationFromTimes() {
+    const inVal = document.getElementById('lec-checkin-time')?.value;
+    const outVal = document.getElementById('lec-checkout-time')?.value;
+    if (!inVal || !outVal) return;
+    const [ih, im] = inVal.split(':').map(Number);
+    const [oh, om] = outVal.split(':').map(Number);
+    let diff = (oh * 60 + om) - (ih * 60 + im);
+    if (diff < 0) diff += 1440;
+    if (diff > 0) {
+        const h = Math.floor(diff / 60);
+        const m = diff % 60;
+        document.getElementById('lec-dur-hours').value = h;
+        document.getElementById('lec-dur-mins').value = m;
+        updateLecturerDurPreview(false);
+    }
+}
+
+setInterval(() => {
+    document.querySelectorAll('[data-realtime-start]').forEach(el => {
+        const start = new Date(el.getAttribute('data-realtime-start'));
+        if (isNaN(start.getTime())) return;
+        const diffSec = Math.max(0, Math.floor((Date.now() - start.getTime()) / 1000));
+        const hrs = Math.floor(diffSec / 3600);
+        const mins = Math.floor((diffSec % 3600) / 60);
+        const secs = diffSec % 60;
+        el.textContent = `⏱️ Berjalan realtime: ${hrs > 0 ? hrs + ' jam ' : ''}${mins} menit ${secs} detik`;
+    });
+}, 1000);
 </script>
 </body>
 </html>

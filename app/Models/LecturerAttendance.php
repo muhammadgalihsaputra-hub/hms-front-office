@@ -9,8 +9,10 @@ class LecturerAttendance extends Model
     protected $fillable = [
         'user_id',
         'lecturer_name',
+        'study_program',
         'course_name',
         'class_group',
+        'semester',
         'topic',
         'checked_in_at',
         'checked_out_at',
@@ -24,7 +26,6 @@ class LecturerAttendance extends Model
         'duration_minutes' => 'integer',
     ];
 
-    
     public function displayName(): string
     {
         return $this->lecturer_name ?: ($this->user->name ?? ($this->lecturer->name ?? 'Pengajar'));

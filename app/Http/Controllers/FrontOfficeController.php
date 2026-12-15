@@ -382,57 +382,113 @@ class FrontOfficeController extends Controller
     // ==================== PRESENSI MENGAJAR DOSEN ====================
     public function lecturerCheckIn(Request $request)
     {
+        if (Schema::hasTable('lecturer_attendances')) {
+            Schema::table('lecturer_attendances', function ($t) {
+                if (!Schema::hasColumn('lecturer_attendances', 'lecturer_name')) {
+                    $t->string('lecturer_name')->nullable()->after('user_id');
+                }
+                if (!Schema::hasColumn('lecturer_attendances', 'study_program')) {
+                    $t->string('study_program', 100)->nullable()->after('lecturer_name');
+                }
+                if (!Schema::hasColumn('lecturer_attendances', 'semester')) {
+                    $t->string('semester', 30)->nullable()->after('class_group');
+                }
+                if (!Schema::hasColumn('lecturer_attendances', 'duration_minutes')) {
+                    $t->integer('duration_minutes')->nullable()->after('checked_out_at');
+                }
+            });
+        }
+
         $validated = $request->validate([
-            'lecturer_user_id' => 'nullable|exists:users,id',
-            'lecturer_name' => 'nullable|string|max:255',
-            'course_name' => 'required|string|max:255',
-            'class_group' => 'nullable|string|max:100',
-            'topic' => 'nullable|string|max:255',
-            'notes' => 'nullable|string',
+            'user_id' => 'nullable|exists:users,id',
+            'lecturer_name' => 'nullable|string|max:120',
+            'study_program' => 'nullable|string|max:100',
+            'course_name' => 'required|string|max:120',
+            'class_group' => 'nullable|string|max:60',
+            'semester' => 'nullable|string|max:30',
+            'teaching_date' => 'nullable|date',
+            'check_in_time' => 'nullable|string|max:10',
+            'check_out_time' => 'nullable|string|max:10',
+            'duration_hours' => 'nullable|integer|min:0|max:24',
+            'duration_minutes' => 'nullable|integer|min:0|max:1440',
+            'notes' => 'nullable|string|max:255',
         ]);
 
-        $selectedUser = !empty($validated['lecturer_user_id']) ? User::find($validated['lecturer_user_id']) : null;
-        $finalLecturerName = trim((string) ($validated['lecturer_name'] ?? ''));
-        if ($finalLecturerName === '' && $selectedUser) {
-            $finalLecturerName = $selectedUser->name;
+        $selectedUser = !empty($validated['user_id']) ? User::find($validated['user_id']) : null;
+        $lecturerName = trim((string) ($validated['lecturer_name'] ?? ''));
+        if ($lecturerName === '' && $selectedUser) {
+            $lecturerName = $selectedUser->name;
         }
-        if ($finalLecturerName === '') {
-            return back()->withErrors(['attendance' => 'Harap pilih nama pengajar atau ketik nama pengajar secara manual.']);
+        if ($lecturerName === '') {
+            return back()->withErrors(['lecturer_name' => 'Silakan pilih pengajar atau ketik nama pengajar terlebih dahulu.']);
         }
 
-        $alreadyActive = LecturerAttendance::where('lecturer_name', $finalLecturerName)
-            ->whereNull('checked_out_at')
-            ->first();
+        $dateStr = !empty($validated['teaching_date']) ? $validated['teaching_date'] : Carbon::today()->format('Y-m-d');
+        $inTimeStr = !empty($validated['check_in_time']) ? $validated['check_in_time'] : now()->format('H:i');
+        $checkedInAt = Carbon::parse($dateStr . ' ' . $inTimeStr);
 
-        if ($alreadyActive) {
-            return back()->withErrors(['attendance' => "Pengajar {$finalLecturerName} masih memiliki sesi aktif. Silakan Check-Out sesi sebelumnya terlebih dahulu."]);
+        $hours = (int) ($validated['duration_hours'] ?? 0);
+        $mins = (int) ($validated['duration_minutes'] ?? 0);
+        $totalMinutes = ($hours * 60) + $mins;
+
+        $checkedOutAt = null;
+        if (!empty($validated['check_out_time'])) {
+            $checkedOutAt = Carbon::parse($dateStr . ' ' . $validated['check_out_time']);
+            if ($checkedOutAt->lessThan($checkedInAt)) {
+                $checkedOutAt->addDay();
+            }
+            if ($totalMinutes <= 0) {
+                $totalMinutes = max(1, (int) $checkedInAt->diffInMinutes($checkedOutAt));
+            }
+        } elseif ($totalMinutes > 0 && $request->input('session_status') === 'completed') {
+            $checkedOutAt = (clone $checkedInAt)->addMinutes($totalMinutes);
         }
 
         LecturerAttendance::create([
-            'user_id' => $selectedUser?->id ?? Auth::id(),
-            'lecturer_name' => $finalLecturerName,
+            'user_id' => $selectedUser ? $selectedUser->id : Auth::id(),
+            'lecturer_name' => $lecturerName,
+            'study_program' => $validated['study_program'] ?? null,
             'course_name' => $validated['course_name'],
             'class_group' => $validated['class_group'] ?? null,
-            'topic' => $validated['topic'] ?? null,
-            'checked_in_at' => now(),
+            'semester' => $validated['semester'] ?? null,
+            'checked_in_at' => $checkedInAt,
+            'checked_out_at' => $checkedOutAt,
+            'duration_minutes' => $totalMinutes > 0 ? $totalMinutes : null,
             'notes' => $validated['notes'] ?? null,
         ]);
 
-        return back()->with('success', "Check-In mengajar {$finalLecturerName} berhasil dicatat oleh FO!");
+        $statusMsg = $checkedOutAt
+            ? "Presensi selesai untuk {$lecturerName} ({$checkedInAt->format('d/m/Y H:i')} - {$checkedOutAt->format('H:i')}) berhasil dicatat."
+            : "Check-In mengajar {$lecturerName} tanggal {$checkedInAt->format('d/m/Y')} pukul {$checkedInAt->format('H:i')} berhasil dicatat.";
+
+        return back()->with('success', $statusMsg);
     }
 
     public function lecturerCheckOut(Request $request, LecturerAttendance $attendance)
     {
-        if ($attendance->checked_out_at) {
-            return back()->with('success', 'Sesi mengajar ini sudah di-check-out sebelumnya.');
+        $dateStr = $attendance->checked_in_at ? $attendance->checked_in_at->format('Y-m-d') : Carbon::today()->format('Y-m-d');
+        $checkedOutAt = $request->filled('check_out_time')
+            ? Carbon::parse($dateStr . ' ' . $request->input('check_out_time'))
+            : now();
+
+        if ($attendance->checked_in_at && $checkedOutAt->lessThan($attendance->checked_in_at)) {
+            $checkedOutAt->addDay();
+        }
+
+        $manualMins = (int) $request->input('duration_minutes', 0);
+        if ($manualMins <= 0) {
+            $manualMins = (int) ($attendance->duration_minutes ?? 0);
+        }
+        if ($manualMins <= 0 && $attendance->checked_in_at) {
+            $manualMins = max(1, (int) $attendance->checked_in_at->diffInMinutes($checkedOutAt));
         }
 
         $attendance->update([
-            'checked_out_at' => now(),
-            'notes' => $request->input('notes', $attendance->notes),
+            'checked_out_at' => $checkedOutAt,
+            'duration_minutes' => $manualMins > 0 ? $manualMins : null,
         ]);
 
-        return back()->with('success', 'Check-Out Presensi Mengajar Dosen berhasil dicatat!');
+        return back()->with('success', "Check-Out mengajar {$attendance->displayName()} pukul {$checkedOutAt->format('H:i')} tercatat (Durasi: {$manualMins} menit).");
     }
 
     // ==================== CRUD DINAMIS ROOM TYPE & ROOM ====================
