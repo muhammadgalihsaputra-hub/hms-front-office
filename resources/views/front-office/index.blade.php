@@ -482,12 +482,12 @@ setInterval(() => {
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Program Studi (Prodi) *</label>
                                     <input type="text" name="study_program" required list="prodi-list" placeholder="Masukkan nama program studi" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                     <datalist id="prodi-list">
-                                        <option value="Perhotelan">
-                                        <option value="Usaha Perjalanan Wisata">
-                                        <option value="Manajemen Informatika">
-                                        <option value="Akuntansi">
-                                        <option value="Administrasi Bisnis">
-                                    </datalist>
+                                    <option value="Perhotelan">
+                                    <option value="Perbankan">
+                                    <option value="Akuntansi">
+                                    <option value="Administrasi Perkantoran">
+                                    <option value="Teknologi Komputer">
+                                </datalist>
                                 </div>
                             </div>
 
