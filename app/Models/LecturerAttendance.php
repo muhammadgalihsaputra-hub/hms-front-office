@@ -42,17 +42,17 @@ class LecturerAttendance extends Model
         return $this->lecturer_name ?: ($this->user?->name ?? 'Pengajar');
     }
 
-        public function statusLabel(): string
+            public function statusLabel(): string
     {
         $st = $this->teaching_status ?? 'mengajar';
         if (in_array($st, ['mengajar', 'selesai'], true)) {
-            return $this->checked_out_at ? 'Selesai Mengajar' : 'Sedang Mengajar';
+            return $this->checked_out_at ? 'Sudah Beres Mengajar' : 'Masih Mengajar';
         }
         return match ($st) {
             'tidak_mengajar' => 'Tidak Mengajar',
             'izin' => 'Izin / Tugas',
             'digantikan' => 'Digantikan',
-            default => 'Selesai Mengajar',
+            default => 'Sudah Beres Mengajar',
         };
     }
 

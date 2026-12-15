@@ -552,6 +552,71 @@ setInterval(() => {
                     $recapMins = ((int) ($attendanceRecap['total_minutes'] ?? 0)) % 60;
                 @endphp
 
+                                {{-- LIVE MONITOR REAL-TIME: DOSEN SEDANG MENGAJAR (BELUM CHECK-OUT) --}}
+                <div class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-2xl p-5 border border-emerald-700/60 shadow-md">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="relative flex h-3.5 w-3.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400"></span>
+                            </span>
+                            <div>
+                                <h2 class="text-sm sm:text-base font-extrabold tracking-tight flex items-center gap-2">
+                                    <span>📡 LIVE MONITOR: Dosen Masih Mengajar (Belum Check-Out)</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-400 text-slate-950">
+                                        {{ $activeAttendances->count() }} Aktif
+                                    </span>
+                                </h2>
+                                <p class="text-[11px] text-emerald-200/80">Timer berjalan otomatis secara real-time. Klik <strong>Check-Out Sekarang</strong> saat dosen selesai mengajar (bersifat final & terkunci).</p>
+                            </div>
+                        </div>
+                        <div class="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-amber-300" id="live-monitor-clock">
+                            {{ now()->format('H:i:s') }} WIB
+                        </div>
+                    </div>
+
+                    @if($activeAttendances->isEmpty())
+                        <div class="rounded-xl bg-white/5 border border-dashed border-emerald-700/70 p-4 text-center text-xs text-emerald-200/80">
+                            ✅ Semua sesi dosen hari ini telah selesai di-Check-Out. Tidak ada dosen yang sedang mengajar saat ini.
+                        </div>
+                    @else
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+                            @foreach($activeAttendances as $act)
+                                <div class="rounded-xl bg-white/10 backdrop-blur-xs border border-amber-400/40 p-3.5 flex flex-col justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-start justify-between gap-2">
+                                            <div class="font-extrabold text-sm text-white leading-snug">{{ $act->displayName() }}</div>
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/40 shrink-0">
+                                                🟡 Masih Mengajar
+                                            </span>
+                                        </div>
+                                        <div class="text-xs text-emerald-200 font-semibold mt-1">📚 {{ $act->course_name }}</div>
+                                        <div class="text-[11px] text-slate-300 mt-0.5">
+                                            @if($act->study_program) {{ $act->study_program }} &bull; @endif
+                                            @if($act->class_group) Kelas {{ $act->class_group }} &bull; @endif
+                                            Masuk: <strong class="text-white">{{ $act->checked_in_at?->format('H:i') }}</strong>
+                                        </div>
+                                        <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/70 border border-emerald-600/50 text-[11px] font-mono font-bold text-amber-300 live-stopwatch"
+                                             data-start-ts="{{ $act->checked_in_at?->timestamp ?? now()->timestamp }}">
+                                            ⏱️ Berjalan: <span class="sw-text">menghitung...</span>
+                                        </div>
+                                    </div>
+
+                                    <form action="{{ route('fo.lecturer.checkout', $act, false) }}" method="POST" data-no-ajax="true"
+                                          onsubmit="return confirm('Konfirmasi Check-Out final untuk {{ addslashes($act->displayName()) }}? Sesi yang sudah di-Check-Out tidak dapat dibuka kembali.');"
+                                          class="pt-2.5 border-t border-white/15 flex items-center justify-between gap-2">
+                                        @csrf
+                                        <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="rounded-lg bg-slate-900 border border-slate-600 text-white px-2 py-1 text-xs font-bold">
+                                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs shadow-xs transition cursor-pointer">
+                                            ⏹ Check-Out Sekarang
+                                        </button>
+                                    </form>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     {{-- KIRI (5 KOLOM): FORM INPUT PRESENSI & STATUS MENGAJAR DOSEN --}}
                     <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
@@ -878,24 +943,24 @@ setInterval(() => {
                                                 </td>
                                                 <td class="p-2.5">
                                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold {{ $badgeClass }}">
-                                                        {{ $isLive ? 'Sedang Mengajar' : $att->statusLabel() }}
+                                                        {{ $isLive ? '🟡 Masih Mengajar' : (in_array($st, ['mengajar', 'selesai']) ? '✅ Sudah Beres Mengajar' : $att->statusLabel()) }}
                                                     </span>
                                                 </td>
                                                 <td class="p-2.5 whitespace-nowrap">
                                                     <div class="font-bold text-slate-800">{{ $att->checked_in_at?->format('d/m/Y') }}</div>
-                                                    @if($st === 'mengajar')
+                                                    @if(in_array($st, ['mengajar', 'selesai']))
                                                         <div class="text-[10px] text-slate-500">
                                                             {{ $att->checked_in_at?->format('H:i') }} – {{ $att->checked_out_at ? $att->checked_out_at->format('H:i') : 'Aktif' }}
                                                         </div>
                                                     @endif
                                                 </td>
                                                 <td class="p-2.5 font-extrabold text-slate-700 whitespace-nowrap">
-                                                    {{ $st === 'mengajar' ? $att->formatted_duration : '-' }}
+                                                    {{ in_array($st, ['mengajar', 'selesai']) ? $att->formatted_duration : '-' }}
                                                 </td>
                                                 <td class="p-2.5 text-right whitespace-nowrap">
                                                     <div class="inline-flex items-center justify-end gap-1">
                                                         @if($isLive)
-                                                            <form action="{{ route('fo.lecturer.checkout', $att) }}" method="POST" data-no-ajax="true" class="inline-flex items-center gap-1">
+                                                            <form action="{{ route('fo.lecturer.checkout', $att, false) }}" method="POST" data-no-ajax="true" class="inline-flex items-center gap-1">
                                                                 @csrf
                                                                 <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="border border-slate-300 rounded px-1.5 py-0.5 text-[10px] font-bold">
                                                                 <button type="submit" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold">
@@ -903,12 +968,7 @@ setInterval(() => {
                                                                 </button>
                                                             </form>
                                                         @else
-                                                            <form action="{{ route('fo.lecturer.reopen', $att) }}" method="POST" data-no-ajax="true" class="inline" title="Aktifkan kembali sesi ini agar bisa di-Check-Out">
-                                                                @csrf
-                                                                <button type="submit" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-extrabold">
-                                                                    🔄 Aktifkan
-                                                                </button>
-                                                            </form>
+                                                            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold" title="Sesi telah selesai & dikunci">🔒 Selesai</span>
                                                         @endif
                                                         <form action="{{ route('fo.lecturer.destroy', $att) }}" method="POST" data-no-ajax="true" class="inline">
                                                             @csrf @method('DELETE')
@@ -2545,6 +2605,27 @@ document.addEventListener('DOMContentLoaded', function() {
         if (typeof switchTab === 'function') switchTab('dashboard');
     }
 });
+/* LIVE_LECTURER_STOPWATCH */
+setInterval(function() {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const clk = document.getElementById('live-monitor-clock');
+    if (clk) {
+        const d = new Date();
+        clk.textContent = d.toTimeString().slice(0, 8) + ' WIB';
+    }
+    document.querySelectorAll('.live-stopwatch').forEach(function(el) {
+        const startTs = parseInt(el.dataset.startTs || '0', 10);
+        if (!startTs) return;
+        const diff = Math.max(0, nowSec - startTs);
+        const h = Math.floor(diff / 3600);
+        const m = Math.floor((diff % 3600) / 60);
+        const s = diff % 60;
+        const pad = n => String(n).padStart(2, '0');
+        const txt = (h > 0 ? h + 'j ' : '') + pad(m) + 'm ' + pad(s) + 'd';
+        const span = el.querySelector('.sw-text');
+        if (span) span.textContent = txt;
+    });
+}, 1000);
 </script>
 @endif
 </body>
