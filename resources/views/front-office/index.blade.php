@@ -113,12 +113,12 @@
                         <span class="text-base shrink-0">⚙️</span>
                         <span class="sidebar-label whitespace-nowrap">Master Kamar & Vacation</span>
                     </span>
-                    <span class="sidebar-badge text-[10px] bg-white/10 text-emerald-100 px-1.5 py-0.5 rounded">CRUD</span>
+                    
                 </button>
                 {{-- C. CRUD MASTER INDIKATOR CHARGE TAMU --}}
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                     <div>
-                        <h2 class="text-base font-extrabold text-slate-900">⚠️ Master Indikator Charge Tamu (CRUD)</h2>
+                        <h2 class="text-base font-extrabold text-slate-900">⚠️ Master Indikator Charge Tamu</h2>
                         <p class="text-xs text-slate-500">Atur daftar jenis denda atau tambahan biaya layanan yang dapat dikenakan ke tagihan tamu</p>
                     </div>
                     <form action="{{ route('fo.charge-indicators.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
@@ -144,7 +144,7 @@
                                     <th class="p-2.5">Kategori</th>
                                     <th class="p-2.5">Tarif Default (Rp)</th>
                                     <th class="p-2.5">Keterangan</th>
-                                    <th class="p-2.5 text-right">Aksi CRUD</th>
+                                    <th class="p-2.5 text-right">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
@@ -181,7 +181,7 @@
                             <span class="text-base shrink-0">👑</span>
                             <span class="sidebar-label whitespace-nowrap">Database User (Master)</span>
                         </span>
-                        <span class="sidebar-badge text-[10px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded font-extrabold">CRUD</span>
+                        
                     </a>
                 @endif
             </nav>
@@ -968,7 +968,7 @@
 
                 {{-- A. CRUD TIPE KAMAR (ROOM TYPES) --}}
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                    <h2 class="text-base font-extrabold text-slate-900">🏷️ Master Tipe Kamar & Harga Dasar (CRUD)</h2>
+                    <h2 class="text-base font-extrabold text-slate-900">🏷️ Master Tipe Kamar & Harga Dasar</h2>
                     <form action="{{ route('fo.room-types.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                         @csrf
                         <input type="text" name="name" required placeholder="Nama tipe kamar" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
@@ -1014,7 +1014,7 @@
 
                 {{-- B. CRUD KAMAR DINAMIS (ROOMS) --}}
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                    <h2 class="text-base font-extrabold text-slate-900">🛏️ Master Daftar Kamar Dinamis (CRUD)</h2>
+                    <h2 class="text-base font-extrabold text-slate-900">🛏️ Master Daftar Kamar Dinamis</h2>
                     <form action="{{ route('fo.rooms.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
                         @csrf
                         <input type="text" name="room_number" required placeholder="Nomor kamar" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
@@ -1082,7 +1082,7 @@
                                 {{-- C. CRUD MASTER INDIKATOR CHARGE TAMU --}}
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                     <div>
-                        <h2 class="text-base font-extrabold text-slate-900">⚠️ Master Indikator Charge Tamu (CRUD)</h2>
+                        <h2 class="text-base font-extrabold text-slate-900">⚠️ Master Indikator Charge Tamu</h2>
                         <p class="text-xs text-slate-500">Atur daftar jenis denda atau tambahan biaya layanan yang dapat dikenakan ke tagihan tamu</p>
                     </div>
                     <form action="{{ route('fo.charge-indicators.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
@@ -1108,7 +1108,7 @@
                                     <th class="p-2.5">Kategori</th>
                                     <th class="p-2.5">Tarif Default (Rp)</th>
                                     <th class="p-2.5">Keterangan</th>
-                                    <th class="p-2.5 text-right">Aksi CRUD</th>
+                                    <th class="p-2.5 text-right">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
@@ -1164,7 +1164,7 @@ const TAB_TITLES = {
     'reservation': 'Reservasi & Check-In Tamu',
     'inhouse': 'In-House & Guest Folio',
     'reports': 'Cash Report & Keuangan',
-    'master-data': 'Master Kamar & Vacation (CRUD)'
+    'master-data': 'Master Kamar & Vacation'
 };
 
 function handleSidebarToggle() {

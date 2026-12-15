@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -560,6 +561,14 @@ class FrontOfficeController extends Controller
     {
         $chargeIndicator->delete();
         return back()->with('success', 'Indikator charge berhasil dihapus.');
+    }
+
+    public function chargeIndicatorsPage()
+    {
+        $chargeIndicators = Schema::hasTable('charge_indicators')
+            ? ChargeIndicator::orderBy('category')->orderBy('name')->get()
+            : collect();
+        return view('front-office.charge-indicators', compact('chargeIndicators'));
     }
 
     public function resetSandbox()
