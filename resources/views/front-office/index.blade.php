@@ -1124,15 +1124,46 @@ setInterval(() => {
             {{-- ==================== 7. MASTER KAMAR & MANAJEMEN USER (FULL CRUD DINAMIS) ==================== --}}
             <section id="tab-master-data" class="tab-panel hidden space-y-6">
 
-                {{-- A. CRUD TIPE KAMAR (ROOM TYPES) --}}
+                {{-- A. CRUD TIPE KAMAR (ROOM TYPES) — KLIK PRESET / DATABASE ATAU CUSTOM --}}
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                    <h2 class="text-base font-extrabold text-slate-900">🏷️ Master Tipe Kamar & Harga Dasar</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900">🏷️ Master Tipe Kamar & Harga Dasar</h2>
+                            <p class="text-xs text-slate-500">Klik preset / salin dari database untuk isi cepat, atau ketik tipe kamar custom</p>
+                        </div>
+                    </div>
+
+                    {{-- Quick Click Chips: Salin dari Database & Preset Standar --}}
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">⚡ Klik Cepat Isi Otomatis (Dari Database & Preset):</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            @foreach($roomTypes as $rtPreset)
+                                <button type="button"
+                                    onclick="fillRoomTypeForm('{{ addslashes($rtPreset->name) }} (Baru)', {{ (int) $rtPreset->base_rate }}, '{{ addslashes($rtPreset->description ?? '') }}')"
+                                    class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-bold text-emerald-900 transition">
+                                    📋 Salin: {{ $rtPreset->name }} (Rp {{ number_format($rtPreset->base_rate, 0, ',', '.') }})
+                                </button>
+                            @endforeach
+                            @foreach([
+                                ['Superior Room', 450000, 'Queen/Twin bed, AC, Smart TV, Wi-Fi, Coffee Maker'],
+                                ['Family Suite', 750000, '2 Double bed, Ruang keluarga, Kulkas, Balkon'],
+                                ['Junior Suite', 850000, 'King bed, Sofa lounge, Bathtub, Breakfast 2 pax'],
+                            ] as $preset)
+                                <button type="button"
+                                    onclick="fillRoomTypeForm('{{ $preset[0] }}', {{ $preset[1] }}, '{{ $preset[2] }}')"
+                                    class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 text-[11px] font-bold text-slate-700 transition">
+                                    + {{ $preset[0] }} (Rp {{ number_format($preset[1], 0, ',', '.') }})
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+
                     <form action="{{ route('fo.room-types.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                         @csrf
-                        <input type="text" name="name" required placeholder="Nama tipe kamar" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <input type="number" name="base_rate" required min="0" placeholder="Tarif Dasar / Malam (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <input type="text" name="description" placeholder="Fasilitas / Deskripsi singkat" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs">+ Tambah Tipe Kamar</button>
+                        <input type="text" id="rt-name-inp" name="name" required placeholder="Nama tipe kamar (custom / preset)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+                        <input type="number" id="rt-rate-inp" name="base_rate" required min="0" placeholder="Tarif Dasar / Malam (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+                        <input type="text" id="rt-desc-inp" name="description" placeholder="Fasilitas / Deskripsi singkat" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
+                        <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-xs transition">+ Tambah Tipe Kamar</button>
                     </form>
 
                     <div class="overflow-x-auto">
@@ -1155,7 +1186,7 @@ setInterval(() => {
                                             <td class="p-2"><input type="number" name="base_rate" value="{{ (int) $rt->base_rate }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold w-32"></td>
                                             <td class="p-2"><input type="text" name="description" value="{{ $rt->description }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs w-full"></td>
                                             <td class="p-2 font-bold text-slate-600">{{ $rt->rooms_count }} Kamar</td>
-                                            <td class="p-2 text-right space-x-1">
+                                            <td class="p-2 text-right whitespace-nowrap space-x-1">
                                                 <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
                                         </form>
                                         <form action="{{ route('fo.room-types.destroy', $rt) }}" method="POST" class="inline">
@@ -1170,25 +1201,117 @@ setInterval(() => {
                     </div>
                 </div>
 
-                {{-- B. CRUD KAMAR DINAMIS (ROOMS) --}}
+                {{-- B. CRUD KAMAR DINAMIS (ROOMS) — AUTO NOMOR DATABASE, KLIK LANTAI & TIPE, ATAU CUSTOM --}}
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                    <h2 class="text-base font-extrabold text-slate-900">🛏️ Master Daftar Kamar Dinamis</h2>
-                    <form action="{{ route('fo.rooms.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
-                        @csrf
-                        <input type="text" name="room_number" required placeholder="Nomor kamar" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <input type="number" name="floor" required min="1" value="1" placeholder="Lantai" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <select name="room_type_id" required class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-                            @foreach($roomTypes as $rt)
-                                <option value="{{ $rt->id }}">{{ $rt->name }} (Rp {{ number_format($rt->base_rate, 0, ',', '.') }})</option>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900">🛏️ Master Daftar Kamar Dinamis</h2>
+                            <p class="text-xs text-slate-500">Pilih lantai & tipe kamar dari database (nomor otomatis terisi), atau ketik nomor kamar custom</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold">
+                            Total Terdaftar: {{ $rooms->count() }} Kamar
+                        </span>
+                    </div>
+
+                    {{-- Panel Klik-Klik Cepat Lantai & Tipe Kamar dari Database --}}
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[10px] font-extrabold uppercase text-slate-500 mr-1">1. Pilih Lantai (Auto-Nomor):</span>
+                                @foreach([1, 2, 3, 4, 5] as $fl)
+                                    <button type="button" onclick="selectFloorAutoRoom({{ $fl }})"
+                                        class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-700 hover:text-white border border-slate-300 text-xs font-extrabold text-slate-800 transition">
+                                        Lt. {{ $fl }}
+                                    </button>
+                                @endforeach
+                            </div>
+                            <button type="button" onclick="quickGenerateNextRoom()"
+                                class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shadow-xs transition">
+                                ⚡ 1-Klik Tambah Kamar Berikutnya
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[10px] font-extrabold uppercase text-slate-500 mr-1">2. Pilih Tipe Kamar (Database):</span>
+                            @foreach($roomTypes as $rtChip)
+                                <button type="button" onclick="selectRoomTypeChip({{ $rtChip->id }})"
+                                    class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-200 border border-emerald-200 text-[11px] font-bold text-emerald-950 transition">
+                                    🛏️ {{ $rtChip->name }} (Rp {{ number_format($rtChip->base_rate, 0, ',', '.') }})
+                                </button>
                             @endforeach
-                        </select>
-                        <select name="status" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-                            <option value="vacant_clean">Vacant Clean</option>
-                            <option value="vacant_dirty">Vacant Dirty</option>
-                            <option value="out_of_order">Out of Order</option>
-                        </select>
-                        <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs">+ Tambah Kamar</button>
+                        </div>
+                    </div>
+
+                    <form id="quick-room-form" action="{{ route('fo.rooms.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                        @csrf
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Nomor Kamar (Auto / Custom)</label>
+                            <input type="text" id="rm-number-inp" name="room_number" required placeholder="Nomor kamar" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold text-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Lantai</label>
+                            <input type="number" id="rm-floor-inp" name="floor" required min="1" value="1" oninput="updateAutoRoomNumber(this.value)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Tipe Kamar</label>
+                            <select id="rm-type-select" name="room_type_id" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                @foreach($roomTypes as $rt)
+                                    <option value="{{ $rt->id }}">{{ $rt->name }} (Rp {{ number_format($rt->base_rate, 0, ',', '.') }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Status Awal</label>
+                            <select name="status" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                <option value="vacant_clean">Vacant Clean</option>
+                                <option value="vacant_dirty">Vacant Dirty</option>
+                                <option value="out_of_order">Out of Order</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-xs transition">+ Tambah Kamar</button>
+                        </div>
                     </form>
+
+                    <script>
+                        window.EXISTING_ROOM_NUMBERS = @json($rooms->pluck('room_number')->values());
+
+                        function fillRoomTypeForm(name, rate, desc) {
+                            document.getElementById('rt-name-inp').value = name;
+                            document.getElementById('rt-rate-inp').value = rate;
+                            document.getElementById('rt-desc-inp').value = desc;
+                            document.getElementById('rt-name-inp').focus();
+                        }
+
+                        function updateAutoRoomNumber(floor) {
+                            const fl = parseInt(floor, 10) || 1;
+                            const nums = (window.EXISTING_ROOM_NUMBERS || [])
+                                .map(n => parseInt(String(n).replace(/\D/g, ''), 10))
+                                .filter(n => !isNaN(n) && n >= fl * 100 && n < (fl + 1) * 100);
+                            const nextNum = nums.length > 0 ? Math.max(...nums) + 1 : (fl * 100 + 1);
+                            const inp = document.getElementById('rm-number-inp');
+                            if (inp) inp.value = String(nextNum);
+                        }
+
+                        function selectFloorAutoRoom(fl) {
+                            const flInp = document.getElementById('rm-floor-inp');
+                            if (flInp) flInp.value = fl;
+                            updateAutoRoomNumber(fl);
+                        }
+
+                        function selectRoomTypeChip(typeId) {
+                            const sel = document.getElementById('rm-type-select');
+                            if (sel) sel.value = String(typeId);
+                        }
+
+                        function quickGenerateNextRoom() {
+                            const inp = document.getElementById('rm-number-inp');
+                            if (!inp || !inp.value) updateAutoRoomNumber(document.getElementById('rm-floor-inp')?.value || 1);
+                            document.getElementById('quick-room-form')?.requestSubmit();
+                        }
+
+                        document.addEventListener('DOMContentLoaded', () => updateAutoRoomNumber(1));
+                    </script>
 
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
@@ -1222,7 +1345,7 @@ setInterval(() => {
                                                     @endforeach
                                                 </select>
                                             </td>
-                                            <td class="p-2 text-right space-x-1">
+                                            <td class="p-2 text-right whitespace-nowrap space-x-1">
                                                 <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
                                         </form>
                                         <form action="{{ route('fo.rooms.destroy', $rm) }}" method="POST" class="inline">
@@ -1237,7 +1360,7 @@ setInterval(() => {
                     </div>
                 </div>
 
-                                {{-- C. CRUD MASTER INDIKATOR CHARGE TAMU --}}
+                {{-- C. CRUD MASTER INDIKATOR CHARGE TAMU --}}
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                     <div>
                         <h2 class="text-base font-extrabold text-slate-900">⚠️ Master Indikator Charge Tamu</h2>
