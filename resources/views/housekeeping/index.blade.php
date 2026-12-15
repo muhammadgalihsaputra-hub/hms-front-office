@@ -1225,6 +1225,99 @@ window.addEventListener('hashchange', syncHkFromHash);
     }
 })();
 </script>
+<!-- HMS_DYNAMIC_TOAST_AND_SYNC -->
+<style>
+    @keyframes hmsToastProgress {
+        from { width: 100%; }
+        to { width: 0%; }
+    }
+    .hms-auto-toast {
+        position: fixed !important;
+        top: 1.15rem !important;
+        left: 50% !important;
+        transform: translateX(-50%) translateY(0) !important;
+        z-index: 99999 !important;
+        width: min(92vw, 32rem) !important;
+        box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.22), 0 8px 10px -6px rgba(15, 23, 42, 0.14) !important;
+        overflow: hidden !important;
+        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .hms-auto-toast.hms-toast-hide {
+        opacity: 0 !important;
+        transform: translateX(-50%) translateY(-18px) !important;
+        pointer-events: none !important;
+    }
+    .hms-auto-toast::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        background: currentColor;
+        opacity: 0.45;
+        animation: hmsToastProgress 3.5s linear forwards;
+    }
+</style>
+<script>
+(function() {
+    function initAutoDismissAlerts() {
+        // Cari semua banner alert sukses / error bawaan Blade di halaman
+        const candidates = document.querySelectorAll(
+            '.bg-emerald-50.border-emerald-200, .bg-emerald-100.border-emerald-300, .bg-rose-50.border-rose-200, .bg-red-50.border-red-200, [data-hms-toast]'
+        );
+        candidates.forEach(function(el) {
+            // Pastikan ini benar-benar banner notifikasi (bukan kartu statistik atau form container)
+            const txt = (el.textContent || '').trim();
+            if (!txt || txt.length > 260) return;
+            if (el.querySelector('input, select, textarea, table')) return;
+            if (el.dataset.toastProcessed === '1') return;
+            el.dataset.toastProcessed = '1';
+
+            el.classList.add('hms-auto-toast');
+            el.style.cursor = 'pointer';
+            el.title = 'Klik untuk menutup atau tunggu 3,5 detik';
+
+            const dismiss = function() {
+                el.classList.add('hms-toast-hide');
+                setTimeout(function() { if (el.parentNode) el.remove(); }, 380);
+            };
+
+            el.addEventListener('click', dismiss);
+            setTimeout(dismiss, 3500);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAutoDismissAlerts);
+    } else {
+        initAutoDismissAlerts();
+    }
+
+    // Auto-check versi deploy baru setiap 25 detik (tanpa mengganggu user yang sedang mengetik di form)
+    let initialBuildHash = null;
+    async function checkNewDeployment() {
+        try {
+            const res = await fetch(window.location.pathname + '?_vcheck=' + Date.now(), {
+                method: 'HEAD',
+                cache: 'no-store'
+            });
+            const etag = res.headers.get('etag') || res.headers.get('x-vercel-id') || res.headers.get('last-modified');
+            if (!etag) return;
+            if (initialBuildHash === null) {
+                initialBuildHash = etag;
+            } else if (initialBuildHash !== etag) {
+                // Jangan reload mendadak jika user sedang mengetik di input/textarea
+                const active = document.activeElement;
+                const isTyping = active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName);
+                if (!isTyping) {
+                    window.location.reload();
+                }
+            }
+        } catch (e) {}
+    }
+    setInterval(checkNewDeployment, 25000);
+})();
+</script>
 </body>
 </html>
 BLADE
