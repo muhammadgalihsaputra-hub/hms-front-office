@@ -14,21 +14,6 @@ class AppServiceProvider extends ServiceProvider
 
         public function boot(): void
     {
-        // HMS_PG_CONSTRAINT_FIX_V1
-        try {
-            if (\Illuminate\Support\Facades\DB::getDriverName() === 'pgsql') {
-                // Hapus check constraint lama pada rooms.status & tabel terkait agar semua status FO/HK valid
-                \Illuminate\Support\Facades\DB::statement('ALTER TABLE rooms DROP CONSTRAINT IF EXISTS rooms_status_check');
-                \Illuminate\Support\Facades\DB::statement("ALTER TABLE rooms ADD CONSTRAINT rooms_status_check CHECK (status IN ('vacant_clean','vacant_dirty','occupied','occupied_clean','occupied_dirty','out_of_order'))");
-
-                if (\Illuminate\Support\Facades\Schema::hasTable('hk_room_tasks')) {
-                    \Illuminate\Support\Facades\DB::statement('ALTER TABLE hk_room_tasks DROP CONSTRAINT IF EXISTS hk_room_tasks_status_before_check');
-                    \Illuminate\Support\Facades\DB::statement('ALTER TABLE hk_room_tasks DROP CONSTRAINT IF EXISTS hk_room_tasks_status_after_check');
-                }
-            }
-        } catch (\Throwable $e) {
-            // Abaikan jika sudah sesuai atau sedang migrasi awal
-        }
 
         try {
             $tables = [

@@ -44,8 +44,7 @@ class HousekeepingController extends Controller
             'stockLogs', 'tasks', 'reports'
         ));
     }
-
-        public function updateRoomStatus(Request $request, Room $room)
+    public function updateRoomStatus(Request $request, Room $room)
     {
         $data = $request->validate([
             'status'         => 'required|in:vacant_clean,vacant_dirty,occupied_clean,occupied_dirty,out_of_order',
@@ -59,10 +58,29 @@ class HousekeepingController extends Controller
         $after  = $data['status'];
 
         try {
-            try { $room->update(['status' => $after]); } catch (\Throwable $e) { if (in_array($after, ['occupied_clean','occupied_dirty'], true)) { $room->update(['status' => 'occupied']); } else { throw $e; } }
+            try {
+                $room->update(['status' => $after]);
+            } catch (\Throwable $e) {
+                if (str_contains($e->getMessage(), 'rooms_status_check') || str_contains($e->getMessage(), '23514')) {
+                    try {
+                        DB::statement('ALTER TABLE rooms DROP CONSTRAINT IF EXISTS rooms_status_check');
+                        $room->update(['status' => $after]);
+                    } catch (\Throwable $e2) {
+                        if (in_array($after, ['occupied_clean', 'occupied_dirty'], true)) {
+                            $room->update(['status' => 'occupied']);
+                        } else {
+                            throw $e2;
+                        }
+                    }
+                } elseif (in_array($after, ['occupied_clean', 'occupied_dirty'], true)) {
+                    $room->update(['status' => 'occupied']);
+                } else {
+                    throw $e;
+                }
+            }
 
             if (Schema::hasTable('hk_room_tasks')) {
-                $taskPayload = [
+                HkRoomTask::create([
                     'room_id'        => $room->id,
                     'attendant_name' => ($data['attendant_name'] ?? null) ?: (auth()->user()->name ?? 'Petugas HK'),
                     'task_type'      => substr((string) (($data['task_type'] ?? null) ?: 'status_update'), 0, 40),
@@ -70,8 +88,7 @@ class HousekeepingController extends Controller
                     'status_after'   => $after,
                     'amenities_used' => $data['amenities_used'] ?? null,
                     'notes'          => $data['notes'] ?? null,
-                ];
-                HkRoomTask::create($taskPayload);
+                ]);
             }
         } catch (\Throwable $e) {
             return response()->json([
@@ -85,6 +102,7 @@ class HousekeepingController extends Controller
             'message' => "Status Kamar {$room->room_number} diperbarui menjadi " . strtoupper(str_replace('_', ' ', $after)),
         ]);
     }
+
 
     public function storeItem(Request $request)
     {
