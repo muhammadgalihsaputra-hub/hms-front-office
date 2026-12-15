@@ -100,7 +100,7 @@
                         <span class="text-base shrink-0">💳</span>
                         <span class="sidebar-label whitespace-nowrap">Pembayaran & Settlement</span>
                     </span>
-                    <span class="sidebar-badge text-[10px] bg-emerald-950/70 text-amber-300 px-1.5 py-0.5 rounded font-bold">Page</span>
+                    
                 </a>
 
                 <button onclick="switchTab('reports')" data-tab="reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
@@ -115,65 +115,7 @@
                     </span>
                     
                 </button>
-                {{-- C. CRUD MASTER INDIKATOR CHARGE TAMU --}}
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                    <div>
-                        <h2 class="text-base font-extrabold text-slate-900">⚠️ Master Indikator Charge Tamu</h2>
-                        <p class="text-xs text-slate-500">Atur daftar jenis denda atau tambahan biaya layanan yang dapat dikenakan ke tagihan tamu</p>
-                    </div>
-                    <form action="{{ route('fo.charge-indicators.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
-                        @csrf
-                        <input type="text" name="name" required placeholder="Nama indikator charge" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-                        <select name="category" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
-                            <option value="Fasilitas">Kategori: Fasilitas / Extra</option>
-                            <option value="F&B / Minibar">Kategori: F&B / Minibar</option>
-                            <option value="Laundry">Kategori: Laundry</option>
-                            <option value="Denda / Kerusakan">Kategori: Denda / Kerusakan</option>
-                            <option value="Late Check-Out">Kategori: Late Check-Out</option>
-                        </select>
-                        <input type="number" name="default_amount" required min="0" placeholder="Tarif default (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
-                        <input type="text" name="description" placeholder="Keterangan ketentuan charge" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <button type="submit" class="py-2 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs">+ Tambah Indikator</button>
-                    </form>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
-                                <tr>
-                                    <th class="p-2.5">Nama Indikator Charge</th>
-                                    <th class="p-2.5">Kategori</th>
-                                    <th class="p-2.5">Tarif Default (Rp)</th>
-                                    <th class="p-2.5">Keterangan</th>
-                                    <th class="p-2.5 text-right">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                @forelse($chargeIndicators as $ci)
-                                    <tr>
-                                        <form action="{{ route('fo.charge-indicators.update', $ci) }}" method="POST">
-                                            @csrf @method('PUT')
-                                            <td class="p-2"><input type="text" name="name" value="{{ $ci->name }}" required class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold w-full"></td>
-                                            <td class="p-2"><input type="text" name="category" value="{{ $ci->category }}" required class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold w-32"></td>
-                                            <td class="p-2"><input type="number" name="default_amount" value="{{ (int) $ci->default_amount }}" required class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-extrabold w-32"></td>
-                                            <td class="p-2"><input type="text" name="description" value="{{ $ci->description }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs w-full"></td>
-                                            <td class="p-2 text-right whitespace-nowrap space-x-1">
-                                                <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
-                                        </form>
-                                        <form action="{{ route('fo.charge-indicators.destroy', $ci) }}" method="POST" class="inline">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
-                                        </form>
-                                            </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="5" class="p-5 text-center text-slate-400">Belum ada data indikator charge. Tambahkan indikator di atas.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                
 
                 @if(auth()->user()->isMaster())
                     <a href="{{ route('fo.users.index') }}" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-amber-500/20 text-amber-200 border border-amber-400/30 hover:bg-amber-500/30 mt-2">
@@ -360,7 +302,7 @@
                         <span class="text-base shrink-0">💳</span>
                         <span class="sidebar-label whitespace-nowrap">Pembayaran & Settlement</span>
                     </span>
-                    <span class="sidebar-badge text-[10px] bg-emerald-950/70 text-amber-300 px-1.5 py-0.5 rounded font-bold">Page</span>
+                    
                 </a>
 
                 <button onclick="switchTab('reports')" class="text-xs font-bold text-emerald-800 hover:underline">Lihat Laporan Lengkap →</button>

@@ -588,6 +588,13 @@ class FrontOfficeController extends Controller
         return back()->with('success', 'Indikator charge berhasil dihapus.');
     }
 
+    private function authorizeAdminOrMaster(): void
+    {
+        if (!Auth::check() || !in_array(Auth::user()->role, ['admin', 'master'], true)) {
+            abort(403, 'Akses ditolak: Pengaturan Master Indikator Charge hanya dapat diakses oleh Admin (Staff) dan Master (Dosen/Petinggi).');
+        }
+    }
+
     public function chargeIndicatorsPage()
     {
         $chargeIndicators = Schema::hasTable('charge_indicators')
