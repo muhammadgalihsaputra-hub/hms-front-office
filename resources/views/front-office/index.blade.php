@@ -197,8 +197,8 @@ setInterval(() => {
                         <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-xl shrink-0">🏨</div>
                     @endif
                     <div class="sidebar-label whitespace-nowrap">
-                        <div class="font-extrabold text-white leading-tight">HMS Poljan</div>
-                        <div class="text-[11px] text-amber-300 font-medium">Lab Perhotelan Terpadu</div>
+                        <div class="font-extrabold text-white leading-tight">HMS Front Office</div>
+                        <div class="text-[11px] text-amber-300 font-medium">Lab Perhotelan Poljan</div>
                     </div>
                 </div>
                 <button onclick="handleSidebarToggle()" class="lg:hidden text-emerald-200 hover:text-white p-1">✕</button>
