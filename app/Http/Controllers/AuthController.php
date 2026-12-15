@@ -98,7 +98,7 @@ class AuthController extends Controller
             $query->where('role', $roleFilter);
         }
 
-        $users = $query->orderByRaw("FIELD(role, 'master', 'admin', 'front_office')")->orderBy('name')->get();
+        $users = $query->orderByRaw("CASE role WHEN 'master' THEN 1 WHEN 'admin' THEN 2 WHEN 'front_office' THEN 3 ELSE 4 END")->orderBy('name')->get();
         $counts = [
             'total' => User::count(),
             'master' => User::where('role', 'master')->count(),

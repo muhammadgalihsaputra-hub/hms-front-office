@@ -11,7 +11,6 @@
 </head>
 <body class="bg-stone-100 text-slate-800 antialiased min-h-screen">
 
-    {{-- Top Navigation Bar --}}
     <header class="bg-slate-900 text-white border-b border-amber-500/30 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -54,7 +53,6 @@
             </div>
         @endif
 
-        {{-- Kartu Ringkasan Role User --}}
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
                 <div class="text-[11px] font-bold uppercase text-slate-400">Total Akun Terdaftar</div>
@@ -74,7 +72,6 @@
             </div>
         </div>
 
-        {{-- Form Tambah Akun User Baru --}}
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
             <div>
                 <h2 class="text-sm font-extrabold text-slate-900">➕ Tambah Akun Pengguna Baru</h2>
@@ -82,8 +79,8 @@
             </div>
             <form action="{{ route('fo.users.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
                 @csrf
-                <input type="text" name="name" required placeholder="Nama Lengkap & Gelar" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-                <input type="email" name="email" required placeholder="Email Login" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
+                <input type="text" name="name" required placeholder="Nama lengkap & gelar" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                <input type="email" name="email" required placeholder="Alamat email" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                 <input type="text" name="nidn_nim" placeholder="NIDN / NIP / NIM" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                 <select name="role" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50">
                     <option value="front_office">Front Office (Mahasiswa)</option>
@@ -97,7 +94,6 @@
             </form>
         </div>
 
-        {{-- Tabel Database User (Filter, Edit Inline & Hapus) --}}
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <h2 class="text-sm font-extrabold text-slate-900">🗂️ Daftar Seluruh Akun Terdaftar</h2>
