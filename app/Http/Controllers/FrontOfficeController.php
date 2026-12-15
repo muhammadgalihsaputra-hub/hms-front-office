@@ -21,8 +21,28 @@ use Illuminate\Validation\Rule;
 
 class FrontOfficeController extends Controller
 {
-    public function index(Request $request)
+        public function index(Request $request)
     {
+        try {
+            if (!Schema::hasTable('charge_indicators')) {
+                Schema::create('charge_indicators', function ($t) {
+                    $t->id();
+                    $t->string('name');
+                    $t->string('category', 50)->default('Fasilitas');
+                    $t->decimal('default_amount', 12, 2)->default(0);
+                    $t->string('description')->nullable();
+                    $t->boolean('is_active')->default(true);
+                    $t->timestamps();
+                });
+            }
+            if (Schema::hasTable('lecturer_attendances') && !Schema::hasColumn('lecturer_attendances', 'lecturer_name')) {
+                Schema::table('lecturer_attendances', function ($t) {
+                    $t->string('lecturer_name')->nullable()->after('user_id');
+                });
+            }
+        } catch (\Throwable $e) {
+            // Abaikan jika sudah ada
+        }
         $rooms = Room::with(['roomType', 'activeReservation.guest'])
             ->orderBy('room_number')
             ->get();
