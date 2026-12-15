@@ -27,7 +27,7 @@
 
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Email Akun</label>
-                <input type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="nama@kampus.ac.id" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none">
+                <input type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="Masukkan email akun" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none">
             </div>
 
             <div>

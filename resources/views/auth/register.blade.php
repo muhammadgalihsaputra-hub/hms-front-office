@@ -24,17 +24,17 @@
 
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap & Gelar</label>
-                <input type="text" name="name" value="{{ old('name') }}" required placeholder="Contoh: Dr. Agus Santoso, M.Par" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-600 focus:outline-none">
+                <input type="text" name="name" value="{{ old('name') }}" required placeholder="Masukkan nama lengkap & gelar" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-emerald-600 focus:outline-none">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
-                    <input type="email" name="email" value="{{ old('email') }}" required placeholder="email@poljan.ac.id" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none">
+                    <input type="email" name="email" value="{{ old('email') }}" required placeholder="Masukkan alamat email" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">NIDN / NIP / NIM</label>
-                    <input type="text" name="nidn_nim" value="{{ old('nidn_nim') }}" placeholder="Opsional" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none">
+                    <input type="text" name="nidn_nim" value="{{ old('nidn_nim') }}" placeholder="Nomor induk (opsional)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none">
                 </div>
             </div>
 

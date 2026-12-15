@@ -347,23 +347,23 @@
 
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Mata Kuliah / Sesi Praktik *</label>
-                                <input type="text" name="course_name" required placeholder="Contoh: Operasional Front Office / Praktikum HMS" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                                <input type="text" name="course_name" required placeholder="Nama mata kuliah / sesi praktik" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
                             </div>
 
                             <div class="grid grid-cols-2 gap-2.5">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Kelas / Shift</label>
-                                    <input type="text" name="class_group" placeholder="Misal: Perhotelan A / Pagi" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                                    <input type="text" name="class_group" placeholder="Nama kelas / shift" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Topik / Pertemuan</label>
-                                    <input type="text" name="topic" placeholder="Misal: Pertemuan 5 - Check-In" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                                    <input type="text" name="topic" placeholder="Topik / pertemuan" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
                                 </div>
                             </div>
 
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Perkuliahan</label>
-                                <textarea name="notes" rows="2" placeholder="Opsional: jumlah mahasiswa hadir / catatan lab" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+                                <textarea name="notes" rows="2" placeholder="Catatan tambahan (opsional)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
                             </div>
 
                             <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs shadow-sm transition">
@@ -535,28 +535,28 @@
 
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Tamu *</label>
-                                    <input type="text" id="g-full-name" name="full_name" required placeholder="Nama sesuai KTP / Paspor" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                    <input type="text" id="g-full-name" name="full_name" required placeholder="Nama lengkap tamu" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">No. KTP / Paspor</label>
-                                        <input type="text" id="g-id-number" name="id_number" placeholder="3273xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                        <input type="text" id="g-id-number" name="id_number" placeholder="Nomor identitas (KTP / Paspor)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">No. HP / WhatsApp</label>
-                                        <input type="text" id="g-phone" name="phone" placeholder="08xxxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                        <input type="text" id="g-phone" name="phone" placeholder="Nomor telepon / WhatsApp" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                     </div>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">Email Tamu</label>
-                                        <input type="email" id="g-email" name="email" placeholder="tamu@email.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                        <input type="email" id="g-email" name="email" placeholder="Alamat email tamu" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">Preferensi / Permintaan Khusus</label>
-                                        <input type="text" id="g-preferences" name="preferences" placeholder="Misal: Non-smoking, Extra pillow" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                        <input type="text" id="g-preferences" name="preferences" placeholder="Permintaan khusus tamu" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                     </div>
                                 </div>
 
@@ -574,7 +574,7 @@
 
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Nama OTA / Instansi Group (Jika ada)</label>
-                                    <input type="text" name="ota_or_group_name" placeholder="Contoh: Traveloka / PT Maju Jaya" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs">
+                                    <input type="text" name="ota_or_group_name" placeholder="Nama agen OTA / instansi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs">
                                 </div>
                             </div>
 
@@ -870,7 +870,7 @@
                     <h2 class="text-base font-extrabold text-slate-900">🏷️ Master Tipe Kamar & Harga Dasar (CRUD)</h2>
                     <form action="{{ route('fo.room-types.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                         @csrf
-                        <input type="text" name="name" required placeholder="Nama Tipe (Misal: Suite / Deluxe)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
+                        <input type="text" name="name" required placeholder="Nama tipe kamar" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                         <input type="number" name="base_rate" required min="0" placeholder="Tarif Dasar / Malam (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                         <input type="text" name="description" placeholder="Fasilitas / Deskripsi singkat" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                         <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs">+ Tambah Tipe Kamar</button>
@@ -916,7 +916,7 @@
                     <h2 class="text-base font-extrabold text-slate-900">🛏️ Master Daftar Kamar Dinamis (CRUD)</h2>
                     <form action="{{ route('fo.rooms.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
                         @csrf
-                        <input type="text" name="room_number" required placeholder="Nomor Kamar (Misal: 301)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
+                        <input type="text" name="room_number" required placeholder="Nomor kamar" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                         <input type="number" name="floor" required min="1" value="1" placeholder="Lantai" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                         <select name="room_type_id" required class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                             @foreach($roomTypes as $rt)
