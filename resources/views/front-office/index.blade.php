@@ -1723,11 +1723,15 @@ const TAB_TITLES = {
 function handleSidebarToggle() {
     const sb = document.getElementById('sidebar');
     const ov = document.getElementById('mobileOverlay');
+    if (!sb) return;
     if (window.innerWidth < 1024) {
         sb.classList.toggle('-translate-x-full');
-        ov.classList.toggle('hidden');
+        if (ov) ov.classList.toggle('hidden');
     } else {
-        sb.classList.toggle('is-minimized');
+        const willMinimize = !sb.classList.contains('is-minimized');
+        sb.classList.toggle('is-minimized', willMinimize);
+        try { localStorage.setItem('hms_sidebar_mini', willMinimize ? '1' : '0'); } catch (e) {}
+        if (typeof closeSidebarPopover === 'function') closeSidebarPopover();
     }
 }
 
@@ -2329,6 +2333,154 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         });
+    });
+})();
+</script>
+<style>
+    @media (min-width: 1024px) {
+        #sidebar.is-minimized {
+            width: 5.25rem !important;
+            min-width: 5.25rem !important;
+        }
+        #sidebar.is-minimized .sidebar-label,
+        #sidebar.is-minimized .sidebar-badge,
+        #sidebar.is-minimized .sidebar-info-box,
+        #sidebar.is-minimized .reset-btn-text {
+            display: none !important;
+        }
+        #sidebar.is-minimized .sidebar-mini-icon {
+            display: inline-block !important;
+        }
+        #sidebar.is-minimized .sidebar-group-btn {
+            justify-content: center !important;
+            padding-left: 0.35rem !important;
+            padding-right: 0.35rem !important;
+            gap: 2px !important;
+        }
+        #sidebar.is-minimized .sidebar-chevron {
+            transform: rotate(-90deg) !important;
+            width: 0.75rem !important;
+            height: 0.75rem !important;
+        }
+        #sidebar.is-minimized .nav-btn {
+            justify-content: center !important;
+            padding-left: 0.5rem !important;
+            padding-right: 0.5rem !important;
+        }
+        #sidebar.is-minimized #sidebar-collapse-icon {
+            transform: rotate(180deg) !important;
+        }
+    }
+</style>
+
+<!-- Floating Popover untuk Subjudul saat Sidebar Dikecilkan -->
+<div id="sidebar-mini-popover" class="hidden fixed z-[9999] w-60 rounded-2xl bg-emerald-950/95 backdrop-blur-md border border-emerald-700/80 shadow-2xl p-2.5 text-sm text-white">
+    <div id="sidebar-popover-title" class="px-2.5 py-1.5 mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300 border-b border-emerald-800/80"></div>
+    <div id="sidebar-popover-items" class="space-y-1"></div>
+</div>
+
+<script>
+window.toggleDesktopSidebarMini = function() {
+    const sb = document.getElementById('sidebar');
+    if (!sb) return;
+    const willMinimize = !sb.classList.contains('is-minimized');
+    sb.classList.toggle('is-minimized', willMinimize);
+    try { localStorage.setItem('hms_sidebar_mini', willMinimize ? '1' : '0'); } catch (e) {}
+    window.closeSidebarPopover();
+};
+
+window.closeSidebarPopover = function() {
+    const pop = document.getElementById('sidebar-mini-popover');
+    if (pop) pop.classList.add('hidden');
+};
+
+window.toggleSidebarGroup = function(groupName, btnEl) {
+    const sb = document.getElementById('sidebar');
+    const group = document.querySelector('.sidebar-group[data-group="' + groupName + '"]');
+    if (!group) return;
+
+    const isMini = sb && sb.classList.contains('is-minimized') && window.innerWidth >= 1024;
+
+    // Saat sidebar dikecilkan: buka floating popover berisi seluruh item di subjudul tersebut
+    if (isMini && btnEl) {
+        const pop = document.getElementById('sidebar-mini-popover');
+        const popTitle = document.getElementById('sidebar-popover-title');
+        const popItems = document.getElementById('sidebar-popover-items');
+        if (!pop || !popTitle || !popItems) return;
+
+        if (!pop.classList.contains('hidden') && pop.dataset.activeGroup === groupName) {
+            window.closeSidebarPopover();
+            return;
+        }
+
+        pop.dataset.activeGroup = groupName;
+        popTitle.textContent = btnEl.getAttribute('title') || groupName;
+        popItems.innerHTML = '';
+
+        const itemsContainer = group.querySelector('.sidebar-group-items');
+        if (itemsContainer) {
+            Array.from(itemsContainer.children).forEach(function(item) {
+                const clone = item.cloneNode(true);
+                clone.querySelectorAll('.sidebar-label, .sidebar-badge').forEach(function(el) {
+                    el.style.setProperty('display', 'inline-block', 'important');
+                });
+                clone.classList.remove('justify-center');
+                clone.classList.add('w-full', 'flex', 'items-center', 'gap-2.5', 'px-3', 'py-2', 'rounded-xl', 'text-left');
+                clone.addEventListener('click', function() { window.closeSidebarPopover(); });
+                popItems.appendChild(clone);
+            });
+        }
+
+        const rect = btnEl.getBoundingClientRect();
+        pop.style.left = (rect.right + 10) + 'px';
+        pop.style.top = Math.min(rect.top, window.innerHeight - 240) + 'px';
+        pop.classList.remove('hidden');
+        return;
+    }
+
+    // Saat sidebar lebar normal: buka/tutup accordion subjudul
+    const items = group.querySelector('.sidebar-group-items');
+    const chevron = group.querySelector('.sidebar-chevron');
+    if (!items) return;
+
+    const isCurrentlyHidden = items.classList.contains('hidden');
+    items.classList.toggle('hidden', !isCurrentlyHidden);
+    if (chevron) {
+        chevron.classList.toggle('rotate-180', isCurrentlyHidden);
+    }
+
+    try {
+        const state = JSON.parse(localStorage.getItem('hms_sidebar_groups') || '{}');
+        state[groupName] = isCurrentlyHidden;
+        localStorage.setItem('hms_sidebar_groups', JSON.stringify(state));
+    } catch (e) {}
+};
+
+// Inisialisasi langsung (karena script ini diletakkan tepat sebelum </body>)
+(function initDynamicSidebar() {
+    const sb = document.getElementById('sidebar');
+    try {
+        if (sb && localStorage.getItem('hms_sidebar_mini') === '1' && window.innerWidth >= 1024) {
+            sb.classList.add('is-minimized');
+        }
+        const savedGroups = JSON.parse(localStorage.getItem('hms_sidebar_groups') || '{}');
+        document.querySelectorAll('.sidebar-group').forEach(function(group) {
+            const name = group.dataset.group;
+            const items = group.querySelector('.sidebar-group-items');
+            const chevron = group.querySelector('.sidebar-chevron');
+            if (savedGroups[name] === false && items) {
+                items.classList.add('hidden');
+                if (chevron) chevron.classList.remove('rotate-180');
+            }
+        });
+    } catch (e) {}
+
+    document.addEventListener('click', function(e) {
+        const pop = document.getElementById('sidebar-mini-popover');
+        if (!pop || pop.classList.contains('hidden')) return;
+        if (!pop.contains(e.target) && !e.target.closest('.sidebar-group-btn')) {
+            window.closeSidebarPopover();
+        }
     });
 })();
 </script>
