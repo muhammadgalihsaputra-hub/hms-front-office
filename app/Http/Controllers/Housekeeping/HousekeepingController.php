@@ -346,6 +346,10 @@ class HousekeepingController extends Controller
 
     public function resetSandbox(Request $request)
     {
+        if (!in_array(auth()->user()->role, ['admin', 'master'])) {
+            abort(403, 'Hanya Admin atau Master yang dapat mereset data praktikum.');
+        }
+
         $mode = $request->input('mode', 'logs_only');
 
         DB::transaction(function () use ($mode) {

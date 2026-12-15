@@ -331,11 +331,6 @@
                 <div class="text-[11px] text-amber-300 font-semibold">{{ auth()->user()->roleLabel() }}</div>
             </div>
 
-            <button type="button" onclick="openModal('reset-hk-modal')" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30 hover:bg-amber-500/30 transition flex items-center justify-center gap-1.5">
-                <span>🔄</span>
-                <span class="reset-btn-text">Reset Praktikum HK</span>
-            </button>
-
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 hover:bg-rose-500/30 transition flex items-center justify-center gap-1.5">
@@ -348,24 +343,34 @@
 
     {{-- MAIN CONTENT AREA --}}
     <main class="flex-1 min-w-0 p-4 lg:p-7 space-y-6">
-        <header class="bg-white rounded-2xl p-4 lg:p-5 shadow-xs border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <header class="bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20">
             <div class="flex items-center gap-3">
-                <button onclick="handleSidebarToggle()" class="lg:hidden p-2 rounded-xl bg-emerald-900 text-white">☰</button>
+                <button onclick="handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition">☰</button>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">MODUL HOUSEKEEPING</span>
-                        <span class="text-xs text-slate-400 font-medium">Sinkron Real-Time dengan Room Rack FO</span>
-                    </div>
-                    <h1 class="text-xl lg:text-2xl font-extrabold text-slate-900 mt-1">Operasional & Inventaris Housekeeping</h1>
+                    <h1 id="hkPageTitle" class="text-base md:text-lg font-extrabold text-slate-900">Room Status Board</h1>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Operasional & Inventaris Housekeeping • Sinkron Real-Time dengan Room Rack FO</p>
                 </div>
             </div>
-
-            @if($lowStocks->count() > 0)
-                <div class="flex items-center gap-2.5 bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2 rounded-xl text-xs font-semibold">
-                    <span>⚠️</span>
-                    <span><strong>{{ $lowStocks->count() }} item</strong> stok bersih mencapai batas minimum!</span>
-                </div>
-            @endif
+            <div class="flex items-center gap-2.5">
+                @if($lowStocks->count() > 0)
+                    <button type="button" onclick="switchHkTab('amenities')" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition">
+                        <span>⚠️</span>
+                        <span>{{ $lowStocks->count() }} Stok Minimum</span>
+                    </button>
+                @endif
+                @if(in_array(auth()->user()->role, ['admin', 'master']))
+                    <button type="button" onclick="openModal('reset-hk-modal')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition" title="Hapus riwayat dummy/praktikum HK">
+                        <span>🔄</span>
+                        <span class="hidden sm:inline">Reset Praktikum HK</span>
+                    </button>
+                @endif
+                <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    👤 {{ auth()->user()->name }} ({{ auth()->user()->roleLabel() }})
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                    {{ now()->format('d M Y') }}
+                </span>
+            </div>
         </header>
 
         {{-- KPI SUMMARY CARDS --}}
@@ -937,6 +942,10 @@ function toggleSidebarGroup(group, btn) {
 }
 
 function switchHkTab(tabName) {
+    const hkTitles = {'room-status': 'Room Status Board', 'amenities': 'Amenities & Supplies', 'linen': 'Linen Circulation', 'tasks-reports': 'Log Tugas & Laporan'};
+    const hkTitleEl = document.getElementById('hkPageTitle');
+    if (hkTitleEl && hkTitles[tab]) hkTitleEl.textContent = hkTitles[tab];
+
     document.querySelectorAll('.hk-tab-panel').forEach(p => p.classList.add('hidden'));
     const target = document.getElementById('tab-' + tabName);
     if (target) target.classList.remove('hidden');
