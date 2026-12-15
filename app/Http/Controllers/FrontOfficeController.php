@@ -125,6 +125,11 @@ class FrontOfficeController extends Controller
         $users = User::whereIn('role', ['master', 'admin'])->orderBy('name')->get();
         $chargeIndicators = ChargeIndicator::orderBy('category')->orderBy('name')->get();
 
+        $chargeIndicators = Schema::hasTable('charge_indicators')
+            ? ChargeIndicator::orderBy('category')->orderBy('name')->get()
+            : collect();
+        view()->share('chargeIndicators', $chargeIndicators);
+
         return view('front-office.index', compact(
             'rooms',
             'roomTypes',
