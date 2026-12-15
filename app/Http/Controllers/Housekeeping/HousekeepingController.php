@@ -10,6 +10,7 @@ use App\Models\HkStockLog;
 use App\Models\Room;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class HousekeepingController extends Controller
 {
@@ -44,12 +45,12 @@ class HousekeepingController extends Controller
         ));
     }
 
-    public function updateRoomStatus(Request $request, Room $room)
+        public function updateRoomStatus(Request $request, Room $room)
     {
         $data = $request->validate([
             'status'         => 'required|in:vacant_clean,vacant_dirty,occupied_clean,occupied_dirty,out_of_order',
             'attendant_name' => 'nullable|string|max:120',
-            'task_type'      => 'nullable|string|max:40',
+            'task_type'      => 'nullable|string|max:100',
             'amenities_used' => 'nullable|string|max:500',
             'notes'          => 'nullable|string|max:500',
         ]);
@@ -57,19 +58,27 @@ class HousekeepingController extends Controller
         $before = $room->status;
         $after  = $data['status'];
 
-        DB::transaction(function () use ($room, $before, $after, $data) {
+        try {
             $room->update(['status' => $after]);
 
-            HkRoomTask::create([
-                'room_id'        => $room->id,
-                'attendant_name' => $data['attendant_name'] ?: auth()->user()->name,
-                'task_type'      => $data['task_type'] ?: 'status_update',
-                'status_before'  => $before,
-                'status_after'   => $after,
-                'amenities_used' => $data['amenities_used'] ?? null,
-                'notes'          => $data['notes'] ?? null,
-            ]);
-        });
+            if (Schema::hasTable('hk_room_tasks')) {
+                $taskPayload = [
+                    'room_id'        => $room->id,
+                    'attendant_name' => $data['attendant_name'] ?: (auth()->user()->name ?? 'Petugas HK'),
+                    'task_type'      => substr((string) ($data['task_type'] ?: 'status_update'), 0, 40),
+                    'status_before'  => $before,
+                    'status_after'   => $after,
+                    'amenities_used' => $data['amenities_used'] ?? null,
+                    'notes'          => $data['notes'] ?? null,
+                ];
+                HkRoomTask::create($taskPayload);
+            }
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal memperbarui status kamar: ' . $e->getMessage(),
+            ], 422);
+        }
 
         return response()->json([
             'success' => true,

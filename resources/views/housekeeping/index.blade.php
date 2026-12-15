@@ -904,12 +904,10 @@
 const CSRF = document.querySelector('meta[name="csrf-token"]').content;
 
 function showToast(msg, ok = true) {
-    const el = document.getElementById('hk-toast');
-    el.textContent = (ok ? '✅ ' : '⚠️ ') + msg;
-    el.className = 'fixed top-5 right-5 z-[100] max-w-sm rounded-2xl px-4 py-3.5 shadow-xl border text-sm font-semibold transition-all duration-300 ' +
-        (ok ? 'bg-emerald-900 text-white border-emerald-700' : 'bg-rose-700 text-white border-rose-500');
-    el.classList.remove('hidden');
-    setTimeout(() => el.classList.add('hidden'), 3200);
+    if (typeof window.hmsToast === 'function') {
+        window.hmsToast(msg, ok ? 'success' : 'error');
+        return;
+    }
 }
 
 async function apiReq(url, method = 'POST', payload = null) {
