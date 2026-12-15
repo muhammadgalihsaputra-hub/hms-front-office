@@ -416,5 +416,83 @@ function smoothGoBack(fallbackUrl) {
 </div>
 </div>
 <!-- UNIFIED_SHELL_END -->
+<!-- UNIFIED_SIDEBAR_ENGINE -->
+<style>
+    @media (min-width: 1024px) {
+        #app-sidebar.sidebar-mini { width: 5.25rem !important; }
+        #app-sidebar.sidebar-mini .sidebar-label,
+        #app-sidebar.sidebar-mini .sidebar-badge,
+        #app-sidebar.sidebar-mini .sidebar-chevron,
+        #app-sidebar.sidebar-mini .sidebar-info-box,
+        #app-sidebar.sidebar-mini .reset-btn-text { display: none !important; }
+        #app-sidebar.sidebar-mini .sidebar-mini-icon { display: inline-block !important; }
+        #app-sidebar.sidebar-mini .nav-btn,
+        #app-sidebar.sidebar-mini .sidebar-group-btn { justify-content: center !important; padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+    }
+</style>
+<script>
+window.handleSidebarToggle = function() {
+    const sb = document.getElementById('app-sidebar') || document.getElementById('sidebar');
+    if (!sb) return;
+    let ov = document.getElementById('sidebar-backdrop') || document.getElementById('sidebar-overlay');
+    if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'sidebar-backdrop';
+        ov.className = 'fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden';
+        ov.onclick = window.handleSidebarToggle;
+        document.body.appendChild(ov);
+    }
+
+    if (window.innerWidth >= 1024) {
+        // Di desktop, tombol hamburger ☰ juga bisa buka/tutup mini sidebar
+        window.toggleDesktopSidebarMini();
+    } else {
+        const isClosed = sb.classList.contains('-translate-x-full');
+        sb.classList.toggle('-translate-x-full', !isClosed);
+        ov.classList.toggle('hidden', !isClosed);
+    }
+};
+
+window.toggleDesktopSidebarMini = function() {
+    const sb = document.getElementById('app-sidebar') || document.getElementById('sidebar');
+    const ic = document.getElementById('sidebar-collapse-icon');
+    if (!sb) return;
+    const isMini = sb.classList.toggle('sidebar-mini');
+    if (ic) ic.classList.toggle('rotate-180', isMini);
+    try { localStorage.setItem('hms_sidebar_mini', isMini ? '1' : '0'); } catch (e) {}
+};
+
+window.toggleSidebarGroup = function(groupName, btn) {
+    const sb = document.getElementById('app-sidebar');
+    // Jika sidebar sedang mode mini di desktop, lebarkan dulu agar sub-menu terlihat jelas
+    if (sb && sb.classList.contains('sidebar-mini') && window.innerWidth >= 1024) {
+        window.toggleDesktopSidebarMini();
+    }
+    const grp = btn ? btn.closest('.sidebar-group') : document.querySelector('.sidebar-group[data-group="' + groupName + '"]');
+    if (!grp) return;
+    const items = grp.querySelector('.sidebar-group-items');
+    const chev = grp.querySelector('.sidebar-chevron');
+    if (!items) return;
+    const willOpen = items.classList.contains('hidden');
+    items.classList.toggle('hidden', !willOpen);
+    if (chev) chev.classList.toggle('rotate-180', willOpen);
+    try {
+        const state = JSON.parse(localStorage.getItem('hms_sidebar_groups') || '{}');
+        state[groupName] = willOpen;
+        localStorage.setItem('hms_sidebar_groups', JSON.stringify(state));
+    } catch (e) {}
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    const sb = document.getElementById('app-sidebar');
+    const ic = document.getElementById('sidebar-collapse-icon');
+    try {
+        if (sb && localStorage.getItem('hms_sidebar_mini') === '1' && window.innerWidth >= 1024) {
+            sb.classList.add('sidebar-mini');
+            if (ic) ic.classList.add('rotate-180');
+        }
+    } catch (e) {}
+});
+</script>
 </body>
 </html>
