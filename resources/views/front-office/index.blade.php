@@ -137,6 +137,38 @@ setInterval(() => {
         }
         .hms-logo-pulse { animation: hmsPulseGlow 1.5s ease-in-out infinite; }
     </style>
+<style id="hms-sidebar-lock">
+    /* Kunci semua tombol & link di sidebar agar selalu rata kiri, tidak melompat saat diklik */
+    #sidebar .nav-btn,
+    aside .nav-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+        width: 100% !important;
+        gap: 0.75rem !important;
+        padding: 0.625rem 0.875rem !important;
+        box-sizing: border-box !important;
+        transition: background-color 0.15s ease, color 0.15s ease !important;
+        transform: none !important;
+    }
+    #sidebar .nav-btn .sidebar-label,
+    aside .nav-btn .sidebar-label {
+        flex: 1 1 auto !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    #sidebar .nav-btn .sidebar-badge,
+    aside .nav-btn .sidebar-badge,
+    #sidebar .nav-btn span:last-child:not(.sidebar-label),
+    aside .nav-btn span:last-child:not(.sidebar-label) {
+        margin-left: auto !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+    }
+</style>
 </head>
 <body class="bg-stone-100 text-slate-800 antialiased">
 
