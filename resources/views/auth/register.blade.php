@@ -116,99 +116,201 @@ function togglePwd(inputId, btn) {
     btn.setAttribute('aria-label', isPassword ? 'Sembunyikan password' : 'Lihat password');
 }
 </script>
-<!-- HMS_FLOATING_TOAST_V3 -->
+
+<!-- HMS_STACKED_TOAST_V4 -->
 <style>
-    @keyframes hmsToastTimer {
-        from { width: 100%; }
-        to { width: 0%; }
+    @keyframes hmsStackBar {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
     }
-    .hms-floating-toast {
-        position: fixed !important;
-        top: 1.25rem !important;
-        left: 50% !important;
-        transform: translateX(-50%) translateY(0) !important;
-        z-index: 999999 !important;
-        width: min(92vw, 34rem) !important;
-        margin: 0 !important;
-        box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.22), 0 8px 10px -6px rgba(15, 23, 42, 0.14) !important;
-        overflow: hidden !important;
-        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    #hms-toast-stack {
+        position: fixed;
+        top: 1.15rem;
+        right: 1.15rem;
+        z-index: 999999;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        width: min(92vw, 25.5rem);
+        pointer-events: none;
     }
-    .hms-floating-toast.hms-toast-out {
-        opacity: 0 !important;
-        transform: translateX(-50%) translateY(-20px) !important;
-        pointer-events: none !important;
+    .hms-stack-item {
+        pointer-events: auto;
+        position: relative;
+        overflow: hidden;
+        border-radius: 1rem;
+        padding: 0.85rem 1rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.22), 0 4px 10px -3px rgba(15, 23, 42, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        opacity: 0;
+        transform: translateX(115%) scale(0.96);
+        transition:
+            transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.32s ease,
+            margin-top 0.3s ease;
     }
-    .hms-floating-toast::after {
-        content: "";
+    .hms-stack-item.hms-in {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    .hms-stack-item.hms-out {
+        opacity: 0;
+        transform: translateX(115%) scale(0.95);
+    }
+    .hms-stack-item.hms-success {
+        background: rgba(6, 78, 59, 0.95);
+        color: #ecfdf5;
+        border-color: rgba(52, 211, 153, 0.45);
+    }
+    .hms-stack-item.hms-error {
+        background: rgba(136, 19, 55, 0.95);
+        color: #fff1f2;
+        border-color: rgba(251, 113, 133, 0.45);
+    }
+    .hms-stack-item.hms-info {
+        background: rgba(15, 23, 42, 0.95);
+        color: #f8fafc;
+        border-color: rgba(251, 191, 36, 0.45);
+    }
+    .hms-stack-progress {
         position: absolute;
         left: 0;
         bottom: 0;
-        height: 3.5px;
+        height: 3px;
+        width: 100%;
+        transform-origin: left center;
         background: currentColor;
-        opacity: 0.5;
-        animation: hmsToastTimer 3.5s linear forwards;
+        opacity: 0.55;
+        animation: hmsStackBar 3.6s linear forwards;
+    }
+    .hms-stack-item:hover .hms-stack-progress {
+        animation-play-state: paused;
     }
 </style>
 <script>
 (function() {
-    function makeToastAutoDismiss(el) {
-        if (!el || el.dataset.hmsToastDone === '1') return;
-        const txt = (el.textContent || '').trim();
-        if (!txt || txt.length > 320) return;
-        if (el.querySelector('input, select, textarea, table, form')) return;
-
-        el.dataset.hmsToastDone = '1';
-        el.classList.add('hms-floating-toast');
-        el.style.cursor = 'pointer';
-        el.title = 'Klik untuk menutup sekarang (otomatis hilang dalam 3,5 detik)';
-
-        const hide = function() {
-            el.classList.add('hms-toast-out');
-            setTimeout(function() {
-                if (el.parentNode) el.remove();
-            }, 380);
-        };
-
-        el.addEventListener('click', hide);
-        setTimeout(hide, 3500);
+    function getStackContainer() {
+        let box = document.getElementById('hms-toast-stack');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = 'hms-toast-stack';
+            document.body.appendChild(box);
+        }
+        return box;
     }
 
-    function scanAlerts(root) {
-        const scope = root || document;
-        // 1. Elemen yang sudah ditandai data-hms-flash
-        scope.querySelectorAll('[data-hms-flash]').forEach(makeToastAutoDismiss);
+    window.hmsToast = function(message, type) {
+        const cleanMsg = String(message || '').replace(/^[✓✔⚠️❌\s]+/, '').trim();
+        if (!cleanMsg) return;
 
-        // 2. Semua kotak alert emerald / rose / red / amber yang berisi pesan notifikasi singkat
+        const kind = type || (/gagal|error|salah|tidak|batal|hapus|peringatan/i.test(cleanMsg) && !/berhasil/i.test(cleanMsg) ? 'error' : 'success');
+        const stack = getStackContainer();
+
+        // Batasi maksimal 5 tumpukan agar layar tetap rapi
+        while (stack.children.length >= 5) {
+            stack.removeChild(stack.firstElementChild);
+        }
+
+        const item = document.createElement('div');
+        item.className = 'hms-stack-item hms-' + kind;
+
+        const iconBg = kind === 'error'
+            ? 'bg-rose-500/25 text-rose-200 border-rose-400/40'
+            : (kind === 'info' ? 'bg-amber-400/25 text-amber-200 border-amber-400/40' : 'bg-emerald-400/25 text-emerald-200 border-emerald-400/40');
+        const iconChar = kind === 'error' ? '!' : (kind === 'info' ? 'i' : '✓');
+        const titleText = kind === 'error' ? 'Perhatian' : (kind === 'info' ? 'Informasi Sistem' : 'Berhasil');
+
+        item.innerHTML =
+            '<div class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ' + iconBg + '">' + iconChar + '</div>' +
+            '<div class="flex-1 min-w-0 pr-1">' +
+                '<div class="text-[11px] font-extrabold uppercase tracking-wider opacity-80">' + titleText + '</div>' +
+                '<div class="text-xs font-semibold leading-snug mt-0.5 break-words">' + cleanMsg + '</div>' +
+            '</div>' +
+            '<button type="button" aria-label="Tutup" class="text-xs opacity-65 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>' +
+            '<div class="hms-stack-progress"></div>';
+
+        stack.appendChild(item);
+
+        // Trigger slide-in animasi
+        requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+                item.classList.add('hms-in');
+            });
+        });
+
+        let remaining = 3600;
+        let startedAt = Date.now();
+        let timerId = null;
+
+        function dismiss() {
+            if (item.dataset.closing === '1') return;
+            item.dataset.closing = '1';
+            clearTimeout(timerId);
+            item.classList.remove('hms-in');
+            item.classList.add('hms-out');
+            setTimeout(function() {
+                if (item.parentNode) item.remove();
+            }, 360);
+        }
+
+        function startTimer() {
+            startedAt = Date.now();
+            timerId = setTimeout(dismiss, remaining);
+        }
+
+        item.addEventListener('mouseenter', function() {
+            clearTimeout(timerId);
+            remaining = Math.max(400, remaining - (Date.now() - startedAt));
+        });
+        item.addEventListener('mouseleave', startTimer);
+        item.querySelector('button').addEventListener('click', dismiss);
+
+        startTimer();
+    };
+
+    function convertStaticAlertsToStack(root) {
+        const scope = root || document;
+        const nodes = new Set();
+
+        scope.querySelectorAll('[data-hms-flash]').forEach(function(el) { nodes.add(el); });
         scope.querySelectorAll('div').forEach(function(div) {
-            if (div.dataset.hmsToastDone === '1') return;
-            const cls = div.className || '';
-            if (typeof cls !== 'string') return;
-            const isAlertColor = (
-                (cls.includes('bg-emerald-50') || cls.includes('bg-emerald-100') || cls.includes('bg-rose-50') || cls.includes('bg-red-50')) &&
-                (cls.includes('border-emerald') || cls.includes('border-rose') || cls.includes('border-red'))
-            );
-            if (!isAlertColor) return;
-            const txt = (div.textContent || '').trim();
-            // Hindari kartu dashboard/rekap yang punya angka besar (text-lg / text-xl / text-2xl)
-            if (div.querySelector('.text-lg, .text-xl, .text-2xl, .text-3xl, input, select, table')) return;
-            if (txt.length > 0 && txt.length <= 280) {
-                makeToastAutoDismiss(div);
+            const cls = typeof div.className === 'string' ? div.className : '';
+            if ((cls.includes('bg-emerald-50') || cls.includes('bg-emerald-100') || cls.includes('bg-rose-50') || cls.includes('bg-red-50')) &&
+                (cls.includes('border-emerald') || cls.includes('border-rose') || cls.includes('border-red'))) {
+                if (!div.querySelector('.text-lg, .text-xl, .text-2xl, .text-3xl, input, select, table')) {
+                    const t = (div.textContent || '').trim();
+                    if (t.length > 0 && t.length <= 280) nodes.add(div);
+                }
             }
+        });
+
+        nodes.forEach(function(el) {
+            if (el.dataset.convertedToast === '1') return;
+            el.dataset.convertedToast = '1';
+            const cls = typeof el.className === 'string' ? el.className : '';
+            const type = (cls.includes('rose') || cls.includes('red')) ? 'error' : 'success';
+            const text = (el.textContent || '').trim();
+            el.remove();
+            window.hmsToast(text, type);
         });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() { scanAlerts(document); });
+        document.addEventListener('DOMContentLoaded', function() { convertStaticAlertsToStack(document); });
     } else {
-        scanAlerts(document);
+        convertStaticAlertsToStack(document);
     }
 
-    // Pantau juga jika ada notifikasi muncul dinamis setelah AJAX/fetch
     const obs = new MutationObserver(function(mutations) {
         mutations.forEach(function(m) {
             m.addedNodes.forEach(function(node) {
-                if (node.nodeType === 1) scanAlerts(node);
+                if (node.nodeType === 1 && node.id !== 'hms-toast-stack' && !node.closest('#hms-toast-stack')) {
+                    convertStaticAlertsToStack(node);
+                }
             });
         });
     });
