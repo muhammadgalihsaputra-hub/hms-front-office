@@ -730,7 +730,7 @@ setInterval(() => {
                                     <div class="text-lg font-black text-emerald-950">{{ $attendanceRecap['mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
                                     <div class="text-[10px] font-semibold text-emerald-800">{{ $recapHours }}j {{ $recapMins }}m total</div>
                                 </div>
-                                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                                <div class="p-3 rounded-xl bg-red-50/80 border border-red-200">
                                     <div class="text-[10px] font-bold uppercase text-rose-700">Tidak Mengajar</div>
                                     <div class="text-lg font-black text-rose-900">{{ $attendanceRecap['tidak_mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
                                     <div class="text-[10px] font-semibold text-rose-700">Kelas kosong</div>
@@ -1954,7 +1954,7 @@ document.addEventListener('submit', async function(e) {
 
         const html = await res.text();
         const doc = new DOMParser().parseFromString(html, 'text/html');
-        const errBox = doc.querySelector('.bg-rose-50');
+        const errBox = doc.querySelector('#hms-error-alert');
         if (!res.ok || errBox) {
             toggleHmsLoader(false);
             showInstantToast(errBox ? errBox.textContent.trim() : 'Gagal menyimpan data.', true);
