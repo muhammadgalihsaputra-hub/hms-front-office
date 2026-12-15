@@ -10,10 +10,10 @@ return new class extends Migration {
         Schema::create('guests', function (Blueprint $table) {
             $table->id();
             $table->string('full_name');
-            $table->string('id_number')->nullable();
+            $table->string('id_number')->nullable(); // NIK / Paspor
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
-            $table->text('preferences')->nullable();
+            $table->text('preferences')->nullable(); // Catatan CRM tamu
             $table->timestamps();
         });
     }

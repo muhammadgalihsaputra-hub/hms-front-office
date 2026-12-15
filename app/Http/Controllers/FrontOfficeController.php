@@ -4,11 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\FolioItem;
 use App\Models\Guest;
+use App\Models\LecturerAttendance;
 use App\Models\Reservation;
 use App\Models\Room;
+use App\Models\RoomType;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -21,6 +25,10 @@ class FrontOfficeController extends Controller
             ->orderBy('room_number')
             ->get();
 
+        $roomTypes = RoomType::withCount('rooms')
+            ->orderBy('base_rate')
+            ->get();
+
         $vacantCleanRooms = Room::with('roomType')
             ->where('status', 'vacant_clean')
             ->orderBy('room_number')
@@ -31,11 +39,17 @@ class FrontOfficeController extends Controller
             ->latest()
             ->get();
 
+        $recentCheckedOut = Reservation::with(['guest', 'room.roomType'])
+            ->where('status', 'checked_out')
+            ->whereDate('checked_out_at', today())
+            ->latest('checked_out_at')
+            ->get();
+
         $guests = Guest::withCount('reservations')
             ->latest()
             ->get();
 
-        // Filter Rentang Tanggal (Default: Hari Ini)
+        // Filter Rentang Tanggal Laporan Keuangan (Default: Hari Ini)
         $startDate = $request->input('start_date', today()->toDateString());
         $endDate = $request->input('end_date', today()->toDateString());
 
@@ -68,18 +82,41 @@ class FrontOfficeController extends Controller
             'vacant_clean' => $rooms->where('status', 'vacant_clean')->count(),
             'vacant_dirty' => $rooms->where('status', 'vacant_dirty')->count(),
             'out_of_order' => $rooms->where('status', 'out_of_order')->count(),
+            'reserved_count' => $reservations->where('status', 'reserved')->count(),
+            'inhouse_count' => $reservations->where('status', 'checked_in')->count(),
+            'checked_out_today' => $recentCheckedOut->count(),
+            'today_revenue' => FolioItem::where('type', 'payment')->whereDate('created_at', today())->sum('amount'),
+            'outstanding_balance' => $reservations->where('status', 'checked_in')->sum(fn($r) => max(0, $r->balance)),
         ];
+
+        // Data Presensi Mengajar Dosen
+        $activeAttendances = LecturerAttendance::with('user')
+            ->whereNull('checked_out_at')
+            ->latest('checked_in_at')
+            ->get();
+
+        $attendanceHistory = LecturerAttendance::with('user')
+            ->latest('checked_in_at')
+            ->take(20)
+            ->get();
+
+        $users = User::orderBy('role')->orderBy('name')->get();
 
         return view('front-office.index', compact(
             'rooms',
+            'roomTypes',
             'vacantCleanRooms',
             'reservations',
+            'recentCheckedOut',
             'guests',
             'filteredPayments',
             'cashSummary',
             'stats',
             'startDate',
-            'endDate'
+            'endDate',
+            'activeAttendances',
+            'attendanceHistory',
+            'users'
         ));
     }
 
@@ -115,9 +152,11 @@ class FrontOfficeController extends Controller
                 ]
             );
 
-            if (!empty($validated['preferences'])) {
-                $guest->update(['preferences' => $validated['preferences']]);
-            }
+            $guest->update(array_filter([
+                'id_number' => $validated['id_number'] ?? $guest->id_number,
+                'email' => $validated['email'] ?? $guest->email,
+                'preferences' => $validated['preferences'] ?? $guest->preferences,
+            ]));
 
             $isCheckInNow = $validated['action_type'] === 'checkin_now';
             $nights = max(
@@ -155,7 +194,9 @@ class FrontOfficeController extends Controller
             }
         });
 
-        return back()->with('success', 'Reservasi / Check-In berhasil disimpan.');
+        return back()->with('success', $validated['action_type'] === 'checkin_now'
+            ? 'Tamu berhasil langsung Check-In!'
+            : 'Reservasi baru berhasil disimpan.');
     }
 
     public function checkIn(Reservation $reservation)
@@ -231,15 +272,35 @@ class FrontOfficeController extends Controller
             'amount' => 'required|numeric|min:1',
         ]);
 
+        $amountToRecord = (float) $validated['amount'];
+        $description = $validated['description'];
+        $msg = 'Item charge folio berhasil ditambahkan.';
+
+        if ($validated['type'] === 'payment') {
+            $currentBalance = max(0, (float) $reservation->balance);
+            $tendered = $amountToRecord;
+            if ($currentBalance > 0 && $tendered > $currentBalance) {
+                $change = $tendered - $currentBalance;
+                $amountToRecord = $currentBalance;
+                $description .= ' (Tunai Rp ' . number_format($tendered, 0, ',', '.') . ' | Kembalian Rp ' . number_format($change, 0, ',', '.') . ')';
+                $msg = 'Pelunasan tercatat! Uang kembalian tamu: Rp ' . number_format($change, 0, ',', '.');
+            } else {
+                $sisa = max(0, $currentBalance - $tendered);
+                $msg = $sisa == 0
+                    ? 'Tagihan folio LUNAS (Rp 0) & tercatat di laporan keuangan!'
+                    : 'Pembayaran Rp ' . number_format($tendered, 0, ',', '.') . ' tercatat. Sisa tagihan: Rp ' . number_format($sisa, 0, ',', '.');
+            }
+        }
+
         FolioItem::create([
             'reservation_id' => $reservation->id,
-            'description' => $validated['description'],
+            'description' => $description,
             'type' => $validated['type'],
             'payment_method' => $validated['type'] === 'payment' ? ($validated['payment_method'] ?? 'cash') : null,
-            'amount' => $validated['amount'],
+            'amount' => $amountToRecord,
         ]);
 
-        return back()->with('success', 'Item folio berhasil ditambahkan.');
+        return back()->with('success', $msg);
     }
 
     public function checkout(Reservation $reservation)
@@ -278,13 +339,144 @@ class FrontOfficeController extends Controller
 
         $room->update(['status' => $validated['status']]);
 
-        if ($request->expectsJson()) { return response()->json(['ok' => true, 'status' => $validated['status']]); } if ($request->expectsJson()) { return response()->json(['ok' => true, 'status' => $validated['status']]); } return back()->with('success', "Status kamar {$room->room_number} diubah menjadi " . strtoupper(str_replace('_', ' ', $validated['status'])) . ".");
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'status' => $validated['status']]);
+        }
+
+        return back()->with('success', "Status kamar {$room->room_number} diubah menjadi " . strtoupper(str_replace('_', ' ', $validated['status'])) . ".");
+    }
+
+    // ==================== PRESENSI MENGAJAR DOSEN ====================
+    public function lecturerCheckIn(Request $request)
+    {
+        $validated = $request->validate([
+            'user_id' => 'nullable|exists:users,id',
+            'course_name' => 'required|string|max:255',
+            'class_group' => 'nullable|string|max:100',
+            'topic' => 'nullable|string|max:255',
+            'notes' => 'nullable|string',
+        ]);
+
+        $lecturerId = $validated['user_id'] ?? Auth::id();
+
+        $alreadyActive = LecturerAttendance::where('user_id', $lecturerId)
+            ->whereNull('checked_out_at')
+            ->first();
+
+        if ($alreadyActive) {
+            return back()->withErrors(['attendance' => 'Dosen tersebut masih memiliki sesi mengajar aktif. Harap Check-Out sesi sebelumnya terlebih dahulu.']);
+        }
+
+        LecturerAttendance::create([
+            'user_id' => $lecturerId,
+            'course_name' => $validated['course_name'],
+            'class_group' => $validated['class_group'] ?? null,
+            'topic' => $validated['topic'] ?? null,
+            'checked_in_at' => now(),
+            'notes' => $validated['notes'] ?? null,
+        ]);
+
+        return back()->with('success', 'Check-In Presensi Mengajar Dosen berhasil dicatat!');
+    }
+
+    public function lecturerCheckOut(Request $request, LecturerAttendance $attendance)
+    {
+        if ($attendance->checked_out_at) {
+            return back()->with('success', 'Sesi mengajar ini sudah di-check-out sebelumnya.');
+        }
+
+        $attendance->update([
+            'checked_out_at' => now(),
+            'notes' => $request->input('notes', $attendance->notes),
+        ]);
+
+        return back()->with('success', 'Check-Out Presensi Mengajar Dosen berhasil dicatat!');
+    }
+
+    // ==================== CRUD DINAMIS ROOM TYPE & ROOM ====================
+    public function storeRoomType(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:100|unique:room_types,name',
+            'base_rate' => 'required|numeric|min:0',
+            'description' => 'nullable|string|max:255',
+        ]);
+
+        RoomType::create($validated);
+
+        return back()->with('success', "Tipe kamar {$validated['name']} berhasil ditambahkan.");
+    }
+
+    public function updateRoomType(Request $request, RoomType $roomType)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:100|unique:room_types,name,' . $roomType->id,
+            'base_rate' => 'required|numeric|min:0',
+            'description' => 'nullable|string|max:255',
+        ]);
+
+        $roomType->update($validated);
+
+        return back()->with('success', "Tipe kamar {$roomType->name} berhasil diperbarui.");
+    }
+
+    public function destroyRoomType(RoomType $roomType)
+    {
+        if ($roomType->rooms()->count() > 0) {
+            return back()->withErrors(['room_type' => 'Tipe kamar tidak dapat dihapus karena masih digunakan oleh kamar aktif.']);
+        }
+
+        $roomType->delete();
+
+        return back()->with('success', 'Tipe kamar berhasil dihapus.');
+    }
+
+    public function storeRoom(Request $request)
+    {
+        $validated = $request->validate([
+            'room_number' => 'required|string|max:20|unique:rooms,room_number',
+            'floor' => 'required|integer|min:1|max:99',
+            'room_type_id' => 'required|exists:room_types,id',
+            'status' => 'required|in:vacant_clean,vacant_dirty,out_of_order',
+        ]);
+
+        Room::create($validated);
+
+        return back()->with('success', "Kamar {$validated['room_number']} berhasil ditambahkan.");
+    }
+
+    public function updateRoom(Request $request, Room $room)
+    {
+        $validated = $request->validate([
+            'room_number' => 'required|string|max:20|unique:rooms,room_number,' . $room->id,
+            'floor' => 'required|integer|min:1|max:99',
+            'room_type_id' => 'required|exists:room_types,id',
+            'status' => 'required|in:vacant_clean,vacant_dirty,out_of_order,occupied',
+        ]);
+
+        $room->update($validated);
+
+        return back()->with('success', "Data kamar {$room->room_number} berhasil diperbarui.");
+    }
+
+    public function destroyRoom(Room $room)
+    {
+        if ($room->status === 'occupied' || $room->reservations()->whereIn('status', ['reserved', 'checked_in'])->exists()) {
+            return back()->withErrors(['room' => 'Kamar tidak dapat dihapus karena sedang digunakan atau memiliki reservasi aktif.']);
+        }
+
+        $room->delete();
+
+        return back()->with('success', 'Kamar berhasil dihapus.');
     }
 
     public function resetSandbox()
     {
-        Artisan::call('migrate:fresh --seed');
+        DB::table('folio_items')->delete();
+        DB::table('reservations')->delete();
+        DB::table('guests')->delete();
+        DB::table('rooms')->update(['status' => 'vacant_clean']);
 
-        return back()->with('success', 'Mode Praktikum: Seluruh data simulasi sesi telah di-reset ke kondisi awal.');
+        return back()->with('success', 'Mode Praktikum: Data transaksi dibersihkan ke Rp 0 tanpa menghapus user & master kamar.');
     }
 }

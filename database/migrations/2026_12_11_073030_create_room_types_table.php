@@ -9,8 +9,8 @@ return new class extends Migration {
     {
         Schema::create('room_types', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->decimal('base_rate', 12, 2);
+            $table->string('name'); // Contoh: Standard, Deluxe, Suite
+            $table->decimal('base_rate', 12, 2); // Harga per malam
             $table->integer('capacity')->default(2);
             $table->text('description')->nullable();
             $table->timestamps();

@@ -10,9 +10,14 @@ return new class extends Migration {
         Schema::create('rooms', function (Blueprint $table) {
             $table->id();
             $table->foreignId('room_type_id')->constrained()->cascadeOnDelete();
-            $table->string('room_number')->unique();
+            $table->string('room_number')->unique(); // Contoh: 101, 102, 201
             $table->string('floor')->default('1');
-            $table->enum('status', ['vacant_clean', 'vacant_dirty', 'occupied', 'out_of_order'])->default('vacant_clean');
+            $table->enum('status', [
+                'vacant_clean',
+                'vacant_dirty',
+                'occupied',
+                'out_of_order'
+            ])->default('vacant_clean');
             $table->timestamps();
         });
     }
