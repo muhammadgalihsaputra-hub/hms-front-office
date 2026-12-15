@@ -24,6 +24,17 @@ class LecturerAttendance extends Model
         'duration_minutes' => 'integer',
     ];
 
+    
+    public function displayName(): string
+    {
+        return $this->lecturer_name ?: ($this->user->name ?? ($this->lecturer->name ?? 'Pengajar'));
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
     public function lecturer()
     {
         return $this->belongsTo(User::class, 'user_id');
