@@ -40,6 +40,11 @@ class FrontOfficeController extends Controller
                     $t->integer('duration_minutes')->nullable()->after('checked_out_at');
                 });
             }
+            if (Schema::hasTable('lecturer_attendances') && !Schema::hasColumn('lecturer_attendances', 'teaching_status')) {
+                Schema::table('lecturer_attendances', function ($t) {
+                    $t->string('teaching_status', 30)->default('mengajar')->after('semester');
+                });
+            }
             if (Schema::hasTable('lecturer_attendances') && !Schema::hasColumn('lecturer_attendances', 'lecturer_name')) {
                 Schema::table('lecturer_attendances', function ($t) {
                     $t->string('lecturer_name')->nullable()->after('user_id');
@@ -116,16 +121,41 @@ class FrontOfficeController extends Controller
             'outstanding_balance' => $reservations->where('status', 'checked_in')->sum(fn($r) => max(0, $r->balance)),
         ];
 
-        // Data Presensi Mengajar Dosen
+                // Data Presensi Mengajar Dosen + Filter Rentang Tanggal Maju/Mundur & Rekapitulasi
+        $attStartDate = $request->input('att_start', today()->startOfMonth()->toDateString());
+        $attEndDate = $request->input('att_end', today()->endOfMonth()->toDateString());
+        if ($attEndDate < $attStartDate) {
+            [$attStartDate, $attEndDate] = [$attEndDate, $attStartDate];
+        }
+
         $activeAttendances = LecturerAttendance::with('user')
             ->whereNull('checked_out_at')
+            ->where(function ($q) {
+                $q->where('teaching_status', 'mengajar')->orWhereNull('teaching_status');
+            })
             ->latest('checked_in_at')
             ->get();
 
         $attendanceHistory = LecturerAttendance::with('user')
+            ->whereDate('checked_in_at', '>=', $attStartDate)
+            ->whereDate('checked_in_at', '<=', $attEndDate)
             ->latest('checked_in_at')
-            ->take(20)
             ->get();
+
+        $attendanceRecap = [
+            'total_records' => $attendanceHistory->count(),
+            'mengajar_count' => $attendanceHistory->filter(fn($a) => ($a->teaching_status ?? 'mengajar') === 'mengajar')->count(),
+            'tidak_mengajar_count' => $attendanceHistory->where('teaching_status', 'tidak_mengajar')->count(),
+            'izin_count' => $attendanceHistory->whereIn('teaching_status', ['izin', 'digantikan'])->count(),
+            'total_minutes' => $attendanceHistory->filter(fn($a) => ($a->teaching_status ?? 'mengajar') === 'mengajar')->sum(function ($a) {
+                if (($a->duration_minutes ?? 0) > 0) return (int) $a->duration_minutes;
+                if ($a->checked_in_at && $a->checked_out_at) return max(1, (int) $a->checked_in_at->diffInMinutes($a->checked_out_at));
+                return 0;
+            }),
+        ];
+        $attendanceRecap['attendance_rate'] = $attendanceRecap['total_records'] > 0
+            ? round(($attendanceRecap['mengajar_count'] / $attendanceRecap['total_records']) * 100, 1)
+            : 0;
 
         $users = User::whereIn('role', ['master', 'admin'])->orderBy('name')->get();
         $chargeIndicators = ChargeIndicator::orderBy('category')->orderBy('name')->get();
@@ -149,6 +179,9 @@ class FrontOfficeController extends Controller
             'endDate',
             'activeAttendances',
             'attendanceHistory',
+            'attStartDate',
+            'attEndDate',
+            'attendanceRecap',
             'users'
         ));
     }
@@ -379,7 +412,7 @@ class FrontOfficeController extends Controller
         return back()->with('success', "Status kamar {$room->room_number} diubah menjadi " . strtoupper(str_replace('_', ' ', $validated['status'])) . ".");
     }
 
-    // ==================== PRESENSI MENGAJAR DOSEN ====================
+        // ==================== PRESENSI MENGAJAR DOSEN ====================
     public function lecturerCheckIn(Request $request)
     {
         if (Schema::hasTable('lecturer_attendances')) {
@@ -392,6 +425,9 @@ class FrontOfficeController extends Controller
                 }
                 if (!Schema::hasColumn('lecturer_attendances', 'semester')) {
                     $t->string('semester', 30)->nullable()->after('class_group');
+                }
+                if (!Schema::hasColumn('lecturer_attendances', 'teaching_status')) {
+                    $t->string('teaching_status', 30)->default('mengajar')->after('semester');
                 }
                 if (!Schema::hasColumn('lecturer_attendances', 'duration_minutes')) {
                     $t->integer('duration_minutes')->nullable()->after('checked_out_at');
@@ -406,6 +442,8 @@ class FrontOfficeController extends Controller
             'course_name' => 'required|string|max:120',
             'class_group' => 'nullable|string|max:60',
             'semester' => 'nullable|string|max:30',
+            'teaching_status' => 'nullable|in:mengajar,tidak_mengajar,izin,digantikan',
+            'submit_mode' => 'nullable|in:checkin,completed',
             'teaching_date' => 'nullable|date',
             'check_in_time' => 'nullable|string|max:10',
             'check_out_time' => 'nullable|string|max:10',
@@ -420,8 +458,12 @@ class FrontOfficeController extends Controller
             $lecturerName = $selectedUser->name;
         }
         if ($lecturerName === '') {
-            return back()->withErrors(['lecturer_name' => 'Silakan pilih pengajar atau ketik nama pengajar terlebih dahulu.']);
+            return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+                ->withErrors(['lecturer_name' => 'Silakan pilih pengajar atau ketik nama pengajar terlebih dahulu.']);
         }
+
+        $teachingStatus = $validated['teaching_status'] ?? 'mengajar';
+        $submitMode = $validated['submit_mode'] ?? 'checkin';
 
         $dateStr = !empty($validated['teaching_date']) ? $validated['teaching_date'] : Carbon::today()->format('Y-m-d');
         $inTimeStr = !empty($validated['check_in_time']) ? $validated['check_in_time'] : now()->format('H:i');
@@ -432,63 +474,82 @@ class FrontOfficeController extends Controller
         $totalMinutes = ($hours * 60) + $mins;
 
         $checkedOutAt = null;
-        if (!empty($validated['check_out_time'])) {
-            $checkedOutAt = Carbon::parse($dateStr . ' ' . $validated['check_out_time']);
-            if ($checkedOutAt->lessThan($checkedInAt)) {
-                $checkedOutAt->addDay();
-            }
-            if ($totalMinutes <= 0) {
+
+        // Jika status bukan hadir mengajar (Tidak Mengajar / Izin / Digantikan) atau mode Simpan Selesai
+        if ($teachingStatus !== 'mengajar') {
+            $checkedOutAt = $checkedInAt->copy();
+            $totalMinutes = 0;
+        } elseif ($submitMode === 'completed' || !empty($validated['check_out_time'])) {
+            if (!empty($validated['check_out_time'])) {
+                $checkedOutAt = Carbon::parse($dateStr . ' ' . $validated['check_out_time']);
+                if ($checkedOutAt->lessThan($checkedInAt)) {
+                    $checkedOutAt->addDay();
+                }
+                if ($totalMinutes <= 0) {
+                    $totalMinutes = max(1, (int) $checkedInAt->diffInMinutes($checkedOutAt));
+                }
+            } elseif ($totalMinutes > 0) {
+                $checkedOutAt = $checkedInAt->copy()->addMinutes($totalMinutes);
+            } else {
+                $checkedOutAt = now();
                 $totalMinutes = max(1, (int) $checkedInAt->diffInMinutes($checkedOutAt));
             }
-        } elseif ($totalMinutes > 0 && $request->input('session_status') === 'completed') {
-            $checkedOutAt = (clone $checkedInAt)->addMinutes($totalMinutes);
         }
 
         LecturerAttendance::create([
-            'user_id' => $selectedUser ? $selectedUser->id : Auth::id(),
+            'user_id' => $selectedUser?->id ?? Auth::id(),
             'lecturer_name' => $lecturerName,
             'study_program' => $validated['study_program'] ?? null,
             'course_name' => $validated['course_name'],
             'class_group' => $validated['class_group'] ?? null,
             'semester' => $validated['semester'] ?? null,
+            'teaching_status' => $teachingStatus,
             'checked_in_at' => $checkedInAt,
             'checked_out_at' => $checkedOutAt,
             'duration_minutes' => $totalMinutes > 0 ? $totalMinutes : null,
             'notes' => $validated['notes'] ?? null,
         ]);
 
-        $statusMsg = $checkedOutAt
-            ? "Presensi selesai untuk {$lecturerName} ({$checkedInAt->format('d/m/Y H:i')} - {$checkedOutAt->format('H:i')}) berhasil dicatat."
-            : "Check-In mengajar {$lecturerName} tanggal {$checkedInAt->format('d/m/Y')} pukul {$checkedInAt->format('H:i')} berhasil dicatat.";
+        $msg = $checkedOutAt === null
+            ? "Check-In mengajar berhasil untuk {$lecturerName} ({$validated['course_name']}). Sesi sedang berlangsung!"
+            : "Data presensi & rekap mengajar {$lecturerName} ({$validated['course_name']}) berhasil disimpan!";
 
-        return back()->with('success', $statusMsg);
+        return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])->with('success', $msg);
     }
 
     public function lecturerCheckOut(Request $request, LecturerAttendance $attendance)
     {
-        $dateStr = $attendance->checked_in_at ? $attendance->checked_in_at->format('Y-m-d') : Carbon::today()->format('Y-m-d');
-        $checkedOutAt = $request->filled('check_out_time')
-            ? Carbon::parse($dateStr . ' ' . $request->input('check_out_time'))
-            : now();
-
-        if ($attendance->checked_in_at && $checkedOutAt->lessThan($attendance->checked_in_at)) {
-            $checkedOutAt->addDay();
+        if ($attendance->checked_out_at) {
+            return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+                ->with('success', 'Sesi mengajar ini sudah di-Check-Out sebelumnya.');
         }
 
-        $manualMins = (int) $request->input('duration_minutes', 0);
-        if ($manualMins <= 0) {
-            $manualMins = (int) ($attendance->duration_minutes ?? 0);
-        }
-        if ($manualMins <= 0 && $attendance->checked_in_at) {
-            $manualMins = max(1, (int) $attendance->checked_in_at->diffInMinutes($checkedOutAt));
-        }
-
-        $attendance->update([
-            'checked_out_at' => $checkedOutAt,
-            'duration_minutes' => $manualMins > 0 ? $manualMins : null,
+        $validated = $request->validate([
+            'check_out_time' => 'nullable|string|max:10',
+            'duration_minutes' => 'nullable|integer|min:1|max:1440',
+            'notes' => 'nullable|string|max:255',
         ]);
 
-        return back()->with('success', "Check-Out mengajar {$attendance->displayName()} pukul {$checkedOutAt->format('H:i')} tercatat (Durasi: {$manualMins} menit).");
+        $outAt = now();
+        if (!empty($validated['check_out_time']) && $attendance->checked_in_at) {
+            $outAt = Carbon::parse($attendance->checked_in_at->format('Y-m-d') . ' ' . $validated['check_out_time']);
+            if ($outAt->lessThan($attendance->checked_in_at)) {
+                $outAt->addDay();
+            }
+        }
+
+        $mins = !empty($validated['duration_minutes'])
+            ? (int) $validated['duration_minutes']
+            : ($attendance->checked_in_at ? max(1, (int) $attendance->checked_in_at->diffInMinutes($outAt)) : ($attendance->duration_minutes ?? 60));
+
+        $attendance->update([
+            'checked_out_at' => $outAt,
+            'duration_minutes' => $mins,
+            'notes' => !empty($validated['notes']) ? $validated['notes'] : $attendance->notes,
+        ]);
+
+        return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+            ->with('success', "Check-Out selesai untuk {$attendance->displayName()} (Durasi: {$attendance->fresh()->formatted_duration}).");
     }
 
     // ==================== CRUD DINAMIS ROOM TYPE & ROOM ====================

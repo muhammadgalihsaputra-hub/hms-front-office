@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class LecturerAttendance extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'user_id',
         'lecturer_name',
@@ -14,6 +17,7 @@ class LecturerAttendance extends Model
         'class_group',
         'semester',
         'topic',
+        'teaching_status',
         'checked_in_at',
         'checked_out_at',
         'duration_minutes',
@@ -23,22 +27,26 @@ class LecturerAttendance extends Model
     protected $casts = [
         'checked_in_at' => 'datetime',
         'checked_out_at' => 'datetime',
-        'duration_minutes' => 'integer',
     ];
-
-    public function displayName(): string
-    {
-        return $this->lecturer_name ?: ($this->user->name ?? ($this->lecturer->name ?? 'Pengajar'));
-    }
 
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class);
     }
 
-    public function lecturer()
+    public function displayName(): string
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->lecturer_name ?: ($this->user?->name ?? 'Pengajar');
+    }
+
+    public function statusLabel(): string
+    {
+        return match ($this->teaching_status ?? 'mengajar') {
+            'tidak_mengajar' => 'Tidak Mengajar',
+            'izin' => 'Izin / Tugas',
+            'digantikan' => 'Digantikan',
+            default => 'Hadir Mengajar',
+        };
     }
 
     public function getFormattedDurationAttribute(): string
@@ -48,16 +56,16 @@ class LecturerAttendance extends Model
             $mins = max(1, (int) $this->checked_in_at->diffInMinutes($this->checked_out_at));
         }
         if ($mins <= 0) {
-            return 'Sedang berlangsung';
+            return '-';
         }
-        $jam = intdiv($mins, 60);
-        $sisaMenit = $mins % 60;
-        if ($jam > 0 && $sisaMenit > 0) {
-            return "{$jam} Jam {$sisaMenit} Menit ({$mins} mnt)";
+        $h = intdiv($mins, 60);
+        $m = $mins % 60;
+        if ($h > 0 && $m > 0) {
+            return "{$h} Jam {$m} Menit";
         }
-        if ($jam > 0) {
-            return "{$jam} Jam ({$mins} mnt)";
+        if ($h > 0) {
+            return "{$h} Jam";
         }
-        return "{$mins} Menit";
+        return "{$m} Menit";
     }
 }
