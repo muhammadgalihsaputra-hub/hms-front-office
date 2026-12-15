@@ -1225,97 +1225,106 @@ window.addEventListener('hashchange', syncHkFromHash);
     }
 })();
 </script>
-<!-- HMS_DYNAMIC_TOAST_AND_SYNC -->
+
+<!-- HMS_FLOATING_TOAST_V3 -->
 <style>
-    @keyframes hmsToastProgress {
+    @keyframes hmsToastTimer {
         from { width: 100%; }
         to { width: 0%; }
     }
-    .hms-auto-toast {
+    .hms-floating-toast {
         position: fixed !important;
-        top: 1.15rem !important;
+        top: 1.25rem !important;
         left: 50% !important;
         transform: translateX(-50%) translateY(0) !important;
-        z-index: 99999 !important;
-        width: min(92vw, 32rem) !important;
+        z-index: 999999 !important;
+        width: min(92vw, 34rem) !important;
+        margin: 0 !important;
         box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.22), 0 8px 10px -6px rgba(15, 23, 42, 0.14) !important;
         overflow: hidden !important;
         transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
-    .hms-auto-toast.hms-toast-hide {
+    .hms-floating-toast.hms-toast-out {
         opacity: 0 !important;
-        transform: translateX(-50%) translateY(-18px) !important;
+        transform: translateX(-50%) translateY(-20px) !important;
         pointer-events: none !important;
     }
-    .hms-auto-toast::after {
+    .hms-floating-toast::after {
         content: "";
         position: absolute;
         left: 0;
         bottom: 0;
-        height: 3px;
+        height: 3.5px;
         background: currentColor;
-        opacity: 0.45;
-        animation: hmsToastProgress 3.5s linear forwards;
+        opacity: 0.5;
+        animation: hmsToastTimer 3.5s linear forwards;
     }
 </style>
 <script>
 (function() {
-    function initAutoDismissAlerts() {
-        // Cari semua banner alert sukses / error bawaan Blade di halaman
-        const candidates = document.querySelectorAll(
-            '.bg-emerald-50.border-emerald-200, .bg-emerald-100.border-emerald-300, .bg-rose-50.border-rose-200, .bg-red-50.border-red-200, [data-hms-toast]'
-        );
-        candidates.forEach(function(el) {
-            // Pastikan ini benar-benar banner notifikasi (bukan kartu statistik atau form container)
-            const txt = (el.textContent || '').trim();
-            if (!txt || txt.length > 260) return;
-            if (el.querySelector('input, select, textarea, table')) return;
-            if (el.dataset.toastProcessed === '1') return;
-            el.dataset.toastProcessed = '1';
+    function makeToastAutoDismiss(el) {
+        if (!el || el.dataset.hmsToastDone === '1') return;
+        const txt = (el.textContent || '').trim();
+        if (!txt || txt.length > 320) return;
+        if (el.querySelector('input, select, textarea, table, form')) return;
 
-            el.classList.add('hms-auto-toast');
-            el.style.cursor = 'pointer';
-            el.title = 'Klik untuk menutup atau tunggu 3,5 detik';
+        el.dataset.hmsToastDone = '1';
+        el.classList.add('hms-floating-toast');
+        el.style.cursor = 'pointer';
+        el.title = 'Klik untuk menutup sekarang (otomatis hilang dalam 3,5 detik)';
 
-            const dismiss = function() {
-                el.classList.add('hms-toast-hide');
-                setTimeout(function() { if (el.parentNode) el.remove(); }, 380);
-            };
+        const hide = function() {
+            el.classList.add('hms-toast-out');
+            setTimeout(function() {
+                if (el.parentNode) el.remove();
+            }, 380);
+        };
 
-            el.addEventListener('click', dismiss);
-            setTimeout(dismiss, 3500);
+        el.addEventListener('click', hide);
+        setTimeout(hide, 3500);
+    }
+
+    function scanAlerts(root) {
+        const scope = root || document;
+        // 1. Elemen yang sudah ditandai data-hms-flash
+        scope.querySelectorAll('[data-hms-flash]').forEach(makeToastAutoDismiss);
+
+        // 2. Semua kotak alert emerald / rose / red / amber yang berisi pesan notifikasi singkat
+        scope.querySelectorAll('div').forEach(function(div) {
+            if (div.dataset.hmsToastDone === '1') return;
+            const cls = div.className || '';
+            if (typeof cls !== 'string') return;
+            const isAlertColor = (
+                (cls.includes('bg-emerald-50') || cls.includes('bg-emerald-100') || cls.includes('bg-rose-50') || cls.includes('bg-red-50')) &&
+                (cls.includes('border-emerald') || cls.includes('border-rose') || cls.includes('border-red'))
+            );
+            if (!isAlertColor) return;
+            const txt = (div.textContent || '').trim();
+            // Hindari kartu dashboard/rekap yang punya angka besar (text-lg / text-xl / text-2xl)
+            if (div.querySelector('.text-lg, .text-xl, .text-2xl, .text-3xl, input, select, table')) return;
+            if (txt.length > 0 && txt.length <= 280) {
+                makeToastAutoDismiss(div);
+            }
         });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initAutoDismissAlerts);
+        document.addEventListener('DOMContentLoaded', function() { scanAlerts(document); });
     } else {
-        initAutoDismissAlerts();
+        scanAlerts(document);
     }
 
-    // Auto-check versi deploy baru setiap 25 detik (tanpa mengganggu user yang sedang mengetik di form)
-    let initialBuildHash = null;
-    async function checkNewDeployment() {
-        try {
-            const res = await fetch(window.location.pathname + '?_vcheck=' + Date.now(), {
-                method: 'HEAD',
-                cache: 'no-store'
+    // Pantau juga jika ada notifikasi muncul dinamis setelah AJAX/fetch
+    const obs = new MutationObserver(function(mutations) {
+        mutations.forEach(function(m) {
+            m.addedNodes.forEach(function(node) {
+                if (node.nodeType === 1) scanAlerts(node);
             });
-            const etag = res.headers.get('etag') || res.headers.get('x-vercel-id') || res.headers.get('last-modified');
-            if (!etag) return;
-            if (initialBuildHash === null) {
-                initialBuildHash = etag;
-            } else if (initialBuildHash !== etag) {
-                // Jangan reload mendadak jika user sedang mengetik di input/textarea
-                const active = document.activeElement;
-                const isTyping = active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName);
-                if (!isTyping) {
-                    window.location.reload();
-                }
-            }
-        } catch (e) {}
+        });
+    });
+    if (document.body) {
+        obs.observe(document.body, { childList: true, subtree: true });
     }
-    setInterval(checkNewDeployment, 25000);
 })();
 </script>
 </body>

@@ -21,7 +21,7 @@
         <form action="{{ route('register.post') }}" method="POST" class="p-6 space-y-3.5">
             @csrf
             @if($errors->any())
-                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">{{ $errors->first() }}</div>
+                <div data-hms-flash="1" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">{{ $errors->first() }}</div>
             @endif
 
             <div>
@@ -115,6 +115,107 @@ function togglePwd(inputId, btn) {
     }
     btn.setAttribute('aria-label', isPassword ? 'Sembunyikan password' : 'Lihat password');
 }
+</script>
+<!-- HMS_FLOATING_TOAST_V3 -->
+<style>
+    @keyframes hmsToastTimer {
+        from { width: 100%; }
+        to { width: 0%; }
+    }
+    .hms-floating-toast {
+        position: fixed !important;
+        top: 1.25rem !important;
+        left: 50% !important;
+        transform: translateX(-50%) translateY(0) !important;
+        z-index: 999999 !important;
+        width: min(92vw, 34rem) !important;
+        margin: 0 !important;
+        box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.22), 0 8px 10px -6px rgba(15, 23, 42, 0.14) !important;
+        overflow: hidden !important;
+        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .hms-floating-toast.hms-toast-out {
+        opacity: 0 !important;
+        transform: translateX(-50%) translateY(-20px) !important;
+        pointer-events: none !important;
+    }
+    .hms-floating-toast::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3.5px;
+        background: currentColor;
+        opacity: 0.5;
+        animation: hmsToastTimer 3.5s linear forwards;
+    }
+</style>
+<script>
+(function() {
+    function makeToastAutoDismiss(el) {
+        if (!el || el.dataset.hmsToastDone === '1') return;
+        const txt = (el.textContent || '').trim();
+        if (!txt || txt.length > 320) return;
+        if (el.querySelector('input, select, textarea, table, form')) return;
+
+        el.dataset.hmsToastDone = '1';
+        el.classList.add('hms-floating-toast');
+        el.style.cursor = 'pointer';
+        el.title = 'Klik untuk menutup sekarang (otomatis hilang dalam 3,5 detik)';
+
+        const hide = function() {
+            el.classList.add('hms-toast-out');
+            setTimeout(function() {
+                if (el.parentNode) el.remove();
+            }, 380);
+        };
+
+        el.addEventListener('click', hide);
+        setTimeout(hide, 3500);
+    }
+
+    function scanAlerts(root) {
+        const scope = root || document;
+        // 1. Elemen yang sudah ditandai data-hms-flash
+        scope.querySelectorAll('[data-hms-flash]').forEach(makeToastAutoDismiss);
+
+        // 2. Semua kotak alert emerald / rose / red / amber yang berisi pesan notifikasi singkat
+        scope.querySelectorAll('div').forEach(function(div) {
+            if (div.dataset.hmsToastDone === '1') return;
+            const cls = div.className || '';
+            if (typeof cls !== 'string') return;
+            const isAlertColor = (
+                (cls.includes('bg-emerald-50') || cls.includes('bg-emerald-100') || cls.includes('bg-rose-50') || cls.includes('bg-red-50')) &&
+                (cls.includes('border-emerald') || cls.includes('border-rose') || cls.includes('border-red'))
+            );
+            if (!isAlertColor) return;
+            const txt = (div.textContent || '').trim();
+            // Hindari kartu dashboard/rekap yang punya angka besar (text-lg / text-xl / text-2xl)
+            if (div.querySelector('.text-lg, .text-xl, .text-2xl, .text-3xl, input, select, table')) return;
+            if (txt.length > 0 && txt.length <= 280) {
+                makeToastAutoDismiss(div);
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() { scanAlerts(document); });
+    } else {
+        scanAlerts(document);
+    }
+
+    // Pantau juga jika ada notifikasi muncul dinamis setelah AJAX/fetch
+    const obs = new MutationObserver(function(mutations) {
+        mutations.forEach(function(m) {
+            m.addedNodes.forEach(function(node) {
+                if (node.nodeType === 1) scanAlerts(node);
+            });
+        });
+    });
+    if (document.body) {
+        obs.observe(document.body, { childList: true, subtree: true });
+    }
+})();
 </script>
 </body>
 </html>
