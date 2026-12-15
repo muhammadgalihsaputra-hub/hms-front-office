@@ -15,7 +15,10 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware('auth')->group(function () {
     Route::get('/', [FrontOfficeController::class, 'index'])->name('fo.index');
 
-    // Front Office Operations (Akses: Master, Admin, Front Office)
+    // Dedicated Guest Payment & Multiple Settlement Web Page
+    Route::get('/payments', [FrontOfficeController::class, 'paymentsPage'])->name('fo.payments.index');
+
+    // Front Office Operations
     Route::post('/reservations', [FrontOfficeController::class, 'storeReservation'])->name('fo.reservations.store');
     Route::post('/reservations/{reservation}/checkin', [FrontOfficeController::class, 'checkIn'])->name('fo.reservations.checkin');
     Route::post('/reservations/{reservation}/room-move', [FrontOfficeController::class, 'roomMove'])->name('fo.reservations.room-move');
@@ -25,7 +28,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/sandbox/reset', [FrontOfficeController::class, 'resetSandbox'])->name('fo.sandbox.reset');
     Route::patch('/rooms/{room}/status', [FrontOfficeController::class, 'updateRoomStatus'])->name('fo.rooms.status');
 
-    // Dynamic CRUD Room Types & Rooms (Akses: Master, Admin, & Front Office agar FO bisa kelola kamar/vacation tanpa seeder)
+    // Dynamic CRUD Indikator Charge
+    Route::post('/charge-indicators', [FrontOfficeController::class, 'storeChargeIndicator'])->name('fo.charge-indicators.store');
+    Route::put('/charge-indicators/{chargeIndicator}', [FrontOfficeController::class, 'updateChargeIndicator'])->name('fo.charge-indicators.update');
+    Route::delete('/charge-indicators/{chargeIndicator}', [FrontOfficeController::class, 'destroyChargeIndicator'])->name('fo.charge-indicators.destroy');
+
+    // Dynamic CRUD Room Types & Rooms
     Route::post('/room-types', [FrontOfficeController::class, 'storeRoomType'])->name('fo.room-types.store');
     Route::put('/room-types/{roomType}', [FrontOfficeController::class, 'updateRoomType'])->name('fo.room-types.update');
     Route::delete('/room-types/{roomType}', [FrontOfficeController::class, 'destroyRoomType'])->name('fo.room-types.destroy');
@@ -34,11 +42,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/rooms/{room}', [FrontOfficeController::class, 'updateRoom'])->name('fo.rooms.update');
     Route::delete('/rooms/{room}', [FrontOfficeController::class, 'destroyRoom'])->name('fo.rooms.destroy');
 
-    // Lecturer Attendance (Check-In & Check-Out Mengajar — Master & Admin)
+    // Lecturer Attendance (Input Manual oleh FO)
     Route::post('/lecturer-attendance/checkin', [FrontOfficeController::class, 'lecturerCheckIn'])->name('fo.lecturer.checkin');
     Route::post('/lecturer-attendance/{attendance}/checkout', [FrontOfficeController::class, 'lecturerCheckOut'])->name('fo.lecturer.checkout');
 
-    // Dedicated User & Role Management Web Page & CRUD (Khusus Role MASTER / Petinggi & Dosen)
+    // Dedicated User & Role Management Web Page & CRUD (Khusus Role MASTER)
     Route::get('/users', [AuthController::class, 'usersIndex'])->name('fo.users.index');
     Route::post('/users', [AuthController::class, 'storeUser'])->name('fo.users.store');
     Route::put('/users/{user}', [AuthController::class, 'updateUser'])->name('fo.users.update');

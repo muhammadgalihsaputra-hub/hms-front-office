@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ChargeIndicator;
 use App\Models\FolioItem;
 use App\Models\Guest;
 use App\Models\LecturerAttendance;
@@ -101,6 +102,7 @@ class FrontOfficeController extends Controller
             ->get();
 
         $users = User::whereIn('role', ['master', 'admin'])->orderBy('name')->get();
+        $chargeIndicators = ChargeIndicator::orderBy('category')->orderBy('name')->get();
 
         return view('front-office.index', compact(
             'rooms',
@@ -288,7 +290,7 @@ class FrontOfficeController extends Controller
                 $sisa = max(0, $currentBalance - $tendered);
                 $msg = $sisa == 0
                     ? 'Tagihan folio LUNAS (Rp 0) & tercatat di laporan keuangan!'
-                    : 'Pembayaran Rp ' . number_format($tendered, 0, ',', '.') . ' tercatat. Sisa tagihan: Rp ' . number_format($sisa, 0, ',', '.');
+                    : 'Pembayaran termin Rp ' . number_format($tendered, 0, ',', '.') . ' tercatat! Sisa tagihan tamu: Rp ' . number_format($sisa, 0, ',', '.') . ' (Check-Out terkunci hingga sisa Rp 0)';
             }
         }
 
@@ -477,6 +479,87 @@ class FrontOfficeController extends Controller
         $room->delete();
 
         return back()->with('success', 'Kamar berhasil dihapus.');
+    }
+
+    // ==================== HALAMAN KHUSUS PEMBAYARAN & MULTIPLE SETTLEMENT ====================
+    public function paymentsPage(Request $request)
+    {
+        $selectedId = $request->input('reservation_id');
+
+        $activeReservations = Reservation::with(['guest', 'room.roomType', 'folioItems'])
+            ->whereIn('status', ['reserved', 'checked_in'])
+            ->latest()
+            ->get();
+
+        $selectedReservation = $selectedId
+            ? $activeReservations->firstWhere('id', (int) $selectedId)
+            : $activeReservations->first();
+
+        $chargeIndicators = ChargeIndicator::where('is_active', true)
+            ->orderBy('category')
+            ->orderBy('name')
+            ->get();
+
+        $recentPayments = FolioItem::with(['reservation.guest', 'reservation.room'])
+            ->where('type', 'payment')
+            ->latest()
+            ->take(15)
+            ->get();
+
+        return view('front-office.payments', compact(
+            'activeReservations',
+            'selectedReservation',
+            'chargeIndicators',
+            'recentPayments'
+        ));
+    }
+
+    // ==================== CRUD INDIKATOR CHARGE ====================
+    public function storeChargeIndicator(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:120|unique:charge_indicators,name',
+            'category' => 'required|string|max:50',
+            'default_amount' => 'required|numeric|min:0',
+            'description' => 'nullable|string|max:255',
+        ]);
+
+        ChargeIndicator::create([
+            'name' => $validated['name'],
+            'category' => $validated['category'],
+            'default_amount' => $validated['default_amount'],
+            'description' => $validated['description'] ?? null,
+            'is_active' => true,
+        ]);
+
+        return back()->with('success', "Indikator charge '{$validated['name']}' berhasil ditambahkan.");
+    }
+
+    public function updateChargeIndicator(Request $request, ChargeIndicator $chargeIndicator)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:120|unique:charge_indicators,name,' . $chargeIndicator->id,
+            'category' => 'required|string|max:50',
+            'default_amount' => 'required|numeric|min:0',
+            'description' => 'nullable|string|max:255',
+            'is_active' => 'nullable|boolean',
+        ]);
+
+        $chargeIndicator->update([
+            'name' => $validated['name'],
+            'category' => $validated['category'],
+            'default_amount' => $validated['default_amount'],
+            'description' => $validated['description'] ?? null,
+            'is_active' => $request->boolean('is_active', true),
+        ]);
+
+        return back()->with('success', "Indikator charge '{$chargeIndicator->name}' berhasil diperbarui.");
+    }
+
+    public function destroyChargeIndicator(ChargeIndicator $chargeIndicator)
+    {
+        $chargeIndicator->delete();
+        return back()->with('success', 'Indikator charge berhasil dihapus.');
     }
 
     public function resetSandbox()
