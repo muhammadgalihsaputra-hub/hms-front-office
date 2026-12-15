@@ -100,7 +100,7 @@ class FrontOfficeController extends Controller
             ->take(20)
             ->get();
 
-        $users = Auth::user()->isMaster() ? User::orderBy('role')->orderBy('name')->get() : collect();
+        $users = User::whereIn('role', ['master', 'admin'])->orderBy('name')->get();
 
         return view('front-office.index', compact(
             'rooms',
@@ -130,7 +130,7 @@ class FrontOfficeController extends Controller
             'preferences' => 'nullable|string',
             'room_id' => 'required|exists:rooms,id',
             'booking_source' => 'required|in:walk_in,individual,group,ota',
-            'rate_plan' => 'required|in:RO,RB,HB,FB',
+            'rate_plan' => 'required|in:RO,RB',
             'ota_or_group_name' => 'nullable|string|max:100',
             'check_in_date' => 'required|date',
             'check_out_date' => 'required|date|after:check_in_date',
@@ -350,25 +350,34 @@ class FrontOfficeController extends Controller
     public function lecturerCheckIn(Request $request)
     {
         $validated = $request->validate([
-            'user_id' => 'nullable|exists:users,id',
+            'lecturer_user_id' => 'nullable|exists:users,id',
+            'lecturer_name' => 'nullable|string|max:255',
             'course_name' => 'required|string|max:255',
             'class_group' => 'nullable|string|max:100',
             'topic' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
         ]);
 
-        $lecturerId = $validated['user_id'] ?? Auth::id();
+        $selectedUser = !empty($validated['lecturer_user_id']) ? User::find($validated['lecturer_user_id']) : null;
+        $finalLecturerName = trim((string) ($validated['lecturer_name'] ?? ''));
+        if ($finalLecturerName === '' && $selectedUser) {
+            $finalLecturerName = $selectedUser->name;
+        }
+        if ($finalLecturerName === '') {
+            return back()->withErrors(['attendance' => 'Harap pilih nama pengajar atau ketik nama pengajar secara manual.']);
+        }
 
-        $alreadyActive = LecturerAttendance::where('user_id', $lecturerId)
+        $alreadyActive = LecturerAttendance::where('lecturer_name', $finalLecturerName)
             ->whereNull('checked_out_at')
             ->first();
 
         if ($alreadyActive) {
-            return back()->withErrors(['attendance' => 'Dosen tersebut masih memiliki sesi mengajar aktif. Harap Check-Out sesi sebelumnya terlebih dahulu.']);
+            return back()->withErrors(['attendance' => "Pengajar {$finalLecturerName} masih memiliki sesi aktif. Silakan Check-Out sesi sebelumnya terlebih dahulu."]);
         }
 
         LecturerAttendance::create([
-            'user_id' => $lecturerId,
+            'user_id' => $selectedUser?->id ?? Auth::id(),
+            'lecturer_name' => $finalLecturerName,
             'course_name' => $validated['course_name'],
             'class_group' => $validated['class_group'] ?? null,
             'topic' => $validated['topic'] ?? null,
@@ -376,7 +385,7 @@ class FrontOfficeController extends Controller
             'notes' => $validated['notes'] ?? null,
         ]);
 
-        return back()->with('success', 'Check-In Presensi Mengajar Dosen berhasil dicatat!');
+        return back()->with('success', "Check-In mengajar {$finalLecturerName} berhasil dicatat oleh FO!");
     }
 
     public function lecturerCheckOut(Request $request, LecturerAttendance $attendance)

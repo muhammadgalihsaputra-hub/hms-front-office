@@ -14,10 +14,8 @@ class Reservation extends Model
     ];
 
     public const RATE_PLANS = [
-        'RO' => ['name' => 'Room Only (Kamar Saja)', 'supplement' => 0, 'badge' => 'RO • Room Only'],
-        'RB' => ['name' => 'Room & Breakfast (Inc. Sarapan)', 'supplement' => 100000, 'badge' => 'RB • Inc. Breakfast'],
-        'HB' => ['name' => 'Half Board (Sarapan + Dinner)', 'supplement' => 225000, 'badge' => 'HB • Half Board'],
-        'FB' => ['name' => 'Full Board (Sarapan + Lunch + Dinner)', 'supplement' => 350000, 'badge' => 'FB • Full Board'],
+        'RO' => ['name' => 'Room Only', 'supplement' => 0],
+        'RB' => ['name' => 'Room & Breakfast', 'supplement' => 75000],
     ];
 
     public function guest()

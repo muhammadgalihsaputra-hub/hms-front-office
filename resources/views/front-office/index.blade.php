@@ -69,7 +69,7 @@
                 <button onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                     <span class="flex items-center gap-3">
                         <span class="text-base shrink-0">🎓</span>
-                        <span class="sidebar-label whitespace-nowrap">Presensi Dosen</span>
+                        <span class="sidebar-label whitespace-nowrap">Presensi Pengajar</span>
                     </span>
                     <span class="sidebar-badge text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Aktif</span>
                 </button>
@@ -142,7 +142,7 @@
                 <button onclick="handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition">☰</button>
                 <div>
                     <h1 id="pageTitle" class="text-base md:text-lg font-extrabold text-slate-900">Dashboard Utama</h1>
-                    <p class="text-[11px] text-slate-500 hidden sm:block">Operasional Front Office & Presensi Dosen Pengampu</p>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Operasional Front Office & Presensi Pengajar Pengampu</p>
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
@@ -191,10 +191,10 @@
                     </div>
 
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-                        <div class="text-[11px] font-bold uppercase text-slate-400">Dosen Mengajar Aktif</div>
+                        <div class="text-[11px] font-bold uppercase text-slate-400">Pengajar Aktif</div>
                         <div class="text-lg md:text-2xl font-extrabold text-indigo-700 mt-1">{{ $activeAttendances->count() }} <span class="text-sm font-semibold text-slate-400">Sesi</span></div>
                         <div class="text-[11px] text-slate-500 mt-1">
-                            <button onclick="switchTab('lecturer-attendance')" class="text-indigo-700 font-bold hover:underline">Kelola Presensi Dosen →</button>
+                            <button onclick="switchTab('lecturer-attendance')" class="text-indigo-700 font-bold hover:underline">Kelola Presensi Pengajar →</button>
                         </div>
                     </div>
                 </div>
@@ -204,13 +204,13 @@
                     {{-- Widget Dosen Mengajar --}}
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                         <div class="flex items-center justify-between">
-                            <h2 class="text-sm font-extrabold text-slate-900">🎓 Dosen Sedang Mengajar</h2>
+                            <h2 class="text-sm font-extrabold text-slate-900">🎓 Pengajar Sedang Mengajar</h2>
                             <button onclick="switchTab('lecturer-attendance')" class="text-xs font-bold text-emerald-800 hover:underline">Check-In/Out</button>
                         </div>
                         @forelse($activeAttendances as $att)
                             <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xs font-extrabold text-indigo-950">{{ $att->user->name }}</span>
+                                    <span class="text-xs font-extrabold text-indigo-950">{{ $att->displayName() }}</span>
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">LIVE</span>
                                 </div>
                                 <div class="text-xs font-semibold text-slate-700">{{ $att->course_name }} {{ $att->class_group ? '(' . $att->class_group . ')' : '' }}</div>
@@ -328,22 +328,26 @@
                     {{-- Form Check-In Mengajar Dosen --}}
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                         <div>
-                            <h2 class="text-base font-extrabold text-slate-900">🎓 Check-In Mengajar Dosen</h2>
-                            <p class="text-xs text-slate-500">Catat waktu mulai perkuliahan atau praktikum Front Office</p>
+                            <h2 class="text-base font-extrabold text-slate-900">🎓 Input Check-In Pengajar (FO)</h2>
+                            <p class="text-xs text-slate-500">Petugas FO mencatat jadwal masuk & keluar pengajar secara manual</p>
                         </div>
 
                         <form action="{{ route('fo.lecturer.checkin') }}" method="POST" class="space-y-3">
                             @csrf
-                            @if(auth()->user()->isMaster() || auth()->user()->isAdmin())
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Dosen Pengampu</label>
-                                    <select name="user_id" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
-                                        @foreach(\App\Models\User::whereIn('role', ['master', 'admin'])->orderBy('name')->get() as $u)
-                                            <option value="{{ $u->id }}" {{ $u->id === auth()->id() ? 'selected' : '' }}>{{ $u->name }} ({{ $u->roleLabel() }})</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            @endif
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih dari Daftar Pengajar (Opsional)</label>
+                                <select name="lecturer_user_id" onchange="if(this.selectedIndex > 0) document.getElementById('manual-lecturer-name').value = this.options[this.selectedIndex].dataset.name;" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-slate-50">
+                                    <option value="">-- Pilih akun pengajar atau ketik manual di bawah --</option>
+                                    @foreach($users as $u)
+                                        <option value="{{ $u->id }}" data-name="{{ $u->name }}">{{ $u->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengajar / Dosen *</label>
+                                <input type="text" id="manual-lecturer-name" name="lecturer_name" required placeholder="Ketik nama lengkap & gelar pengajar" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                            </div>
 
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Mata Kuliah / Sesi Praktik *</label>
@@ -362,17 +366,17 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Perkuliahan</label>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Catatan</label>
                                 <textarea name="notes" rows="2" placeholder="Catatan tambahan (opsional)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
                             </div>
 
                             <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs shadow-sm transition">
-                                ✓ Check-In Mulai Mengajar Sekarang
+                                ✓ Catat Check-In Mengajar
                             </button>
                         </form>
                     </div>
 
-                    {{-- Daftar Sesi Aktif & Riwayat Presensi Dosen --}}
+                    {{-- Daftar Sesi Aktif & Riwayat Presensi Pengajar --}}
                     <div class="lg:col-span-2 space-y-4">
                         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                             <h3 class="text-sm font-extrabold text-slate-900">🟢 Sesi Mengajar Berlangsung (Belum Check-Out)</h3>
@@ -380,7 +384,7 @@
                                 @forelse($activeAttendances as $att)
                                     <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                         <div>
-                                            <div class="text-sm font-extrabold text-indigo-950">{{ $att->user->name }}</div>
+                                            <div class="text-sm font-extrabold text-indigo-950">{{ $att->displayName() }}</div>
                                             <div class="text-xs font-bold text-slate-700">{{ $att->course_name }} {{ $att->class_group ? '• ' . $att->class_group : '' }}</div>
                                             <div class="text-[11px] text-slate-500 mt-0.5">
                                                 Check-In: <strong>{{ $att->checked_in_at->format('d M Y, H:i') }} WIB</strong>
@@ -418,7 +422,7 @@
                                     <tbody class="divide-y divide-slate-100">
                                         @forelse($attendanceHistory as $log)
                                             <tr>
-                                                <td class="p-2.5 font-bold text-slate-900">{{ $log->user->name }}</td>
+                                                <td class="p-2.5 font-bold text-slate-900">{{ $log->displayName() }}</td>
                                                 <td class="p-2.5">
                                                     <div class="font-semibold text-slate-800">{{ $log->course_name }}</div>
                                                     <div class="text-[11px] text-slate-500">{{ $log->class_group ?? '-' }} {{ $log->topic ? '• ' . $log->topic : '' }}</div>
@@ -615,7 +619,7 @@
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Paket Tarif (Rate Plan)</label>
                                     <input type="hidden" name="rate_plan" id="res-plan-input" value="RO" data-supp="0">
-                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                    <div class="grid grid-cols-2 gap-2.5">
                                         @foreach(\App\Models\Reservation::RATE_PLANS as $code => $plan)
                                             <button type="button" onclick="pickPlanCard(this, '{{ $code }}', '{{ $plan['supplement'] }}')" class="plan-pick-card p-2 rounded-xl text-left border transition {{ $code === 'RO' ? 'border-2 border-emerald-600 bg-emerald-50 text-emerald-950' : 'border-slate-200 bg-white text-slate-700' }}">
                                                 <div class="text-xs font-extrabold">{{ $code }}</div>
@@ -725,33 +729,37 @@
                                     @csrf
                                     <div class="grid grid-cols-2 gap-1.5">
                                         <input type="hidden" name="type" value="payment" class="folio-type-val">
-                                        <button type="button" onclick="pickFolioType(this, 'payment')" class="ft-btn py-1.5 px-2.5 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-emerald-50 text-emerald-900 transition">✓ Bayar / Lunas</button>
-                                        <button type="button" onclick="pickFolioType(this, 'charge')" class="ft-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 transition">+ Tambah Charge</button>
+                                        <button type="button" onclick="pickFolioType(this, 'payment')" class="ft-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 border-emerald-600 bg-emerald-50 text-emerald-900 transition">✓ Pembayaran</button>
+                                        <button type="button" onclick="pickFolioType(this, 'charge')" class="ft-btn py-2 px-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 transition">+ Tambah Charge</button>
                                     </div>
 
-                                    <div class="pm-box grid grid-cols-4 gap-1">
+                                    <div class="pm-box grid grid-cols-4 gap-1.5">
                                         <input type="hidden" name="payment_method" value="cash" class="folio-pm-val">
-                                        <button type="button" onclick="pickFolioPm(this, 'cash')" class="fpm-btn py-1 px-1.5 rounded-lg text-[11px] font-bold border-2 border-emerald-600 bg-emerald-50 text-emerald-900">Cash</button>
-                                        <button type="button" onclick="pickFolioPm(this, 'qris')" class="fpm-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-600">QRIS</button>
-                                        <button type="button" onclick="pickFolioPm(this, 'transfer')" class="fpm-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-600">Transfer</button>
-                                        <button type="button" onclick="pickFolioPm(this, 'debit')" class="fpm-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-600">Debit</button>
+                                        <button type="button" onclick="pickFolioPm(this, 'cash')" class="fpm-btn py-2 px-1 rounded-xl text-xs font-extrabold border-2 border-emerald-600 bg-emerald-600 text-white shadow-xs transition">💵 Cash</button>
+                                        <button type="button" onclick="pickFolioPm(this, 'qris')" class="fpm-btn py-2 px-1 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:border-emerald-500 transition">📱 QRIS</button>
+                                        <button type="button" onclick="pickFolioPm(this, 'transfer')" class="fpm-btn py-2 px-1 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:border-emerald-500 transition">🏦 Transfer</button>
+                                        <button type="button" onclick="pickFolioPm(this, 'debit')" class="fpm-btn py-2 px-1 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:border-emerald-500 transition">💳 Debit</button>
                                     </div>
 
-                                    <input type="text" name="description" value="Pelunasan Tagihan Kamar" required placeholder="Keterangan transaksi" class="folio-desc-input w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                                    <input type="text" name="description" value="Pelunasan Tagihan Kamar" required placeholder="Keterangan transaksi" class="folio-desc-input w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
 
                                     <div class="flex gap-1.5">
-                                        <input type="number" name="amount" min="1" step="any" placeholder="Nominal Uang Diterima (Rp)" oninput="calcFolioChange(this)" required class="folio-amount-input flex-1 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                                        <div class="relative flex-1">
+                                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">Rp</span>
+                                            <input type="hidden" name="amount" class="folio-amount-raw">
+                                            <input type="text" inputmode="numeric" placeholder="Nominal uang diterima" oninput="formatAndCalcFolio(this)" required class="folio-amount-input w-full border border-slate-300 rounded-xl pl-8 pr-3 py-2 text-sm font-extrabold text-slate-900">
+                                        </div>
                                         @if($sisaTagihan > 0)
-                                            <button type="button" onclick="fillExactBalance(this, {{ $sisaTagihan }})" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold hover:bg-amber-200 shrink-0">
+                                            <button type="button" onclick="fillExactBalance(this, {{ $sisaTagihan }})" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-950 text-xs font-extrabold hover:bg-amber-200 shrink-0">
                                                 Bayar Pas
                                             </button>
                                         @endif
                                     </div>
 
-                                    {{-- Kalkulator Kembalian Real-time --}}
-                                    <div class="folio-change-preview p-2 rounded-lg bg-slate-100 text-[11px] font-bold flex items-center justify-between text-slate-700">
-                                        <span>Status Pembayaran:</span>
-                                        <span>Masukkan nominal uang</span>
+                                    {{-- Kalkulator Kembalian Real-time (Otomatis muncul jelas saat nominal > tagihan) --}}
+                                    <div class="folio-change-preview p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold flex items-center justify-between text-slate-700">
+                                        <span>Total Tagihan:</span>
+                                        <span>Rp {{ number_format($sisaTagihan, 0, ',', '.') }}</span>
                                     </div>
 
                                     <button type="submit" class="w-full py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold transition">
@@ -1126,50 +1134,68 @@ function pickFolioPm(btn, val) {
     const wrap = btn.parentElement;
     wrap.querySelector('.folio-pm-val').value = val;
     wrap.querySelectorAll('.fpm-btn').forEach(b => {
-        b.className = 'fpm-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-600';
+        b.className = 'fpm-btn py-2 px-1 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:border-emerald-500 transition';
     });
-    btn.className = 'fpm-btn py-1 px-1.5 rounded-lg text-[11px] font-bold border-2 border-emerald-600 bg-emerald-50 text-emerald-900';
+    btn.className = 'fpm-btn py-2 px-1 rounded-xl text-xs font-extrabold border-2 border-emerald-600 bg-emerald-600 text-white shadow-xs transition';
+}
+
+function formatRibuanTitik(num) {
+    if (!num && num !== 0) return '';
+    return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 
 function fillExactBalance(btn, balance) {
     const form = btn.closest('form');
     const inp = form.querySelector('.folio-amount-input');
-    inp.value = balance;
-    calcFolioChange(inp);
+    inp.value = formatRibuanTitik(balance);
+    formatAndCalcFolio(inp);
 }
 
-function calcFolioChange(inp) {
+function formatAndCalcFolio(inp) {
+    if (!inp) return;
+    const digits = inp.value.replace(/\D/g, '');
+    const numericVal = digits ? parseInt(digits, 10) : 0;
+    inp.value = digits ? formatRibuanTitik(numericVal) : '';
+
+    const form = inp.closest('form');
+    const rawInp = form.querySelector('.folio-amount-raw');
+    if (rawInp) rawInp.value = numericVal > 0 ? numericVal : '';
+
+    calcFolioChange(inp, numericVal);
+}
+
+function calcFolioChange(inp, overrideVal = null) {
     if (!inp) return;
     const form = inp.closest('form');
     const type = form.querySelector('.folio-type-val')?.value || 'payment';
     const balance = parseFloat(form.dataset.balance || 0);
-    const val = parseFloat(inp.value || 0);
+    const val = overrideVal !== null ? overrideVal : parseInt((inp.value || '0').replace(/\D/g, ''), 10);
     const preview = form.querySelector('.folio-change-preview');
     if (!preview) return;
 
     if (type === 'charge') {
-        preview.className = 'folio-change-preview p-2 rounded-lg bg-amber-50 text-[11px] font-bold flex items-center justify-between text-amber-900';
-        preview.innerHTML = '<span>Tambahan Tagihan Baru:</span><span>+ Rp ' + val.toLocaleString('id-ID') + '</span>';
+        preview.className = 'folio-change-preview p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-extrabold flex items-center justify-between text-amber-950';
+        preview.innerHTML = '<span>Tambahan Tagihan Baru:</span><span>+ Rp ' + formatRibuanTitik(val) + '</span>';
         return;
     }
 
     if (!val || val <= 0) {
-        preview.className = 'folio-change-preview p-2 rounded-lg bg-slate-100 text-[11px] font-bold flex items-center justify-between text-slate-600';
-        preview.innerHTML = '<span>Tagihan Saat Ini:</span><span>Rp ' + balance.toLocaleString('id-ID') + '</span>';
+        preview.className = 'folio-change-preview p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold flex items-center justify-between text-slate-700';
+        preview.innerHTML = '<span>Total Tagihan:</span><span>Rp ' + formatRibuanTitik(balance) + '</span>';
         return;
     }
 
     if (val > balance && balance > 0) {
         const change = val - balance;
-        preview.className = 'folio-change-preview p-2 rounded-lg bg-emerald-100 text-[11px] font-extrabold flex items-center justify-between text-emerald-950';
-        preview.innerHTML = '<span>✓ LUNAS &bull; Uang Kembalian:</span><span>Rp ' + change.toLocaleString('id-ID') + '</span>';
+        preview.className = 'folio-change-preview p-3 rounded-xl bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-between shadow-sm';
+        preview.innerHTML = '<span>💰 KEMBALIAN TAMU:</span><span class="text-sm">Rp ' + formatRibuanTitik(change) + '</span>';
     } else if (val === balance) {
-        preview.className = 'folio-change-preview p-2 rounded-lg bg-emerald-100 text-[11px] font-extrabold flex items-center justify-between text-emerald-950';
+        preview.className = 'folio-change-preview p-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-xs font-extrabold flex items-center justify-between text-emerald-950';
         preview.innerHTML = '<span>✓ Status Pembayaran:</span><span>PAS LUNAS (Kembalian Rp 0)</span>';
     } else {
         const sisa = Math.max(0, balance - val);
-        preview.className = 'folio-change-preview p-2 rounded-lg bg-amber-50 text-[11px] font-bold flex items-center justify-between text-amber-900';
-        preview.innerHTML = '<span>Pembayaran Sebagian &bull; Sisa:</span><span>Rp ' + sisa.toLocaleString('id-ID') + '</span>';
+        preview.className = 'folio-change-preview p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-extrabold flex items-center justify-between text-amber-950';
+        preview.innerHTML = '<span>Sisa Tagihan Belum Lunas:</span><span>Rp ' + formatRibuanTitik(sisa) + '</span>';
     }
 }
 
@@ -1274,7 +1300,7 @@ document.addEventListener('submit', async function(e) {
         loaderText = 'Menyelesaikan Check-Out...';
     } else if (form.action.includes('lecturer-attendance')) {
         targetTab = 'lecturer-attendance';
-        loaderText = 'Mencatat Presensi Dosen...';
+        loaderText = 'Mencatat Presensi Pengajar...';
     }
 
     toggleHmsLoader(true, loaderText);

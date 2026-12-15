@@ -8,6 +8,7 @@ class LecturerAttendance extends Model
 {
     protected $fillable = [
         'user_id',
+        'lecturer_name',
         'course_name',
         'class_group',
         'topic',
@@ -24,5 +25,10 @@ class LecturerAttendance extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function displayName(): string
+    {
+        return $this->lecturer_name ?: ($this->user?->name ?? 'Pengajar');
     }
 }
