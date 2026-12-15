@@ -138,32 +138,40 @@ setInterval(() => {
         .hms-logo-pulse { animation: hmsPulseGlow 1.5s ease-in-out infinite; }
     </style>
 <style id="hms-sidebar-lock">
-    /* Kunci semua tombol & link di sidebar agar selalu rata kiri, tidak melompat saat diklik */
+    /* Kunci semua button & link di sidebar agar layout ikon-label-badge 100% konsisten saat diklik di Web & Mobile */
+    aside .nav-btn,
     #sidebar .nav-btn,
-    aside .nav-btn {
+    nav .nav-btn {
         display: flex !important;
         align-items: center !important;
         justify-content: flex-start !important;
-        text-align: left !important;
-        width: 100% !important;
         gap: 0.75rem !important;
+        width: 100% !important;
         padding: 0.625rem 0.875rem !important;
+        text-align: left !important;
+        border-radius: 0.75rem !important;
         box-sizing: border-box !important;
-        transition: background-color 0.15s ease, color 0.15s ease !important;
-        transform: none !important;
     }
+    aside .nav-btn > span:first-child,
+    #sidebar .nav-btn > span:first-child,
+    nav .nav-btn > span:first-child {
+        flex-shrink: 0 !important;
+        width: 1.25rem !important;
+        text-align: center !important;
+    }
+    aside .nav-btn .sidebar-label,
     #sidebar .nav-btn .sidebar-label,
-    aside .nav-btn .sidebar-label {
+    nav .nav-btn .sidebar-label {
         flex: 1 1 auto !important;
+        min-width: 0 !important;
         text-align: left !important;
         white-space: nowrap !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
     }
-    #sidebar .nav-btn .sidebar-badge,
-    aside .nav-btn .sidebar-badge,
-    #sidebar .nav-btn span:last-child:not(.sidebar-label),
-    aside .nav-btn span:last-child:not(.sidebar-label) {
+    aside .nav-btn > span:last-child:not(.sidebar-label),
+    #sidebar .nav-btn > span:last-child:not(.sidebar-label),
+    nav .nav-btn > span:last-child:not(.sidebar-label) {
         margin-left: auto !important;
         flex-shrink: 0 !important;
         white-space: nowrap !important;
@@ -501,129 +509,234 @@ setInterval(() => {
             </section>
 
             {{-- ==================== 2. PRESENSI MENGAJAR DOSEN (CHECK-IN / CHECK-OUT) ==================== --}}
-            <section id="tab-lecturer-attendance" class="tab-panel hidden space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    {{-- Form Check-In Mengajar Dosen --}}
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                        <div>
-                            <h2 class="text-base font-extrabold text-slate-900">🎓 Input Check-In Pengajar (FO)</h2>
-                            <p class="text-xs text-slate-500">Petugas FO mencatat jadwal masuk & keluar pengajar secara manual</p>
+                        <section id="tab-lecturer-attendance" class="tab-panel hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    {{-- KIRI (5 KOLOM): FORM INPUT PRESENSI MENGAJAR AKADEMIK --}}
+                    <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h2 class="text-base font-extrabold text-slate-900">🎓 Input Presensi Mengajar (FO)</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Catat pengajar, prodi, mata kuliah, semester, penanggalan & durasi mengajar</p>
                         </div>
 
-                        <form action="{{ route('fo.lecturer.checkin') }}" method="POST" class="space-y-3">
+                        <form action="{{ route('fo.lecturer.checkin') }}" method="POST" class="space-y-3.5" id="lecturer-form">
                             @csrf
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Pilih dari Daftar Pengajar (Opsional)</label>
-                                <select name="lecturer_user_id" onchange="if(this.selectedIndex > 0) document.getElementById('manual-lecturer-name').value = this.options[this.selectedIndex].dataset.name;" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-slate-50">
-                                    <option value="">-- Pilih akun pengajar atau ketik manual di bawah --</option>
+                                <select name="user_id" onchange="if(this.selectedIndex>0){ document.getElementById('lec-name-inp').value = this.options[this.selectedIndex].dataset.name; }" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50 focus:bg-white">
+                                    <option value="">-- Pilih akun pengajar atau ketik manual --</option>
                                     @foreach($users as $u)
-                                        <option value="{{ $u->id }}" data-name="{{ $u->name }}">{{ $u->name }}</option>
+                                        <option value="{{ $u->id }}" data-name="{{ $u->name }}">{{ $u->name }} ({{ strtoupper($u->role) }})</option>
                                     @endforeach
                                 </select>
                             </div>
 
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengajar / Dosen *</label>
-                                <input type="text" id="manual-lecturer-name" name="lecturer_name" required placeholder="Ketik nama lengkap & gelar pengajar" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengajar / Dosen *</label>
+                                    <input type="text" id="lec-name-inp" name="lecturer_name" required placeholder="Nama lengkap & gelar" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Program Studi (Prodi) *</label>
+                                    <input type="text" name="study_program" required list="prodi-list" placeholder="Contoh: Perhotelan" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <datalist id="prodi-list">
+                                        <option value="Perhotelan">
+                                        <option value="Usaha Perjalanan Wisata">
+                                        <option value="Manajemen Informatika">
+                                        <option value="Akuntansi">
+                                        <option value="Administrasi Bisnis">
+                                    </datalist>
+                                </div>
                             </div>
 
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Mata Kuliah / Sesi Praktik *</label>
-                                <input type="text" name="course_name" required placeholder="Nama mata kuliah / sesi praktik" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                                <input type="text" name="course_name" required placeholder="Contoh: Front Office Operation / Housekeeping" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                             </div>
 
-                            <div class="grid grid-cols-2 gap-2.5">
+                            <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Kelas / Shift</label>
-                                    <input type="text" name="class_group" placeholder="Nama kelas / shift" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                                    <input type="text" name="class_group" placeholder="Contoh: PH-A / Pagi" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">Topik / Pertemuan</label>
-                                    <input type="text" name="topic" placeholder="Topik / pertemuan" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Semester</label>
+                                    <select name="semester" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50">
+                                        <option value="">-- Pilih Semester --</option>
+                                        @for($s = 1; $s <= 8; $s++)
+                                            <option value="Semester {{ $s }}">Semester {{ $s }}</option>
+                                        @endfor
+                                    </select>
+                                </div>
+                            </div>
+
+                            {{-- KETENTUAN PENANGGALAN, JAM MASUK & SAMPAI JAM BERAPA --}}
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <div class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide">📅 Penanggalan & Jam Mengajar</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal Mengajar *</label>
+                                        <input type="date" name="teaching_date" value="{{ now()->format('Y-m-d') }}" required class="w-full border border-slate-300 bg-white rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-emerald-800 mb-1">Jam Masuk *</label>
+                                        <input type="time" id="lec-checkin-time" name="check_in_time" value="{{ now()->format('H:i') }}" onchange="syncEndTimeFromDuration()" class="w-full border border-emerald-300 bg-white rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-rose-700 mb-1">Sampai Jam (Keluar)</label>
+                                        <input type="time" id="lec-checkout-time" name="check_out_time" onchange="syncLecturerDurationFromTimes()" class="w-full border border-slate-300 bg-white rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900">
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- INPUT DURASI MENGAJAR MANUAL (MENIT / JAM + MENIT) --}}
+                            <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <label class="text-[11px] font-extrabold text-amber-950 uppercase tracking-wide">⏱️ Durasi Mengajar Manual</label>
+                                    <span id="lec-dur-preview" class="text-[11px] font-extrabold text-emerald-800">1 Jam 30 Menit (90 Menit)</span>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1.5">
+                                    @foreach([45, 80, 90, 100, 120, 150, 180] as $preset)
+                                        <button type="button" onclick="setLecturerPreset({{ $preset }})" class="px-2 py-1 rounded-lg bg-white hover:bg-amber-200 border border-amber-300 text-[11px] font-extrabold text-amber-950 transition">
+                                            {{ $preset }} mnt
+                                        </button>
+                                    @endforeach
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div class="relative">
+                                        <input type="number" id="lec-dur-hours" name="duration_hours" min="0" max="24" value="1" oninput="updateLecturerDurPreview(true)" class="w-full border border-amber-300 bg-white rounded-xl pl-3 pr-11 py-2 text-xs font-extrabold text-slate-900">
+                                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">Jam</span>
+                                    </div>
+                                    <div class="relative">
+                                        <input type="number" id="lec-dur-mins" name="duration_minutes" min="0" max="1440" value="30" oninput="updateLecturerDurPreview(true)" class="w-full border border-amber-300 bg-white rounded-xl pl-3 pr-14 py-2 text-xs font-extrabold text-slate-900">
+                                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">Menit</span>
+                                    </div>
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Catatan</label>
-                                <textarea name="notes" rows="2" placeholder="Catatan tambahan (opsional)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Catatan (Opsional)</label>
+                                <input type="text" name="notes" placeholder="Catatan tambahan sesi praktikum / perkuliahan" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
                             </div>
 
-                            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs shadow-sm transition">
-                                ✓ Catat Check-In Mengajar
-                            </button>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                                <button type="submit" name="session_status" value="ongoing" class="w-full py-2.5 px-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-xs transition">
+                                    🔑 Check-In (Sedang Berlangsung)
+                                </button>
+                                <button type="submit" name="session_status" value="completed" class="w-full py-2.5 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-xs shadow-xs transition">
+                                    ✓ Simpan Sesi Selesai
+                                </button>
+                            </div>
                         </form>
                     </div>
 
-                    {{-- Daftar Sesi Aktif & Riwayat Presensi Pengajar --}}
-                    <div class="lg:col-span-2 space-y-4">
+                    {{-- KANAN (7 KOLOM): SESI BERLANGSUNG (REALTIME + TARGET JAM SELESAI) & LOG PRESENSI --}}
+                    <div class="lg:col-span-7 space-y-5">
                         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-                            <h3 class="text-sm font-extrabold text-slate-900">🟢 Sesi Mengajar Berlangsung (Belum Check-Out)</h3>
-                            <div class="space-y-2.5">
-                                @forelse($activeAttendances as $att)
-                                    <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                        <div>
-                                            <div class="text-sm font-extrabold text-indigo-950">{{ $att->displayName() }}</div>
-                                            <div class="text-xs font-bold text-slate-700">{{ $att->course_name }} {{ $att->class_group ? '• ' . $att->class_group : '' }}</div>
-                                            <div class="text-[11px] text-slate-500 mt-0.5">
-                                                Check-In: <strong>{{ $att->checked_in_at->format('d M Y, H:i') }} WIB</strong>
-                                                @if($att->topic) &bull; Topik: {{ $att->topic }} @endif
-                                            </div>
-                                        </div>
-                                        <form action="{{ route('fo.lecturer.checkout', $att) }}" method="POST">
-                                            @csrf
-                                            <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition">
-                                                ⏹ Check-Out Selesai Mengajar
-                                            </button>
-                                        </form>
-                                    </div>
-                                @empty
-                                    <div class="p-5 rounded-xl bg-slate-50 text-center text-xs text-slate-400">
-                                        Tidak ada sesi mengajar yang sedang berlangsung.
-                                    </div>
-                                @endforelse
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    Sesi Mengajar Berlangsung ({{ $activeAttendances->count() }})
+                                </h3>
+                                <span class="text-[11px] text-slate-400 font-semibold">Berjalan realtime &bull; Klik Check-Out saat selesai</span>
                             </div>
+
+                            @forelse($activeAttendances as $act)
+                                <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="space-y-1">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="text-sm font-extrabold text-slate-900">{{ $act->displayName() }}</span>
+                                            @if($act->study_program)
+                                                <span class="px-2 py-0.5 rounded-md bg-emerald-800 text-white text-[10px] font-bold">{{ $act->study_program }}</span>
+                                            @endif
+                                        </div>
+                                        <div class="text-xs font-bold text-emerald-950">
+                                            {{ $act->course_name }}
+                                            @if($act->class_group) &bull; Kelas {{ $act->class_group }} @endif
+                                            @if($act->semester) &bull; {{ $act->semester }} @endif
+                                        </div>
+                                        <div class="text-[11px] text-slate-600">
+                                            📅 {{ $act->checked_in_at?->format('d/m/Y') }} &bull; Masuk: <span class="font-extrabold text-slate-900">{{ $act->checked_in_at?->format('H:i') }}</span>
+                                            @if($act->duration_minutes)
+                                                &bull; Rencana: <span class="font-extrabold text-amber-800">{{ $act->formatted_duration }}</span>
+                                                (s/d <span class="font-extrabold text-slate-900">{{ $act->checked_in_at?->copy()->addMinutes($act->duration_minutes)->format('H:i') }}</span>)
+                                            @endif
+                                        </div>
+                                        <div class="text-[11px] font-extrabold text-emerald-700" data-realtime-start="{{ $act->checked_in_at?->toIso8601String() }}">
+                                            ⏱️ Berjalan realtime: {{ $act->checked_in_at?->diffForHumans(null, true) }}
+                                        </div>
+                                    </div>
+
+                                    <form action="{{ route('fo.lecturer.checkout', $act) }}" method="POST" class="flex flex-wrap items-end gap-2">
+                                        @csrf
+                                        <div>
+                                            <label class="block text-[9px] font-bold text-slate-500 uppercase">Jam Keluar</label>
+                                            <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="border border-slate-300 bg-white rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-800">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[9px] font-bold text-slate-500 uppercase">Durasi (Mnt)</label>
+                                            <input type="number" name="duration_minutes" min="1" value="{{ $act->duration_minutes ?? 90 }}" class="border border-slate-300 bg-white rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-800 w-20">
+                                        </div>
+                                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition">
+                                            🚪 Check-Out
+                                        </button>
+                                    </form>
+                                </div>
+                            @empty
+                                <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-400">
+                                    Tidak ada sesi mengajar yang sedang berlangsung.
+                                </div>
+                            @endforelse
                         </div>
 
+                        {{-- Tabel Log Presensi Mengajar --}}
                         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                             <h3 class="text-sm font-extrabold text-slate-900">📋 Log Presensi Mengajar Dosen</h3>
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left text-xs">
                                     <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                                         <tr>
-                                            <th class="p-2.5">Dosen</th>
-                                            <th class="p-2.5">Mata Kuliah & Kelas</th>
-                                            <th class="p-2.5">Check-In</th>
-                                            <th class="p-2.5">Check-Out</th>
-                                            <th class="p-2.5">Durasi</th>
+                                            <th class="p-2.5">Pengajar & Prodi</th>
+                                            <th class="p-2.5">Mata Kuliah, Kelas & Semester</th>
+                                            <th class="p-2.5">Tanggal & Jam</th>
+                                            <th class="p-2.5">Durasi Mengajar</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-100">
-                                        @forelse($attendanceHistory as $log)
-                                            <tr>
-                                                <td class="p-2.5 font-bold text-slate-900">{{ $log->displayName() }}</td>
+                                        @forelse($recentAttendances as $att)
+                                            <tr class="hover:bg-slate-50/70">
                                                 <td class="p-2.5">
-                                                    <div class="font-semibold text-slate-800">{{ $log->course_name }}</div>
-                                                    <div class="text-[11px] text-slate-500">{{ $log->class_group ?? '-' }} {{ $log->topic ? '• ' . $log->topic : '' }}</div>
+                                                    <div class="font-extrabold text-slate-900">{{ $att->displayName() }}</div>
+                                                    <div class="text-[11px] font-semibold text-emerald-700">{{ $att->study_program ?? 'Umum' }}</div>
                                                 </td>
-                                                <td class="p-2.5 text-slate-600">{{ $log->checked_in_at->format('d/m H:i') }}</td>
                                                 <td class="p-2.5">
-                                                    @if($log->checked_out_at)
-                                                        <span class="text-slate-700 font-semibold">{{ $log->checked_out_at->format('d/m H:i') }}</span>
-                                                    @else
-                                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Sedang Mengajar</span>
-                                                    @endif
+                                                    <div class="font-bold text-slate-800">{{ $att->course_name }}</div>
+                                                    <div class="text-[11px] text-slate-500">
+                                                        {{ $att->class_group ? 'Kelas ' . $att->class_group : '-' }}
+                                                        {{ $att->semester ? ' • ' . $att->semester : '' }}
+                                                    </div>
                                                 </td>
-                                                <td class="p-2.5 font-bold text-indigo-700">
-                                                    @if($log->checked_out_at)
-                                                        {{ $log->checked_in_at->diffForHumans($log->checked_out_at, true) }}
-                                                    @else
-                                                        Berjalan
-                                                    @endif
+                                                <td class="p-2.5 font-semibold text-slate-700">
+                                                    <div>{{ $att->checked_in_at?->format('d/m/Y') }}</div>
+                                                    <div class="text-[11px] text-slate-500">
+                                                        {{ $att->checked_in_at?->format('H:i') }}
+                                                        @if($att->checked_out_at)
+                                                            s/d {{ $att->checked_out_at->format('H:i') }}
+                                                        @else
+                                                            <span class="text-emerald-700 font-bold">(Aktif)</span>
+                                                        @endif
+                                                    </div>
+                                                </td>
+                                                <td class="p-2.5">
+                                                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold {{ $att->checked_out_at ? 'bg-indigo-50 text-indigo-800' : 'bg-amber-50 text-amber-800' }}">
+                                                        {{ $att->formatted_duration }}
+                                                    </span>
                                                 </td>
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="5" class="p-5 text-center text-slate-400">Belum ada riwayat presensi dosen.</td>
+                                                <td colspan="4" class="p-6 text-center text-slate-400">Belum ada riwayat presensi mengajar.</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -1287,9 +1400,9 @@ function switchTab(tabName) {
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.tab === tabName) {
-            btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm';
+            btn.className = 'nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm';
         } else {
-            btn.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800';
+            btn.className = 'nav-btn w-full flex items-center justify-start gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800';
         }
     });
 
