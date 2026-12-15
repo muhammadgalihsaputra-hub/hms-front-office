@@ -315,7 +315,7 @@ setInterval(() => {
                 <div class="text-[11px] text-amber-300 font-semibold">{{ auth()->user()->roleLabel() }}</div>
             </div>
 
-            <form action="{{ route('logout') }}" method="POST" data-no-ajax="true">
+            <form action="{{ route('logout', [], false) }}" method="POST" data-no-ajax="true">
                 @csrf
                 <button type="submit" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 hover:bg-rose-500/30 transition flex items-center justify-center gap-1.5">
                     <span>🚪</span>
@@ -462,7 +462,7 @@ setInterval(() => {
                                             </td>
                                             <td class="p-2.5 text-right">
                                                 @if($res->status === 'reserved')
-                                                    <form action="{{ route('fo.reservations.checkin', $res) }}" method="POST" class="inline">
+                                                    <form action="{{ route('fo.reservations.checkin', $res, false) }}" method="POST" class="inline">
                                                         @csrf
                                                         <button class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold hover:bg-emerald-800">Check-In</button>
                                                     </form>
@@ -859,7 +859,7 @@ setInterval(() => {
                             </div>
 
                             {{-- FORM PILIH RENTANG TANGGAL CUSTOM --}}
-                            <form method="GET" action="{{ route('fo.index') }}" class="flex flex-wrap items-end gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <form method="GET" action="{{ route('fo.index', [], false) }}" class="flex flex-wrap items-end gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
                                 <input type="hidden" name="tab" value="lecturer-attendance">
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Dari Tanggal</label>
@@ -970,7 +970,7 @@ setInterval(() => {
                                                         @else
                                                             <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold" title="Sesi telah selesai & dikunci">🔒 Selesai</span>
                                                         @endif
-                                                        <form action="{{ route('fo.lecturer.destroy', $att) }}" method="POST" data-no-ajax="true" class="inline">
+                                                        <form action="{{ route('fo.lecturer.destroy', $att, false) }}" method="POST" data-no-ajax="true" class="inline">
                                                             @csrf @method('DELETE')
                                                             <button type="submit" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Hapus catatan">
                                                                 🗑️
@@ -1086,7 +1086,7 @@ setInterval(() => {
                         @endif
                     </div>
 
-                    <form action="{{ route('fo.reservations.store') }}" method="POST" class="space-y-5">
+                    <form action="{{ route('fo.reservations.store', [], false) }}" method="POST" class="space-y-5">
                         @csrf
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             {{-- Kolom Kiri: Data Tamu --}}
@@ -1244,7 +1244,7 @@ setInterval(() => {
                                 </div>
 
                                 @if($res->status === 'reserved')
-                                    <form action="{{ route('fo.reservations.checkin', $res) }}" method="POST">
+                                    <form action="{{ route('fo.reservations.checkin', $res, false) }}" method="POST">
                                         @csrf
                                         <button class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🔑 Check-In</button>
                                     </form>
@@ -1256,7 +1256,7 @@ setInterval(() => {
                                         🔒 Check-Out
                                     </button>
                                 @else
-                                    <form action="{{ route('fo.reservations.checkout', $res) }}" method="POST">
+                                    <form action="{{ route('fo.reservations.checkout', $res, false) }}" method="POST">
                                         @csrf
                                         <button class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
                                             🚪 Check-Out
@@ -1288,7 +1288,7 @@ setInterval(() => {
                             {{-- Form Charge / Pembayaran + Kalkulator Kembalian --}}
                             <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2.5">
                                 <div class="text-xs font-extrabold text-slate-700 uppercase">Tambah Charge / Pelunasan</div>
-                                <form action="{{ route('fo.reservations.folio.add', $res) }}" method="POST" class="space-y-2 folio-calc-form" data-balance="{{ $sisaTagihan }}">
+                                <form action="{{ route('fo.reservations.folio.add', $res, false) }}" method="POST" class="space-y-2 folio-calc-form" data-balance="{{ $sisaTagihan }}">
                                     @csrf
                                     <div class="grid grid-cols-2 gap-1.5">
                                         <input type="hidden" name="type" value="payment" class="folio-type-val">
@@ -1344,7 +1344,7 @@ setInterval(() => {
                             {{-- Room Move & Extend Stay --}}
                             <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3">
                                 <div class="text-xs font-extrabold text-slate-700 uppercase">Room Move & Extend Stay</div>
-                                <form action="{{ route('fo.reservations.room-move', $res) }}" method="POST" class="space-y-1.5">
+                                <form action="{{ route('fo.reservations.room-move', $res, false) }}" method="POST" class="space-y-1.5">
                                     @csrf
                                     <label class="block text-[11px] font-semibold text-slate-500">Pindah ke Kamar Kosong:</label>
                                     <div class="flex gap-1.5">
@@ -1357,7 +1357,7 @@ setInterval(() => {
                                     </div>
                                 </form>
 
-                                <form action="{{ route('fo.reservations.extend-stay', $res) }}" method="POST" class="space-y-1.5 pt-2 border-t border-slate-100">
+                                <form action="{{ route('fo.reservations.extend-stay', $res, false) }}" method="POST" class="space-y-1.5 pt-2 border-t border-slate-100">
                                     @csrf
                                     <label class="block text-[11px] font-semibold text-slate-500">Perpanjang Check-Out (Extend Stay):</label>
                                     <div class="flex gap-1.5">
@@ -1383,7 +1383,7 @@ setInterval(() => {
                             <h2 class="text-base font-extrabold text-slate-900">💰 Laporan Keuangan & Rekap Pelunasan</h2>
                             <p class="text-xs text-slate-500">Terhubung otomatis dengan setiap pelunasan & pembayaran di Guest Folio</p>
                         </div>
-                        <form method="GET" action="{{ route('fo.index') }}" class="flex items-center gap-2 text-xs">
+                        <form method="GET" action="{{ route('fo.index', [], false) }}" class="flex items-center gap-2 text-xs">
                             <input type="date" name="start_date" value="{{ $startDate }}" class="border border-slate-300 rounded-xl px-2.5 py-1.5">
                             <span>s/d</span>
                             <input type="date" name="end_date" value="{{ $endDate }}" class="border border-slate-300 rounded-xl px-2.5 py-1.5">
@@ -1480,7 +1480,7 @@ setInterval(() => {
                         </div>
                     </div>
 
-                    <form action="{{ route('fo.room-types.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                    <form action="{{ route('fo.room-types.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                         @csrf
                         <input type="text" id="rt-name-inp" name="name" required placeholder="Nama tipe kamar (custom / preset)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
                         <input type="number" id="rt-rate-inp" name="base_rate" required min="0" placeholder="Tarif Dasar / Malam (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
@@ -1502,7 +1502,7 @@ setInterval(() => {
                             <tbody class="divide-y divide-slate-100">
                                 @foreach($roomTypes as $rt)
                                     <tr>
-                                        <form action="{{ route('fo.room-types.update', $rt) }}" method="POST">
+                                        <form action="{{ route('fo.room-types.update', $rt, false) }}" method="POST">
                                             @csrf @method('PUT')
                                             <td class="p-2"><input type="text" name="name" value="{{ $rt->name }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold w-full"></td>
                                             <td class="p-2"><input type="number" name="base_rate" value="{{ (int) $rt->base_rate }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold w-32"></td>
@@ -1511,7 +1511,7 @@ setInterval(() => {
                                             <td class="p-2 text-right whitespace-nowrap space-x-1">
                                                 <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
                                         </form>
-                                        <form action="{{ route('fo.room-types.destroy', $rt) }}" method="POST" class="inline">
+                                        <form action="{{ route('fo.room-types.destroy', $rt, false) }}" method="POST" class="inline" data-no-ajax="true">
                                             @csrf @method('DELETE')
                                             <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
                                         </form>
@@ -1564,7 +1564,7 @@ setInterval(() => {
                         </div>
                     </div>
 
-                    <form id="quick-room-form" action="{{ route('fo.rooms.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                    <form id="quick-room-form" action="{{ route('fo.rooms.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
                         @csrf
                         <div>
                             <label class="block text-[10px] font-bold text-slate-500 mb-1">Nomor Kamar (Auto / Custom)</label>
@@ -1649,7 +1649,7 @@ setInterval(() => {
                             <tbody class="divide-y divide-slate-100">
                                 @foreach($rooms as $rm)
                                     <tr>
-                                        <form action="{{ route('fo.rooms.update', $rm) }}" method="POST">
+                                        <form action="{{ route('fo.rooms.update', $rm, false) }}" method="POST">
                                             @csrf @method('PUT')
                                             <td class="p-2"><input type="text" name="room_number" value="{{ $rm->room_number }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-extrabold w-24"></td>
                                             <td class="p-2"><input type="number" name="floor" value="{{ $rm->floor }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs w-16"></td>
@@ -1670,7 +1670,7 @@ setInterval(() => {
                                             <td class="p-2 text-right whitespace-nowrap space-x-1">
                                                 <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
                                         </form>
-                                        <form action="{{ route('fo.rooms.destroy', $rm) }}" method="POST" class="inline">
+                                        <form action="{{ route('fo.rooms.destroy', $rm, false) }}" method="POST" class="inline" data-no-ajax="true">
                                             @csrf @method('DELETE')
                                             <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
                                         </form>
@@ -1688,7 +1688,7 @@ setInterval(() => {
                         <h2 class="text-base font-extrabold text-slate-900">⚠️ Master Indikator Charge Tamu</h2>
                         <p class="text-xs text-slate-500">Atur daftar jenis denda atau tambahan biaya layanan yang dapat dikenakan ke tagihan tamu</p>
                     </div>
-                    <form action="{{ route('fo.charge-indicators.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                    <form action="{{ route('fo.charge-indicators.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
                         @csrf
                         <input type="text" name="name" required placeholder="Nama indikator charge" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                         <select name="category" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
@@ -1717,7 +1717,7 @@ setInterval(() => {
                             <tbody class="divide-y divide-slate-100">
                                 @forelse($chargeIndicators as $ci)
                                     <tr>
-                                        <form action="{{ route('fo.charge-indicators.update', $ci) }}" method="POST">
+                                        <form action="{{ route('fo.charge-indicators.update', $ci, false) }}" method="POST">
                                             @csrf @method('PUT')
                                             <td class="p-2"><input type="text" name="name" value="{{ $ci->name }}" required class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold w-full"></td>
                                             <td class="p-2"><input type="text" name="category" value="{{ $ci->category }}" required class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold w-32"></td>
@@ -1726,7 +1726,7 @@ setInterval(() => {
                                             <td class="p-2 text-right whitespace-nowrap space-x-1">
                                                 <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
                                         </form>
-                                        <form action="{{ route('fo.charge-indicators.destroy', $ci) }}" method="POST" class="inline">
+                                        <form action="{{ route('fo.charge-indicators.destroy', $ci, false) }}" method="POST" class="inline" data-no-ajax="true">
                                             @csrf @method('DELETE')
                                             <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
                                         </form>
@@ -1770,7 +1770,7 @@ setInterval(() => {
                         </div>
                     </div>
 
-                    <form action="{{ route('fo.sandbox.reset') }}" method="POST"
+                    <form action="{{ route('fo.sandbox.reset', [], false) }}" method="POST"
                           data-confirm-title="Reset & Hapus Semua Data Dummy Praktikum?"
                           data-confirm-message="Seluruh data simulasi tamu, reservasi, transaksi folio, dan saldo Rp akan dihapus permanen serta status semua kamar dikembalikan ke Vacant Clean. Master Kamar & Akun User tetap aman."
                           data-confirm-btn="Ya, Bersihkan Data Praktikum"

@@ -184,7 +184,7 @@ function smoothGoBack(fallbackUrl) {
                 <div class="text-[11px] text-amber-300 font-semibold">{{ auth()->user()->roleLabel() }}</div>
             </div>
 
-            <form action="{{ route('logout') }}" method="POST" data-no-ajax="true">
+            <form action="{{ route('logout', [], false) }}" method="POST" data-no-ajax="true">
                 @csrf
                 <button type="submit" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 hover:bg-rose-500/30 transition flex items-center justify-center gap-1.5">
                     <span>🚪</span>
@@ -311,7 +311,7 @@ function smoothGoBack(fallbackUrl) {
                             {{-- Tombol Check-Out Terkunci Otomatis Jika Belum Lunas --}}
                             <div>
                                 @if($selectedReservation->status === 'reserved')
-                                    <form action="{{ route('fo.reservations.checkin', $selectedReservation) }}" method="POST">
+                                    <form action="{{ route('fo.reservations.checkin', $selectedReservation, false) }}" method="POST">
                                         @csrf
                                         <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
                                             🔑 Proses Check-In Tamu
@@ -322,7 +322,7 @@ function smoothGoBack(fallbackUrl) {
                                         🔒 Check-Out Terkunci (Sisa Rp {{ number_format($sisaTagihan, 0, ',', '.') }})
                                     </button>
                                 @else
-                                    <form action="{{ route('fo.reservations.checkout', $selectedReservation) }}" method="POST">
+                                    <form action="{{ route('fo.reservations.checkout', $selectedReservation, false) }}" method="POST">
                                         @csrf
                                         <button type="submit" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow-md">
                                             🚪 Proses Check-Out (Sudah Lunas)
@@ -364,7 +364,7 @@ function smoothGoBack(fallbackUrl) {
 
                     {{-- Form Input Multiple Payment ATAU Tambah Indikator Charge --}}
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-                        <form action="{{ route('fo.reservations.folio.add', $selectedReservation) }}" method="POST" class="space-y-3.5" data-balance="{{ $sisaTagihan }}">
+                        <form action="{{ route('fo.reservations.folio.add', $selectedReservation, false) }}" method="POST" class="space-y-3.5" data-balance="{{ $sisaTagihan }}">
                             @csrf
                             <div class="grid grid-cols-2 gap-2">
                                 <input type="hidden" name="type" value="payment" id="pay-type-input">

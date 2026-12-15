@@ -184,7 +184,7 @@ function smoothGoBack(fallbackUrl) {
                 <div class="text-[11px] text-amber-300 font-semibold">{{ auth()->user()->roleLabel() }}</div>
             </div>
 
-            <form action="{{ route('logout') }}" method="POST" data-no-ajax="true">
+            <form action="{{ route('logout', [], false) }}" method="POST" data-no-ajax="true">
                 @csrf
                 <button type="submit" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 hover:bg-rose-500/30 transition flex items-center justify-center gap-1.5">
                     <span>🚪</span>
@@ -263,7 +263,7 @@ function smoothGoBack(fallbackUrl) {
                 <h2 class="text-sm font-extrabold text-slate-900">➕ Tambah Akun Pengguna Baru</h2>
                 <p class="text-xs text-slate-500">Daftarkan akun untuk Petinggi/Dosen (Master), Staff Poljan (Admin), atau Petugas Mahasiswa (Front Office)</p>
             </div>
-            <form action="{{ route('fo.users.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <form action="{{ route('fo.users.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
                 @csrf
                 <input type="text" name="name" required placeholder="Nama lengkap & gelar" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                 <input type="email" name="email" required placeholder="Alamat email" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
@@ -283,7 +283,7 @@ function smoothGoBack(fallbackUrl) {
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <h2 class="text-sm font-extrabold text-slate-900">🗂️ Daftar Seluruh Akun Terdaftar</h2>
-                <form method="GET" action="{{ route('fo.users.index') }}" class="flex flex-wrap items-center gap-2">
+                <form method="GET" action="{{ route('fo.users.index', [], false) }}" class="flex flex-wrap items-center gap-2">
                     <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama, email, NIDN/NIM..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs w-48">
                     <select name="role" class="border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold">
                         <option value="">Semua Role</option>
@@ -313,7 +313,7 @@ function smoothGoBack(fallbackUrl) {
                     <tbody class="divide-y divide-slate-100">
                         @forelse($users as $u)
                             <tr class="hover:bg-slate-50/70">
-                                <form action="{{ route('fo.users.update', $u) }}" method="POST">
+                                <form action="{{ route('fo.users.update', $u, false) }}" method="POST">
                                     @csrf @method('PUT')
                                     <td class="p-2.5">
                                         <input type="text" name="name" value="{{ $u->name }}" required class="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold w-full min-w-[160px]">
@@ -340,7 +340,7 @@ function smoothGoBack(fallbackUrl) {
                                         </button>
                                 </form>
                                 @if(auth()->id() !== $u->id)
-                                    <form action="{{ route('fo.users.destroy', $u) }}" method="POST" class="inline">
+                                    <form action="{{ route('fo.users.destroy', $u, false) }}" method="POST" class="inline" data-no-ajax="true">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xs transition">
                                             Hapus

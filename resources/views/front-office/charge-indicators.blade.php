@@ -184,7 +184,7 @@ function smoothGoBack(fallbackUrl) {
                 <div class="text-[11px] text-amber-300 font-semibold">{{ auth()->user()->roleLabel() }}</div>
             </div>
 
-            <form action="{{ route('logout') }}" method="POST" data-no-ajax="true">
+            <form action="{{ route('logout', [], false) }}" method="POST" data-no-ajax="true">
                 @csrf
                 <button type="submit" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 hover:bg-rose-500/30 transition flex items-center justify-center gap-1.5">
                     <span>🚪</span>
@@ -244,7 +244,7 @@ function smoothGoBack(fallbackUrl) {
                 <h2 class="text-sm font-extrabold text-slate-900">➕ Tambah Indikator Charge Baru</h2>
                 <p class="text-xs text-slate-500">Data yang ditambahkan di sini akan langsung muncul sebagai pilihan charge di Folio & Pembayaran Tamu</p>
             </div>
-            <form action="{{ route('fo.charge-indicators.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <form action="{{ route('fo.charge-indicators.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
                 @csrf
                 <input type="text" name="name" required placeholder="Nama indikator charge" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                 <select name="category" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50">
@@ -278,7 +278,7 @@ function smoothGoBack(fallbackUrl) {
                     <tbody class="divide-y divide-slate-100">
                         @forelse($chargeIndicators as $ci)
                             <tr class="hover:bg-slate-50/70">
-                                <form action="{{ route('fo.charge-indicators.update', $ci) }}" method="POST">
+                                <form action="{{ route('fo.charge-indicators.update', $ci, false) }}" method="POST">
                                     @csrf @method('PUT')
                                     <td class="p-2.5"><input type="text" name="name" value="{{ $ci->name }}" required class="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold w-full"></td>
                                     <td class="p-2.5"><input type="text" name="category" value="{{ $ci->category }}" required class="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold w-36"></td>
@@ -287,7 +287,7 @@ function smoothGoBack(fallbackUrl) {
                                     <td class="p-2.5 text-right whitespace-nowrap space-x-1">
                                         <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs">Simpan</button>
                                 </form>
-                                <form action="{{ route('fo.charge-indicators.destroy', $ci) }}" method="POST" class="inline">
+                                <form action="{{ route('fo.charge-indicators.destroy', $ci, false) }}" method="POST" class="inline" data-no-ajax="true">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xs">Hapus</button>
                                 </form>

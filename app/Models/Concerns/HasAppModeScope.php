@@ -15,7 +15,14 @@ trait HasAppModeScope
                 return;
             }
             $isPractice = session('app_mode', 'professional') === 'practice';
-            $builder->where($table . '.is_practice', $isPractice);
+            if ($isPractice) {
+                $builder->where($table . '.is_practice', true);
+            } else {
+                $builder->where(function (Builder $q) use ($table) {
+                    $q->where($table . '.is_practice', false)
+                      ->orWhereNull($table . '.is_practice');
+                });
+            }
         });
 
         static::creating(function ($model) {

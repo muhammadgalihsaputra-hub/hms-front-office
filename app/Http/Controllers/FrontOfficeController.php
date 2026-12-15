@@ -528,8 +528,9 @@ class FrontOfficeController extends Controller
         return redirect('/?tab=lecturer-attendance')->with('success', $msg);
     }
 
-    public function lecturerCheckOut(Request $request, LecturerAttendance $attendance)
+    public function lecturerCheckOut(Request $request, $attendance)
     {
+        $attendance = $attendance instanceof LecturerAttendance ? $attendance : LecturerAttendance::withoutGlobalScopes()->findOrFail($attendance);
         if ($attendance->checked_out_at) {
             return redirect('/?tab=lecturer-attendance')
                 ->with('success', 'Sesi mengajar ini sudah di-Check-Out sebelumnya.');
@@ -780,10 +781,19 @@ class FrontOfficeController extends Controller
             ->withErrors(['attendance' => 'Sesi mengajar yang sudah di-Check-Out bersifat final dan tidak dapat dibuka kembali.']);
     }
 
-    public function lecturerDestroy(LecturerAttendance $attendance)
+        public function lecturerDestroy($attendance)
     {
-        $name = $attendance->displayName();
-        $attendance->delete();
+        $record = $attendance instanceof LecturerAttendance
+            ? $attendance
+            : LecturerAttendance::withoutGlobalScopes()->find($attendance);
+
+        if (!$record) {
+            return redirect('/?tab=lecturer-attendance')
+                ->with('success', 'Catatan presensi sudah terhapus sebelumnya.');
+        }
+
+        $name = $record->displayName();
+        $record->delete();
 
         return redirect('/?tab=lecturer-attendance')
             ->with('success', "Catatan presensi {$name} berhasil dihapus.");
