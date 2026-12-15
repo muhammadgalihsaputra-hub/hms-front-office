@@ -705,7 +705,7 @@
                                     <td class="py-2 px-2 font-extrabold">{{ $log->qty }} {{ $log->item->unit ?? '' }}</td>
                                     <td class="py-2 px-2 text-slate-600">{{ $log->room_number ? "Kamar {$log->room_number} • " : '' }}{{ $log->actor_name }}</td>
                                     <td class="py-2 px-2 text-right">
-                                        <button type="button" onclick="confirmDelete('/hk/stock-logs/{{ $log->id }}', 'Hapus baris riwayat stok ini?')" class="text-rose-600 hover:underline font-bold">Hapus</button>
+                                        @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/stock-logs/{{ $log->id }}', 'Hapus baris riwayat stok ini?')" class="text-rose-600 hover:underline font-bold">Hapus</button> @endif
                                     </td>
                                 </tr>
                             @endforeach
@@ -841,7 +841,7 @@
                                     <td class="py-2.5 px-2 text-slate-600">{{ $task->amenities_used ?: '-' }} {{ $task->notes ? "({$task->notes})" : '' }}</td>
                                     <td class="py-2.5 px-2 text-right whitespace-nowrap space-x-1">
                                         <button type="button" onclick='openEditTask(@json($task))' class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Edit</button>
-                                        <button type="button" onclick="confirmDelete('/hk/tasks/{{ $task->id }}', 'Hapus log pembersihan ini?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Hapus</button>
+                                        @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/tasks/{{ $task->id }}', 'Hapus log pembersihan ini?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Hapus</button> @endif
                                     </td>
                                 </tr>
                             @endforeach
@@ -888,7 +888,7 @@
                                     </td>
                                     <td class="py-2.5 px-2 text-right whitespace-nowrap space-x-1">
                                         <button type="button" onclick='openEditReport(@json($rep))' class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Edit</button>
-                                        <button type="button" onclick="confirmDelete('/hk/reports/{{ $rep->id }}', 'Hapus laporan {{ $rep->title }}?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Hapus</button>
+                                        @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/reports/{{ $rep->id }}', 'Hapus laporan {{ $rep->title }}?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Hapus</button> @endif
                                     </td>
                                 </tr>
                             @endforeach

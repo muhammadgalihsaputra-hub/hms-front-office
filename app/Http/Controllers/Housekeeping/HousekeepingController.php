@@ -59,13 +59,13 @@ class HousekeepingController extends Controller
         $after  = $data['status'];
 
         try {
-            $room->update(['status' => $after]);
+            try { $room->update(['status' => $after]); } catch (\Throwable $e) { if (in_array($after, ['occupied_clean','occupied_dirty'], true)) { $room->update(['status' => 'occupied']); } else { throw $e; } }
 
             if (Schema::hasTable('hk_room_tasks')) {
                 $taskPayload = [
                     'room_id'        => $room->id,
                     'attendant_name' => ($data['attendant_name'] ?? null) ?: (auth()->user()->name ?? 'Petugas HK'),
-                    'task_type'      => substr((string) ($data['task_type'] ?: 'status_update'), 0, 40),
+                    'task_type'      => substr((string) (($data['task_type'] ?? null) ?: 'status_update'), 0, 40),
                     'status_before'  => $before,
                     'status_after'   => $after,
                     'amenities_used' => $data['amenities_used'] ?? null,
