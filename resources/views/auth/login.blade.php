@@ -50,6 +50,33 @@
                 </label>
             </div>
 
+                        {{-- PILIHAN MODE SISTEM: PROFESIONAL VS PRAKTIKUM --}}
+            <div class="mb-4">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">Pilih Mode Lingkungan Sistem</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="app_mode" value="professional" class="peer sr-only" checked>
+                        <div class="p-3 rounded-xl border-2 border-slate-200 bg-slate-50/70 peer-checked:border-emerald-700 peer-checked:bg-emerald-50 transition">
+                            <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                                <span>🏢</span>
+                                <span>Profesional</span>
+                            </div>
+                            <div class="text-[10px] text-slate-500 mt-0.5 leading-snug">Data utama live & terlindungi dari reset</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="app_mode" value="practice" class="peer sr-only">
+                        <div class="p-3 rounded-xl border-2 border-slate-200 bg-slate-50/70 peer-checked:border-amber-500 peer-checked:bg-amber-50 transition">
+                            <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                                <span>🎓</span>
+                                <span>Praktikum</span>
+                            </div>
+                            <div class="text-[10px] text-slate-500 mt-0.5 leading-snug">Simulasi lab terisolasi & bebas reset</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
             <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">
                 Masuk ke Sistem HMS
             </button>

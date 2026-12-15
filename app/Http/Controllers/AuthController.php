@@ -33,6 +33,8 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            $mode = in_array($request->input('app_mode'), ['professional', 'practice'], true) ? $request->input('app_mode') : 'professional';
+            session(['app_mode' => $mode]);
             return redirect()->intended(route('fo.index'))->with('success', 'Selamat datang, ' . Auth::user()->name . '!');
         }
 
@@ -67,6 +69,8 @@ class AuthController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+            $mode = in_array($request->input('app_mode'), ['professional', 'practice'], true) ? $request->input('app_mode') : 'professional';
+            session(['app_mode' => $mode]);
 
         return redirect()->route('fo.index')->with('success', 'Registrasi berhasil! Selamat datang, ' . $user->name . '.');
     }

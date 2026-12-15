@@ -153,6 +153,8 @@ function smoothGoBack(fallbackUrl) {
                     </div>
                 </div>
 
+                {{-- GUARD_MASTER_SIDEBAR --}}
+                @if(in_array(auth()->user()->role, ['admin', 'master']))
                 {{-- 5. MASTER DATA & AKUN --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="master-akun">
                     <button type="button" onclick="toggleSidebarGroup('master-akun', this)" title="Master Data & Akun" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-emerald-950/70 border border-emerald-700/70 hover:bg-emerald-950 transition">
@@ -172,6 +174,7 @@ function smoothGoBack(fallbackUrl) {
                         @endif
                     </div>
                 </div>
+                @endif
             </nav>
         </div>
 
@@ -204,6 +207,15 @@ function smoothGoBack(fallbackUrl) {
             </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
+                            @if(session('app_mode', 'professional') === 'practice')
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300" title="Data simulasi terisolasi dari data Profesional">
+                        🎓 Mode Praktikum
+                    </span>
+                @else
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-900 text-amber-300 border border-slate-700" title="Data utama terlindungi dari penghapusan dummy">
+                        🏢 Mode Profesional
+                    </span>
+                @endif
             <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                 👤 {{ auth()->user()->name }} ({{ auth()->user()->roleLabel() }})
             </span>

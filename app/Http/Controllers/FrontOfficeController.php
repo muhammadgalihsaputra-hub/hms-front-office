@@ -566,6 +566,8 @@ class FrontOfficeController extends Controller
     // ==================== CRUD DINAMIS ROOM TYPE & ROOM ====================
     public function storeRoomType(Request $request)
     {
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
+
         $validated = $request->validate([
             'name' => 'required|string|max:100|unique:room_types,name',
             'base_rate' => 'required|numeric|min:0',
@@ -579,6 +581,8 @@ class FrontOfficeController extends Controller
 
     public function updateRoomType(Request $request, RoomType $roomType)
     {
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
+
         $validated = $request->validate([
             'name' => 'required|string|max:100|unique:room_types,name,' . $roomType->id,
             'base_rate' => 'required|numeric|min:0',
@@ -592,6 +596,8 @@ class FrontOfficeController extends Controller
 
     public function destroyRoomType(RoomType $roomType)
     {
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
+
         if ($roomType->rooms()->count() > 0) {
             return back()->withErrors(['room_type' => 'Tipe kamar tidak dapat dihapus karena masih digunakan oleh kamar aktif.']);
         }
@@ -603,6 +609,8 @@ class FrontOfficeController extends Controller
 
     public function storeRoom(Request $request)
     {
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
+
         $validated = $request->validate([
             'room_number' => 'required|string|max:20|unique:rooms,room_number',
             'floor' => 'required|integer|min:1|max:99',
@@ -617,6 +625,8 @@ class FrontOfficeController extends Controller
 
     public function updateRoom(Request $request, Room $room)
     {
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
+
         $validated = $request->validate([
             'room_number' => 'required|string|max:20|unique:rooms,room_number,' . $room->id,
             'floor' => 'required|integer|min:1|max:99',
@@ -631,6 +641,8 @@ class FrontOfficeController extends Controller
 
     public function destroyRoom(Room $room)
     {
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
+
         if ($room->status === 'occupied' || $room->reservations()->whereIn('status', ['reserved', 'checked_in'])->exists()) {
             return back()->withErrors(['room' => 'Kamar tidak dapat dihapus karena sedang digunakan atau memiliki reservasi aktif.']);
         }
@@ -736,8 +748,15 @@ class FrontOfficeController extends Controller
         return view('front-office.charge-indicators', compact('chargeIndicators'));
     }
 
-    public function resetSandbox()
+        public function resetSandbox(Request $request)
     {
+        /* ADMIN_MASTER_GUARD_RESET */
+        if (!in_array(auth()->user()->role, ['admin', 'master'], true)) {
+            abort(403, 'Akses ditolak: Hanya Dosen/Admin atau Master yang dapat menghapus data praktikum.');
+        }
+        if (session('app_mode', 'professional') !== 'practice') {
+            return back()->withErrors(['sandbox' => 'Mode Profesional sedang aktif! Reset data dummy hanya diizinkan pada Mode Praktikum agar data utama tetap aman.']);
+        }
         DB::table('folio_items')->delete();
         DB::table('reservations')->delete();
         DB::table('guests')->delete();

@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Reservation extends Model
 {
+    use \App\Models\Concerns\HasAppModeScope;
+
     protected $fillable = [
         'booking_code', 'guest_id', 'room_id', 'booking_source', 'rate_plan',
         'ota_or_group_name', 'check_in_date', 'check_out_date',

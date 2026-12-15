@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class LecturerAttendance extends Model
 {
+    use \App\Models\Concerns\HasAppModeScope;
+
     use HasFactory;
 
     protected $fillable = [

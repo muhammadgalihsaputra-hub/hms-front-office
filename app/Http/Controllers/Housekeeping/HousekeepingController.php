@@ -346,6 +346,9 @@ class HousekeepingController extends Controller
 
     public function resetSandbox(Request $request)
     {
+        /* HK_PRACTICE_MODE_CHECK */
+        if (session('app_mode', 'professional') !== 'practice') { return back()->withErrors(['sandbox' => 'Mode Profesional aktif! Reset data praktikum HK hanya dapat dijalankan saat login di Mode Praktikum.']); }
+
         if (!in_array(auth()->user()->role, ['admin', 'master'])) {
             abort(403, 'Hanya Admin atau Master yang dapat mereset data praktikum.');
         }
