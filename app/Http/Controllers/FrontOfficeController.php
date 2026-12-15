@@ -469,7 +469,7 @@ class FrontOfficeController extends Controller
             $lecturerName = $selectedUser->name;
         }
         if ($lecturerName === '') {
-            return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+            return redirect('/?tab=lecturer-attendance')
                 ->withErrors(['lecturer_name' => 'Silakan pilih pengajar atau ketik nama pengajar terlebih dahulu.']);
         }
 
@@ -525,13 +525,13 @@ class FrontOfficeController extends Controller
             ? "Check-In mengajar berhasil untuk {$lecturerName} ({$validated['course_name']}). Sesi sedang berlangsung!"
             : "Data presensi & rekap mengajar {$lecturerName} ({$validated['course_name']}) berhasil disimpan!";
 
-        return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])->with('success', $msg);
+        return redirect('/?tab=lecturer-attendance')->with('success', $msg);
     }
 
     public function lecturerCheckOut(Request $request, LecturerAttendance $attendance)
     {
         if ($attendance->checked_out_at) {
-            return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+            return redirect('/?tab=lecturer-attendance')
                 ->with('success', 'Sesi mengajar ini sudah di-Check-Out sebelumnya.');
         }
 
@@ -559,7 +559,7 @@ class FrontOfficeController extends Controller
             'notes' => !empty($validated['notes']) ? $validated['notes'] : $attendance->notes,
         ]);
 
-        return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+        return redirect('/?tab=lecturer-attendance')
             ->with('success', "Check-Out selesai untuk {$attendance->displayName()} (Durasi: {$attendance->fresh()->formatted_duration}).");
     }
 
@@ -772,7 +772,7 @@ class FrontOfficeController extends Controller
             'checked_out_at' => null,
         ]);
 
-        return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+        return redirect('/?tab=lecturer-attendance')
             ->with('success', "Sesi {$attendance->displayName()} ({$attendance->course_name}) diaktifkan kembali! Silakan klik Check-Out saat selesai.");
     }
 
@@ -781,7 +781,7 @@ class FrontOfficeController extends Controller
         $name = $attendance->displayName();
         $attendance->delete();
 
-        return redirect()->route('fo.index', ['tab' => 'lecturer-attendance'])
+        return redirect('/?tab=lecturer-attendance')
             ->with('success', "Catatan presensi {$name} berhasil dihapus.");
     }
 }

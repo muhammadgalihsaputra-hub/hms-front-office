@@ -560,7 +560,7 @@ setInterval(() => {
                             <p class="text-xs text-slate-500 mt-0.5">Catat Check-In sesi berlangsung atau rekap kehadiran mengajar dosen</p>
                         </div>
 
-                        <form action="{{ route('fo.lecturer.checkin') }}" method="POST" class="space-y-3.5" id="lecturer-form" data-no-ajax="true">
+                        <form action="{{ route('fo.lecturer.checkin', [], false) }}" method="POST" class="space-y-3.5" id="lecturer-form" data-no-ajax="true">
                             @csrf
                             <input type="hidden" name="submit_mode" id="lec-submit-mode" value="checkin">
 
@@ -748,7 +748,7 @@ setInterval(() => {
                                             </div>
 
                                             {{-- AKSI 1-KLIK CHECK-OUT SAAT DOSEN MENGEMBALIKAN ABSENSI --}}
-                                            <form action="{{ route('fo.lecturer.checkout', $act) }}" method="POST" data-no-ajax="true" class="pt-2.5 border-t border-emerald-200/80 flex items-center justify-between gap-2">
+                                            <form action="{{ route('fo.lecturer.checkout', $act, false) }}" method="POST" data-no-ajax="true" class="pt-2.5 border-t border-emerald-200/80 flex items-center justify-between gap-2">
                                                 @csrf
                                                 <div class="flex items-center gap-1.5">
                                                     <span class="text-[10px] font-bold text-slate-600">Jam Keluar:</span>

@@ -24,6 +24,7 @@ class LecturerAttendance extends Model
         'checked_out_at',
         'duration_minutes',
         'notes',
+        'is_practice',
     ];
 
     protected $casts = [
@@ -41,13 +42,17 @@ class LecturerAttendance extends Model
         return $this->lecturer_name ?: ($this->user?->name ?? 'Pengajar');
     }
 
-    public function statusLabel(): string
+        public function statusLabel(): string
     {
-        return match ($this->teaching_status ?? 'mengajar') {
+        $st = $this->teaching_status ?? 'mengajar';
+        if (in_array($st, ['mengajar', 'selesai'], true)) {
+            return $this->checked_out_at ? 'Selesai Mengajar' : 'Sedang Mengajar';
+        }
+        return match ($st) {
             'tidak_mengajar' => 'Tidak Mengajar',
             'izin' => 'Izin / Tugas',
             'digantikan' => 'Digantikan',
-            default => 'Hadir Mengajar',
+            default => 'Selesai Mengajar',
         };
     }
 
