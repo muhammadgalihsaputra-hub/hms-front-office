@@ -203,12 +203,15 @@
     <div id="sidebar-backdrop" onclick="handleSidebarToggle()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
 
     {{-- SIDEBAR TERINTEGRASI 2 JUDUL MODUL (FO & HK) --}}
-    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-emerald-900 text-white flex flex-col justify-between transition-all duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto shrink-0 shadow-xl">
+        <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-emerald-900 text-white flex flex-col justify-between transition-all duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto shrink-0 shadow-xl">
         <div>
-            {{-- BRAND HEADER --}}
             <div class="p-4 border-b border-emerald-800 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3 overflow-hidden">
-                    <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-xl shrink-0">🏨</div>
+                    @if(file_exists(public_path('images/logo-poljan.png')))
+                        <img src="{{ asset('images/logo-poljan.png') }}" alt="Logo" class="w-10 h-10 object-contain shrink-0">
+                    @else
+                        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-xl shrink-0">🏨</div>
+                    @endif
                     <div class="sidebar-label whitespace-nowrap">
                         <div class="font-extrabold text-white leading-tight">HMS Poljan</div>
                         <div class="text-[11px] text-amber-300 font-medium">Lab Perhotelan Terpadu</div>
@@ -217,9 +220,8 @@
                 <button onclick="handleSidebarToggle()" class="lg:hidden text-emerald-200 hover:text-white p-1">✕</button>
             </div>
 
-            {{-- COLLAPSE BAR --}}
             <div class="px-3 pt-2.5 pb-1 flex items-center justify-between">
-                <span class="sidebar-label text-[10px] font-bold uppercase tracking-widest text-emerald-300/60">Navigasi Terpadu</span>
+                <span class="sidebar-label text-[10px] font-bold uppercase tracking-widest text-emerald-300/60">Navigasi Modul</span>
                 <button type="button" onclick="toggleDesktopSidebarMini()" title="Perkecil / Perlebar Sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-950/60 text-emerald-200 hover:bg-emerald-700 hover:text-white transition mx-auto lg:mx-0">
                     <svg id="sidebar-collapse-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
@@ -227,87 +229,93 @@
                 </button>
             </div>
 
-            <nav class="p-3 pt-1 space-y-2 text-sm">
-                {{-- JUDUL MODUL 1: FRONT OFFICE (FO) --}}
-                <div class="sidebar-group" data-group="mod-fo">
-                    <button type="button" onclick="toggleSidebarGroup('mod-fo', this)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-700/60 text-amber-300 hover:bg-emerald-950 transition">
-                        <span class="module-header-label text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
-                            <span>🛎️</span> FRONT OFFICE (FO)
-                        </span>
+            <nav id="hk-dynamic-nav" class="p-3 pt-1 space-y-2 text-sm">
+                {{-- MODUL 1: FRONT OFFICE (FO) --}}
+                <div class="sidebar-group" data-group="modul-fo">
+                    <button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="Front Office (FO)" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition">
+                        <span class="sidebar-label truncate">🛎️ Front Office (FO)</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto">🛎️</span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items hidden mt-1.5 space-y-1 pl-1">
-                        <a href="{{ route('fo.index') }}" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                            <span class="text-sm shrink-0">📊</span><span class="sidebar-label truncate">Dashboard Utama FO</span>
+                    <div class="sidebar-group-items hidden mt-1.5 space-y-1">
+                        <a href="{{ route('fo.index') }}#dashboard" title="Dashboard Utama" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                            <span class="text-base shrink-0">📊</span>
+                            <span class="sidebar-label flex-1 truncate">Dashboard Utama</span>
                         </a>
-                        <a href="{{ route('fo.index') }}#lecturer-attendance" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                            <span class="text-sm shrink-0">🎓</span><span class="sidebar-label truncate">Presensi Pengajar</span>
+                        <a href="{{ route('fo.index') }}#lecturer-attendance" title="Presensi Pengajar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                            <span class="text-base shrink-0">🎓</span>
+                            <span class="sidebar-label flex-1 truncate">Presensi Pengajar</span>
                         </a>
-                        <a href="{{ route('fo.index') }}#room-rack" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                            <span class="text-sm shrink-0">🛏️</span><span class="sidebar-label truncate">Visual Room Rack</span>
+                        <a href="{{ route('fo.index') }}#room-rack" title="Visual Room Rack" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                            <span class="text-base shrink-0">🛏️</span>
+                            <span class="sidebar-label flex-1 truncate">Visual Room Rack</span>
                         </a>
-                        <a href="{{ route('fo.index') }}#reservation" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                            <span class="text-sm shrink-0">🛎️</span><span class="sidebar-label truncate">Reservasi & Walk-In</span>
+                        <a href="{{ route('fo.index') }}#reservation" title="Reservasi & Walk-In" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                            <span class="text-base shrink-0">🛎️</span>
+                            <span class="sidebar-label flex-1 truncate">Reservasi & Walk-In</span>
                         </a>
-                        <a href="{{ route('fo.index') }}#inhouse" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                            <span class="text-sm shrink-0">🧾</span><span class="sidebar-label truncate">In-House & Folio</span>
+                        <a href="{{ route('fo.index') }}#inhouse" title="In-House & Folio" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                            <span class="text-base shrink-0">🧾</span>
+                            <span class="sidebar-label flex-1 truncate">In-House & Folio</span>
                         </a>
-                        <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                            <span class="text-sm shrink-0">💳</span><span class="sidebar-label truncate">Pembayaran & Settlement</span>
+                        <a href="{{ route('fo.payments.index') }}" title="Pembayaran & Settlement" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                            <span class="text-base shrink-0">💳</span>
+                            <span class="sidebar-label flex-1 truncate">Pembayaran & Settlement</span>
                         </a>
                         @if(in_array(auth()->user()->role, ['admin', 'master']))
-                            <a href="{{ route('fo.charge-indicators.index') }}" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                                <span class="text-sm shrink-0">⚠️</span><span class="sidebar-label truncate">Indikator Charge</span>
+                            <a href="{{ route('fo.charge-indicators.index') }}" title="Indikator Charge" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                                <span class="text-base shrink-0">⚠️</span>
+                                <span class="sidebar-label flex-1 truncate">Indikator Charge</span>
                             </a>
                         @endif
-                        <a href="{{ route('fo.index') }}#reports" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                            <span class="text-sm shrink-0">💰</span><span class="sidebar-label truncate">Cash Report & CRM</span>
+                        <a href="{{ route('fo.index') }}#reports" title="Cash Report & CRM" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                            <span class="text-base shrink-0">💰</span>
+                            <span class="sidebar-label flex-1 truncate">Cash Report & CRM</span>
                         </a>
-                        <a href="{{ route('fo.index') }}#master-data" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                            <span class="text-sm shrink-0">⚙️</span><span class="sidebar-label truncate">Master Kamar & Vacation</span>
+                        <a href="{{ route('fo.index') }}#master-data" title="Master Kamar & Vacation" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                            <span class="text-base shrink-0">⚙️</span>
+                            <span class="sidebar-label flex-1 truncate">Master Kamar & Vacation</span>
                         </a>
-                        @if(auth()->user()->role === 'master')
-                            <a href="{{ route('fo.users.index') }}" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-emerald-100 hover:bg-emerald-800 transition">
-                                <span class="text-sm shrink-0">👑</span><span class="sidebar-label truncate">Database User (Master)</span>
+                        @if(auth()->user()->isMaster())
+                            <a href="{{ route('fo.users.index') }}" title="Database User (Master)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                                <span class="text-base shrink-0">👑</span>
+                                <span class="sidebar-label flex-1 truncate">Database User (Master)</span>
                             </a>
                         @endif
                     </div>
                 </div>
 
-                {{-- JUDUL MODUL 2: HOUSEKEEPING (HK) --}}
-                <div class="sidebar-group pt-1" data-group="mod-hk">
-                    <button type="button" onclick="toggleSidebarGroup('mod-hk', this)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-300 hover:bg-amber-400/30 transition">
-                        <span class="module-header-label text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
-                            <span>🧹</span> HOUSEKEEPING (HK)
-                        </span>
+                {{-- MODUL 2: HOUSEKEEPING (HK) --}}
+                <div class="sidebar-group pt-2 border-t border-emerald-800/70" data-group="modul-hk">
+                    <button type="button" onclick="toggleSidebarGroup('modul-hk', this)" title="Housekeeping (HK)" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-amber-300 bg-emerald-950/70 border border-emerald-700/70 hover:bg-emerald-950 transition">
+                        <span class="sidebar-label truncate">🧹 Housekeeping (HK)</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto">🧹</span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
                     <div class="sidebar-group-items mt-1.5 space-y-1">
-                        <button type="button" onclick="switchHkTab('room-status')" data-hktab="room-status" class="hk-nav-btn nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm">
+                        <button type="button" onclick="switchHkTab('room-status')" data-hktab="room-status" title="Room Status Board" class="hk-nav-btn nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm">
                             <span class="text-base shrink-0">🛏️</span>
                             <span class="sidebar-label flex-1 truncate">Room Status Board</span>
-                            <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $stats['vacant_dirty'] + $stats['occupied_dirty'] }} Dirty</span>
+                            <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $stats['vacant_dirty'] + $stats['occupied_dirty'] }} Dirty</span>
                         </button>
 
-                        <button type="button" onclick="switchHkTab('amenities')" data-hktab="amenities" class="hk-nav-btn nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                        <button type="button" onclick="switchHkTab('amenities')" data-hktab="amenities" title="Amenities & Supplies" class="hk-nav-btn nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                             <span class="text-base shrink-0">🧴</span>
                             <span class="sidebar-label flex-1 truncate">Amenities & Supplies</span>
                             <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $amenities->count() }}</span>
                         </button>
 
-                        <button type="button" onclick="switchHkTab('linen')" data-hktab="linen" class="hk-nav-btn nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                        <button type="button" onclick="switchHkTab('linen')" data-hktab="linen" title="Linen Circulation" class="hk-nav-btn nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                             <span class="text-base shrink-0">🧺</span>
                             <span class="sidebar-label flex-1 truncate">Linen Circulation</span>
                             <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $linens->count() }}</span>
                         </button>
 
-                        <button type="button" onclick="switchHkTab('tasks-reports')" data-hktab="tasks-reports" class="hk-nav-btn nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
+                        <button type="button" onclick="switchHkTab('tasks-reports')" data-hktab="tasks-reports" title="Log Tugas & Laporan" class="hk-nav-btn nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800">
                             <span class="text-base shrink-0">📋</span>
                             <span class="sidebar-label flex-1 truncate">Log Tugas & Laporan</span>
                             <span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-rose-500/30 text-rose-200 px-2 py-0.5 rounded-full">{{ $reports->where('status', 'open')->count() }}</span>
@@ -317,11 +325,10 @@
             </nav>
         </div>
 
-        {{-- FOOTER USER + RESET + LOGOUT --}}
-        <div class="p-3.5 border-t border-emerald-800 space-y-2">
+        <div class="p-3.5 border-t border-emerald-800 space-y-2.5">
             <div class="sidebar-info-box bg-emerald-950/60 rounded-xl p-3 text-xs">
                 <div class="font-bold text-white truncate">{{ auth()->user()->name }}</div>
-                <div class="text-[11px] text-amber-300 font-semibold uppercase">{{ str_replace('_', ' ', auth()->user()->role) }}</div>
+                <div class="text-[11px] text-amber-300 font-semibold">{{ auth()->user()->roleLabel() }}</div>
             </div>
 
             <button type="button" onclick="openModal('reset-hk-modal')" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30 hover:bg-amber-500/30 transition flex items-center justify-center gap-1.5">
