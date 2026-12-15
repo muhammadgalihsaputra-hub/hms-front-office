@@ -53,3 +53,21 @@ Route::middleware('auth')->group(function () {
     Route::put('/users/{user}', [AuthController::class, 'updateUser'])->name('fo.users.update');
     Route::delete('/users/{user}', [AuthController::class, 'destroyUser'])->name('fo.users.destroy');
 });
+// MODUL HOUSEKEEPING (HK) - TERISOLASI
+Route::prefix("hk")->name("hk.")->middleware("auth")->group(function () {
+    Route::get("/", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "index"])->name("index");
+    Route::patch("/rooms/{room}/status", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "updateRoomStatus"])->name("rooms.status");
+    Route::post("/items", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "storeItem"])->name("items.store");
+    Route::put("/items/{item}", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "updateItem"])->name("items.update");
+    Route::delete("/items/{item}", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "destroyItem"])->name("items.destroy");
+    Route::post("/items/{item}/mutate", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "mutateStock"])->name("items.mutate");
+    Route::delete("/stock-logs/{log}", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "destroyStockLog"])->name("stock-logs.destroy");
+    Route::post("/tasks", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "storeTask"])->name("tasks.store");
+    Route::put("/tasks/{task}", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "updateTask"])->name("tasks.update");
+    Route::delete("/tasks/{task}", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "destroyTask"])->name("tasks.destroy");
+    Route::post("/reports", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "storeReport"])->name("reports.store");
+    Route::put("/reports/{report}", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "updateReport"])->name("reports.update");
+    Route::patch("/reports/{report}/toggle", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "toggleReportStatus"])->name("reports.toggle");
+    Route::delete("/reports/{report}", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "destroyReport"])->name("reports.destroy");
+    Route::post("/sandbox/reset", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "resetSandbox"])->name("sandbox.reset");
+});

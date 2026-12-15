@@ -316,6 +316,21 @@ setInterval(() => {
                         @endif
                     </div>
                 </div>
+            
+                {{-- 5. MODUL HOUSEKEEPING (HK) --}}
+                <div class="sidebar-group pt-2 border-t border-emerald-800/70" data-group="housekeeping">
+                    <button type="button" onclick="toggleSidebarGroup('housekeeping', this)" title="Modul Housekeeping (HK)" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-amber-400/10 hover:bg-amber-400/20 transition">
+                        <span class="sidebar-label truncate">🧹 Modul Housekeeping (HK)</span>
+                        <span class="sidebar-mini-icon hidden text-sm mx-auto">🧹</span>
+                        <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="sidebar-group-items mt-1 space-y-1">
+                        <a href="{{ route('hk.index') }}#room-status" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="text-base shrink-0">🛏️</span><span class="sidebar-label flex-1 truncate">Room Status Board</span></a>
+                        <a href="{{ route('hk.index') }}#amenities" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="text-base shrink-0">🧴</span><span class="sidebar-label flex-1 truncate">Amenities & Supplies</span></a>
+                        <a href="{{ route('hk.index') }}#linen" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="text-base shrink-0">🧺</span><span class="sidebar-label flex-1 truncate">Linen Circulation</span></a>
+                        <a href="{{ route('hk.index') }}#tasks-reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="text-base shrink-0">📋</span><span class="sidebar-label flex-1 truncate">Log Tugas & Laporan</span></a>
+                    </div>
+                </div>
             </nav>
         </div>
 
