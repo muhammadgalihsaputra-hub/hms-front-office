@@ -58,7 +58,7 @@ class User extends Authenticatable
 
     public function canManageRooms(): bool
     {
-        return in_array($this->role, ['master', 'admin', 'front_office'], true);
+        return $this->role === 'master';
     }
 
     public function canTeachAttendance(): bool
