@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login — PMS Pembelajaran Room Division Prodi Perhotelan</title>
     <script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" type="image/png" href="/images/-1.png">
+<link rel="apple-touch-icon" href="/images/-1.png">
 </head>
 <body class="min-h-screen bg-slate-950 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-800/40">

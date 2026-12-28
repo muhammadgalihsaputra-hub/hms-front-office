@@ -62,7 +62,7 @@ class FrontOfficeController extends Controller
             ->get();
 
         $vacantCleanRooms = Room::with('roomType')
-            ->where('status', 'vacant_clean')
+            ->whereIn('status', ['vci', 'vacant_clean'])
             ->orderBy('room_number')
             ->get();
 
@@ -111,9 +111,9 @@ class FrontOfficeController extends Controller
         $stats = [
             'total_rooms' => $rooms->count(),
             'occupied' => $rooms->where('status', 'occupied')->count(),
-            'vacant_clean' => $rooms->where('status', 'vacant_clean')->count(),
-            'vacant_dirty' => $rooms->where('status', 'vacant_dirty')->count(),
-            'out_of_order' => $rooms->where('status', 'out_of_order')->count(),
+            'vacant_clean' => $rooms->whereIn('status', ['vci', 'vacant_clean'])->count(),
+            'vacant_dirty' => $rooms->whereIn('status', ['vdn', 'vdi', 'vacant_dirty'])->count(),
+            'out_of_order' => $rooms->whereIn('status', ['oo', 'out_of_order'])->count(),
             'reserved_count' => $reservations->where('status', 'reserved')->count(),
             'inhouse_count' => $reservations->where('status', 'checked_in')->count(),
             'checked_out_today' => $recentCheckedOut->count(),
@@ -166,9 +166,9 @@ class FrontOfficeController extends Controller
         view()->share('chargeIndicators', $chargeIndicators);
 
                 $hkSummary = [
-            "vacant_dirty" => \App\Models\Room::where("status", "vacant_dirty")->count(),
-            "occupied_dirty" => \App\Models\Room::where("status", "occupied_dirty")->count(),
-            "out_of_order" => \App\Models\Room::where("status", "out_of_order")->count(),
+            "vacant_dirty" => \App\Models\Room::whereIn("status", ["vdn", "vdi", "vacant_dirty"])->count(),
+            "occupied_dirty" => \App\Models\Room::whereIn("status", ["ocd", "occupied_dirty"])->count(),
+            "out_of_order" => \App\Models\Room::whereIn("status", ["oo", "out_of_order"])->count(),
             "low_stocks" => class_exists(\App\Models\Housekeeping\HkItem::class)
                 ? \App\Models\Housekeeping\HkItem::whereColumn("clean_stock", "<=", "min_stock")->count()
                 : 0,
@@ -414,7 +414,7 @@ class FrontOfficeController extends Controller
         }
 
         $validated = $request->validate([
-            'status' => 'required|in:vacant_clean,vacant_dirty,out_of_order',
+            'status' => 'required|in:vci,vdi,vcn,vdn,occ,ocd,oo,vacant_clean,vacant_dirty,occupied_dirty,out_of_order',
         ]);
 
         $room->update(['status' => $validated['status']]);
@@ -619,7 +619,7 @@ class FrontOfficeController extends Controller
             'room_number' => 'required|string|max:20|unique:rooms,room_number',
             'floor' => 'required|integer|min:1|max:99',
             'room_type_id' => 'required|exists:room_types,id',
-            'status' => 'required|in:vacant_clean,vacant_dirty,out_of_order',
+            'status' => 'required|in:vci,vdi,vcn,vdn,occ,ocd,oo,vacant_clean,vacant_dirty,occupied_dirty,out_of_order',
         ]);
 
         Room::create($validated);
@@ -635,7 +635,7 @@ class FrontOfficeController extends Controller
             'room_number' => 'required|string|max:20|unique:rooms,room_number,' . $room->id,
             'floor' => 'required|integer|min:1|max:99',
             'room_type_id' => 'required|exists:room_types,id',
-            'status' => 'required|in:vacant_clean,vacant_dirty,out_of_order,occupied',
+            'status' => 'required|in:vci,vdi,vcn,vdn,occ,ocd,oo,vacant_clean,vacant_dirty,occupied_dirty,out_of_order,occupied',
         ]);
 
         $room->update($validated);
@@ -773,7 +773,7 @@ class FrontOfficeController extends Controller
         DB::table('folio_items')->delete();
         DB::table('reservations')->delete();
         DB::table('guests')->delete();
-        DB::table('rooms')->update(['status' => 'vacant_clean']);
+        DB::table('rooms')->update(['status' => 'vci']);
 
         return back()->with('success', 'Mode Praktikum: Data transaksi dibersihkan ke Rp 0 tanpa menghapus user & master kamar.');
     }

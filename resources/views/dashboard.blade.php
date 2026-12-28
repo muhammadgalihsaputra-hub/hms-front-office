@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard — PMS Pembelajaran Room Division Prodi Perhotelan</title>
+    <title>Pilih Divisi — PMS Pembelajaran Room Division Prodi Perhotelan</title>
     <script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" type="image/png" href="/images/-1.png">
+<link rel="apple-touch-icon" href="/images/-1.png">
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-900 flex flex-col">
     <header class="bg-emerald-950/90 border-b border-emerald-800/50 text-white px-6 py-4 flex items-center justify-between">
