@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link rel="icon" type="image/png" href="{{ asset('images/-1.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Revenue Report — Hotel Politeknik Pajajaran</title>
+    <title>Daily Sales Report — Hotel Politeknik Pajajaran</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @media print {
@@ -37,7 +39,7 @@
                 Front Office
             </a>
             <div class="ml-2">
-                <h1 class="text-sm font-extrabold leading-tight">Daily Revenue Report</h1>
+                <h1 class="text-sm font-extrabold leading-tight">Daily Sales Report</h1>
                 <p class="text-[11px] text-emerald-200">Hotel Politeknik Pajajaran — Input manual &amp; cetak PDF</p>
             </div>
         </div>
@@ -54,7 +56,7 @@
         <section class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
-                    <h2 class="text-sm font-extrabold text-slate-900">Form Input Manual Daily Revenue Report</h2>
+                    <h2 class="text-sm font-extrabold text-slate-900">Form Input Manual Daily Sales Report</h2>
                     <p class="text-xs text-slate-500">Masukkan nominal dalam Rupiah (Rp). Semua sub-total, pengurang (Less: Disc &amp; Allowance), Total Nett Revenue, Service Charge, Government Tax, dan Total Gross Revenue otomatis dihitung.</p>
                 </div>
                 <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 self-start">
@@ -88,7 +90,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
                 <div>
                     <label class="block text-[11px] font-bold text-slate-600 mb-1">No. Dokumen</label>
-                    <input type="text" id="inp-docno" value="DRR-{{ now()->format('Ymd') }}-001" oninput="updateReport()"
+                    <input type="text" id="inp-docno" value="DSR-{{ now()->format('Ymd') }}-001" oninput="updateReport()"
                         class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold">
                 </div>
                 <div>
@@ -116,12 +118,12 @@
             <div class="border-b-2 border-emerald-900 pb-3 flex items-start justify-between gap-4">
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-800" id="pv-hotel">Hotel Politeknik Pajajaran</p>
-                    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">DAILY REVENUE REPORT</h2>
+                    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">DAILY SALES REPORT</h2>
                     <p class="text-[11px] text-slate-500">Front Office Cashier — Revenue Summary Report</p>
                 </div>
                 <div class="text-right text-[11px] space-y-0.5">
                     <div><span class="text-slate-500 font-semibold">Date:</span> <span class="font-bold text-slate-900" id="pv-date">{{ now()->format('d F Y') }}</span></div>
-                    <div><span class="text-slate-500 font-semibold">Doc No:</span> <span class="font-mono font-bold text-slate-900" id="pv-docno">DRR-{{ now()->format('Ymd') }}-001</span></div>
+                    <div><span class="text-slate-500 font-semibold">Doc No:</span> <span class="font-mono font-bold text-slate-900" id="pv-docno">DSR-{{ now()->format('Ymd') }}-001</span></div>
                     <div><span class="text-slate-500 font-semibold">Currency:</span> <span class="font-bold text-slate-900">IDR (Rp)</span></div>
                 </div>
             </div>

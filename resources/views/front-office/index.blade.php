@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link rel="icon" type="image/png" href="{{ asset('images/-1.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
     <meta charset="UTF-8">
     
     <title>Front Office — PMS Pembelajaran Room Division Prodi Perhotelan</title>
@@ -344,7 +346,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 <body class="bg-stone-100 text-slate-800 antialiased">
 <!-- PMS Global Loading Screen -->
 <div id="pms-loader" style="position:fixed;inset:0;z-index:99999;background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.45s ease,visibility 0.45s ease;">
-    <img src="/images/logo-hms.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
+    <img src="/images/-1.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
     <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
         <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
         <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Pembelajaran Room Division Prodi Perhotelan</div>
@@ -448,7 +450,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                         @if(in_array(auth()->user()->role, ['admin', 'master']))
                             
                         @endif
-                        <a href="{{ route('fo.dsr.index') }}" title="Daily Revenue Report (DRR)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Daily Revenue Report (DRR)</span></a>
+                        <a href="{{ route('fo.dsr.index') }}" title="Daily Sales Report (DSR)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Daily Sales Report (DSR)</span></a>
                         <button type="button" onclick="switchTab('reports')" data-tab="reports" title="Cash Report & CRM" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Cash Report & CRM</span></button>
                     </div>
                 </div>

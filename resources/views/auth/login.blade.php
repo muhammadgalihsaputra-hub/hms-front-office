@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link rel="icon" type="image/png" href="{{ asset('images/-1.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
     <meta charset="UTF-8">
     
     <title>Login — PMS Pembelajaran Room Division Prodi Perhotelan</title>
     <script src="https://cdn.tailwindcss.com"></script>
-<link rel="icon" type="image/png" href="/images/logo-hms.png">
-<link rel="apple-touch-icon" href="/images/logo-hms.png">
+<link rel="icon" type="image/png" href="/images/-1.png">
+<link rel="apple-touch-icon" href="/images/-1.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style id="pms-responsive-modern">
     /* 1. Anti geser kanan-kiri & tinggi layar penuh yang paten */
@@ -132,7 +134,7 @@
 <body class="min-h-screen bg-slate-950 flex items-center justify-center p-4">
 <!-- PMS Global Loading Screen -->
 <div id="pms-loader" style="position:fixed;inset:0;z-index:99999;background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.45s ease,visibility 0.45s ease;">
-    <img src="/images/logo-hms.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
+    <img src="/images/-1.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
     <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
         <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
         <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Pembelajaran Room Division Prodi Perhotelan</div>
@@ -173,7 +175,7 @@
 </script>
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-800/40">
         <div class="bg-slate-900 text-center px-6 py-7">
-            <img src="/images/logo-hms.png" alt="Logo Poljan" class="w-20 h-20 mx-auto mb-3 object-contain drop-shadow-md">
+            <img src="/images/-1.png" alt="Logo Poljan" class="w-20 h-20 mx-auto mb-3 object-contain drop-shadow-md">
 <h1 class="text-2xl font-black tracking-wide text-white">PMS</h1>
             <p class="text-[11px] font-medium text-emerald-300 mt-1">Pembelajaran Room Division Prodi Perhotelan</p>
         </div>
