@@ -986,7 +986,7 @@ setInterval(() => {
 
                         <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100"><button type="submit" name="action_type" value="reserve" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-xs transition">Simpan Sebagai Reservasi (Booking)
                             </button>
-                            <button type="submit" name="action_type" value="checkin_now" class="flex-1 py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-sm transition">Proses Check-In Langsung (Walk-In / Tiba)
+                            <button type="submit" name="action_type" value="checkin_now" class="flex-1 py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-sm transition">Proses Check-In
                             </button>
                         </div>
                     </form>
@@ -2710,6 +2710,60 @@ setInterval(function() {
             }
         }
     }
+</script>
+<script id="pms-manual-rate-override">
+document.addEventListener('DOMContentLoaded', function () {
+    const origUpdate = window.updateRatePreview;
+    window.updateRatePreview = function () {
+        const customInput = document.getElementById('custom-room-rate');
+        const manualRate = customInput && customInput.value !== '' ? parseFloat(customInput.value) || 0 : 0;
+
+        // Hitung jumlah malam
+        const dIn = document.getElementById('res-checkin-date')?.value;
+        const dOut = document.getElementById('res-checkout-date')?.value;
+        let nights = 1;
+        if (dIn && dOut) {
+            const diff = Math.round((new Date(dOut) - new Date(dIn)) / 86400000);
+            if (diff > 0) nights = diff;
+        }
+
+        // Cek tambahan paket RB (jika dipilih)
+        let extra = 0;
+        const selectedPlan = document.querySelector('#tab-reservation input[name="rate_plan"]:checked');
+        if (selectedPlan && selectedPlan.value.toUpperCase() === 'RB') {
+            extra = 75000;
+        }
+
+        const perNight = manualRate + extra;
+        const total = perNight * nights;
+
+        const fmt = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+        // Update teks di kotak hitam estimasi (cari elemen yang menampilkan Rp .../malam & total)
+        document.querySelectorAll('#tab-reservation .bg-slate-900, #tab-reservation [class*="bg-slate-9"]').forEach(box => {
+            const spans = box.querySelectorAll('span, div');
+            spans.forEach(el => {
+                if (el.children.length === 0) {
+                    const txt = el.textContent.trim();
+                    if (txt.includes('/ malam')) el.textContent = fmt(perNight) + ' / malam';
+                    else if (/^Rp\s[\d.,]+$/.test(txt)) el.textContent = fmt(total);
+                    else if (txt.includes('Total Estimasi')) el.textContent = 'Total Estimasi (' + nights + ' Malam):';
+                }
+            });
+        });
+    };
+
+    // Paksa hitung ulang saat halaman dibuka & setiap kali ganti input
+    window.updateRatePreview();
+    document.getElementById('custom-room-rate')?.addEventListener('input', window.updateRatePreview);
+    document.getElementById('res-checkin-date')?.addEventListener('change', window.updateRatePreview);
+    document.getElementById('res-checkout-date')?.addEventListener('change', window.updateRatePreview);
+    document.querySelectorAll('#tab-reservation input[name="rate_plan"], #tab-reservation input[name="room_id"]').forEach(el => {
+        el.addEventListener('change', function () {
+            setTimeout(window.updateRatePreview, 10);
+        });
+    });
+});
 </script>
 </body>
 </html>
