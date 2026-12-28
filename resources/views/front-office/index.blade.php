@@ -2856,10 +2856,9 @@ setInterval(function() {
         closeRackModal();
         if (typeof switchTab === 'function') switchTab('reservation');
         if (_selectedRackRoomId) {
-            const radio = document.querySelector('#tab-reservation input[name="room_id"][value="' + _selectedRackRoomId + '"]');
-            if (radio) {
-                radio.checked = true;
-                radio.dispatchEvent(new Event('change', { bubbles: true }));
+            const cardBtn = Array.from(document.querySelectorAll('#tab-reservation .room-pick-card')).find(btn => (btn.getAttribute('onclick') || '').includes("'" + _selectedRackRoomId + "'"));
+            if (cardBtn) {
+                cardBtn.click();
                 const customRate = document.getElementById('custom-room-rate');
                 if (customRate) customRate.focus();
             }
@@ -2884,9 +2883,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Cek tambahan paket RB (jika dipilih)
         let extra = 0;
-        const selectedPlan = document.querySelector('#tab-reservation input[name="rate_plan"]:checked');
-        if (selectedPlan && selectedPlan.value.toUpperCase() === 'RB') {
-            extra = 75000;
+        const selectedPlan = document.getElementById('res-plan-input');
+        if (selectedPlan) {
+            const supp = parseFloat(selectedPlan.dataset.supp || 0);
+            extra = supp > 0 ? supp : ((selectedPlan.value || '').toUpperCase() === 'RB' ? 75000 : 0);
         }
 
         const perNight = manualRate + extra;
