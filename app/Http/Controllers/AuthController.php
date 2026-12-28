@@ -19,9 +19,7 @@ class AuthController extends Controller
     public function showLogin()
     {
         if (Auth::check()) {
-            return session('active_module', 'fo') === 'hk'
-                ? redirect()->route('hk.index')
-                : redirect()->route('fo.index');
+            return redirect()->route('dashboard');
         }
         return view('auth.login');
     }
@@ -44,20 +42,8 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            $mode = in_array($request->input('app_mode'), ['professional', 'practice'], true)
-                ? $request->input('app_mode')
-                : 'professional';
-            $module = in_array($request->input('app_module'), ['fo', 'hk'], true)
-                ? $request->input('app_module')
-                : 'fo';
-
-            session([
-                'app_mode' => $mode,
-                'active_module' => $module,
-            ]);
-
-            $target = $module === 'hk' ? route('hk.index') : route('fo.index');
-            return redirect()->intended($target)->with('success', 'Selamat datang, ' . Auth::user()->name . '!');
+            session(['app_mode' => 'practice']);
+            return redirect()->route('dashboard')->with('success', 'Selamat datang, ' . Auth::user()->name . '!');
         }
 
         return back()->withErrors(['email' => 'Email / NIM atau password tidak sesuai.'])->onlyInput('email');

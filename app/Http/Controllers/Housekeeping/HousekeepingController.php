@@ -47,7 +47,7 @@ class HousekeepingController extends Controller
     public function updateRoomStatus(Request $request, Room $room)
     {
         $data = $request->validate([
-            'status'         => 'required|in:vacant_clean,vacant_dirty,occupied_clean,occupied_dirty,out_of_order',
+            'status'         => 'required|in:vci,vdi,vcn,vdn,occ,ocd,oo,vacant_clean,vacant_dirty,occupied_clean,occupied_dirty,out_of_order',
             'attendant_name' => 'nullable|string|max:120',
             'task_type'      => 'nullable|string|max:100',
             'amenities_used' => 'nullable|string|max:500',
@@ -257,7 +257,7 @@ class HousekeepingController extends Controller
             'room_id'        => 'required|exists:rooms,id',
             'attendant_name' => 'required|string|max:120',
             'task_type'      => 'required|string|max:40',
-            'status_after'   => 'required|in:vacant_clean,vacant_dirty,occupied_clean,occupied_dirty,out_of_order',
+            'status_after'   => 'required|in:vci,vdi,vcn,vdn,occ,ocd,oo,vacant_clean,vacant_dirty,occupied_clean,occupied_dirty,out_of_order',
             'amenities_used' => 'nullable|string|max:500',
             'notes'          => 'nullable|string|max:500',
         ]);

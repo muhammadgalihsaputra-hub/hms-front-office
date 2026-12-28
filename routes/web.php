@@ -11,6 +11,7 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', fn() => view('dashboard'))->name('dashboard');
     Route::get('/', [FrontOfficeController::class, 'index'])->name('fo.index');
 
     // Dedicated Web Page: Pembayaran & Multiple Settlement
