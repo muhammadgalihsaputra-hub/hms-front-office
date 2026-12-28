@@ -27,7 +27,7 @@
             @endif
 
             <div><label class="block text-xs font-bold text-slate-700 mb-1">Email Akun</label>
-                <input type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="Masukkan email akun" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none">
+                <input type="text" name="email" value="{{ old('email') }}" required autofocus placeholder="Masukkan email akun" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none">
             </div>
 
             <div><label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
@@ -62,6 +62,25 @@
                 </div>
             </div>
 
+                        <div class="mb-4">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">Pilih Modul Praktikum</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="app_module" value="fo" class="peer sr-only" checked>
+                        <div class="p-3 rounded-xl border-2 border-slate-200 bg-slate-50/70 peer-checked:border-emerald-700 peer-checked:bg-emerald-50 transition">
+                            <div class="text-xs font-extrabold text-slate-900">Front Office (FO)</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5 leading-snug">Reservasi, Check-In/Out &amp; Folio</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="app_module" value="hk" class="peer sr-only">
+                        <div class="p-3 rounded-xl border-2 border-slate-200 bg-slate-50/70 peer-checked:border-emerald-700 peer-checked:bg-emerald-50 transition">
+                            <div class="text-xs font-extrabold text-slate-900">Housekeeping (HK)</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5 leading-snug">Status Kamar, Amenities &amp; Linen</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
             <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">Masuk ke Sistem PMS
             </button>
 

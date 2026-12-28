@@ -52,6 +52,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/users', [AuthController::class, 'storeUser'])->name('fo.users.store');
     Route::put('/users/{user}', [AuthController::class, 'updateUser'])->name('fo.users.update');
     Route::delete('/users/{user}', [AuthController::class, 'destroyUser'])->name('fo.users.destroy');
+    Route::post('/users/bulk-import', [AuthController::class, 'bulkImportStudents'])->name('fo.users.bulk-import');
+    Route::post('/profile/password', [AuthController::class, 'changePassword'])->name('profile.password');
 });
 // MODUL HOUSEKEEPING (HK) - TERISOLASI
 Route::prefix("hk")->name("hk.")->middleware("auth")->group(function () {
