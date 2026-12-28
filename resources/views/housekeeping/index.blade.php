@@ -287,23 +287,32 @@
         }
     }
 </style>
+
 <style id="pms-sticky-sidebar">
-    /* Desktop: Sidebar diam paten (sticky), konten kanan yang scroll */
+    /* Desktop: Sidebar FIXED penuh 100vh dari atas sampai bawah, diam 100% */
     @media (min-width: 1024px) {
         aside,
         #sidebar,
         .sidebar {
-            position: sticky !important;
+            position: fixed !important;
             top: 0 !important;
+            left: 0 !important;
+            bottom: 0 !important;
+            width: 260px !important;
             height: 100vh !important;
             max-height: 100vh !important;
             overflow-y: auto !important;
-            align-self: flex-start !important;
-            flex-shrink: 0 !important;
+            z-index: 40 !important;
+            margin: 0 !important;
         }
-        /* Pastikan parent layout flex tidak memotong sticky */
-        html, body {
-            overflow-x: clip !important;
+        /* Geser konten kanan agar tidak tertutup sidebar */
+        main,
+        .main-content,
+        #main-content,
+        header {
+            margin-left: 260px !important;
+            width: calc(100% - 260px) !important;
+            max-width: calc(100% - 260px) !important;
         }
     }
 </style>
