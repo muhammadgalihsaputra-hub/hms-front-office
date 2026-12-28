@@ -441,8 +441,7 @@ setInterval(() => {
                     <div class="sidebar-group-items mt-1.5 space-y-1 hidden"><a href="{{ route('fo.payments.index') }}" title="FO Cashier & DSR" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">FO Cashier & DSR</span>
                         </a>
                         @if(in_array(auth()->user()->role, ['admin', 'master']))
-                            <a href="{{ route('fo.charge-indicators.index') }}" title="Indikator Charge" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Indikator Charge</span>
-                            </a>
+                            
                         @endif
                         <button type="button" onclick="switchTab('reports')" data-tab="reports" title="Cash Report & CRM" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Cash Report & CRM</span></button>
                     </div>
@@ -471,7 +470,7 @@ setInterval(() => {
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1 hidden"><button type="button" onclick="switchTab('master-data')" data-tab="master-data" title="Master Kamar & Vacation" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Master Kamar & Vacation</span></button>
+                    <div class="sidebar-group-items mt-1.5 space-y-1 hidden">
                         @if(auth()->user()->isMaster())
                             <a href="{{ route('fo.users.index') }}" title="Database User (Master)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Database User (Master)</span>
                             </a>
@@ -635,8 +634,7 @@ setInterval(() => {
 
                 
                 @if(in_array(auth()->user()->role, ['admin', 'master']))
-                    <a href="{{ route('fo.charge-indicators.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label whitespace-nowrap">Indikator Charge</span>
-                    </a>
+                    
                 @endif
 
                 <button onclick="switchTab('reports')" class="text-xs font-bold text-emerald-800 hover:underline">Lihat Laporan Lengkap →</button>
@@ -1286,7 +1284,7 @@ setInterval(() => {
                                     </div>
 
                                     <div class="ci-inline-box hidden"><select onchange="applyInlineChargeIndicator(this)" class="w-full border border-amber-300 bg-amber-50 rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-950 mb-1.5">
-                                            <option value="">-- Pilih Indikator Charge atau ketik manual --</option>
+                                            <option value="">-- Ketik manual nama & nominal charge --</option>
                                             @foreach($chargeIndicators as $ci)
                                                 <option value="{{ $ci->default_amount }}" data-name="{{ $ci->name }} ({{ $ci->category }})">
                                                     [{{ $ci->category }}] {{ $ci->name }} — Rp {{ number_format($ci->default_amount, 0, ',', '.') }}
@@ -1620,73 +1618,7 @@ setInterval(() => {
                     </div>
                 </div>
 
-                {{-- C. CRUD MASTER INDIKATOR CHARGE TAMU --}}
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div><h2 class="text-base font-extrabold text-slate-900">Master Indikator Charge Tamu</h2>
-                        <p class="text-xs text-slate-500">Atur daftar jenis denda atau tambahan biaya layanan yang dapat dikenakan ke tagihan tamu</p>
-                    </div>
-                    <form action="{{ route('fo.charge-indicators.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
-                        @csrf
-                        <input type="text" name="name" required placeholder="Nama indikator charge" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-                        <select name="category" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
-                            <option value="Fasilitas">Kategori: Fasilitas / Extra</option>
-                            <option value="F&B / Minibar">Kategori: F&B / Minibar</option>
-                            <option value="Laundry">Kategori: Laundry</option>
-                            <option value="Denda / Kerusakan">Kategori: Denda / Kerusakan</option>
-                            <option value="Late Check-Out">Kategori: Late Check-Out</option>
-                        </select>
-                        <input type="number" name="default_amount" required min="0" placeholder="Tarif default (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
-                        <input type="text" name="description" placeholder="Keterangan ketentuan charge" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <button type="submit" class="py-2 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs">+ Tambah Indikator</button>
-                    </form>
-
-                    <div class="overflow-x-auto"><table class="w-full text-left text-xs">
-                            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
-                                <tr>
-                                    <th class="p-2.5">Nama Indikator Charge</th>
-                                    <th class="p-2.5">Kategori</th>
-                                    <th class="p-2.5">Tarif Default (Rp)</th>
-                                    <th class="p-2.5">Keterangan</th>
-                                    <th class="p-2.5 text-right">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                @forelse($chargeIndicators as $ci)
-                                    <tr>
-                                        <form action="{{ route('fo.charge-indicators.update', $ci, false) }}" method="POST">
-                                            @csrf @method('PUT')
-                                            <td class="p-2"><input type="text" name="name" value="{{ $ci->name }}" required class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold w-full"></td>
-                                            <td class="p-2"><input type="text" name="category" value="{{ $ci->category }}" required class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold w-32"></td>
-                                            <td class="p-2"><input type="number" name="default_amount" value="{{ (int) $ci->default_amount }}" required class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-extrabold w-32"></td>
-                                            <td class="p-2"><input type="text" name="description" value="{{ $ci->description }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs w-full"></td>
-                                            <td class="p-2 text-right whitespace-nowrap space-x-1">
-                                                <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
-                                        </form>
-                                        <form action="{{ route('fo.charge-indicators.destroy', $ci, false) }}" method="POST" class="inline" data-no-ajax="true">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
-                                        </form>
-                                            </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="5" class="p-5 text-center text-slate-400">Belum ada data indikator charge. Tambahkan indikator di atas.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                @if(auth()->user()->isMaster())
-                    <div class="bg-amber-50 p-5 rounded-2xl border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><div class="text-sm font-extrabold text-amber-950">Akses Khusus Petinggi & Dosen (Master)</div>
-                            <div class="text-xs text-amber-800">Kelola seluruh database akun pengguna, role akses, dan reset password melalui halaman khusus Database User.</div>
-                        </div>
-                        <a href="{{ route('fo.users.index') }}" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-xs text-center shrink-0">Buka Halaman Database User →
-                        </a>
-                    </div>
-                @endif
-            
-                {{-- D. MODE PRAKTIKUM MAHASISWA: BERSIHKAN / HAPUS DATA DUMMY LATIHAN --}}
+                {{-- C. CRUD Master Indikator Charge dinonaktifkan (input manual oleh FO) --}}\n{{-- D. MODE PRAKTIKUM MAHASISWA: BERSIHKAN / HAPUS DATA DUMMY LATIHAN --}}
                 <div class="bg-gradient-to-br from-rose-50 via-white to-amber-50 p-5 rounded-2xl border-2 border-rose-200 shadow-xs space-y-4"><div class="flex flex-wrap items-start justify-between gap-3"><div class="space-y-1"><div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold uppercase tracking-wider">Lab Praktikum & Simulasi Mahasiswa
                             </div>
                             <h2 class="text-base font-extrabold text-slate-900">Reset / Hapus Seluruh Data Dummy Praktikum</h2>
