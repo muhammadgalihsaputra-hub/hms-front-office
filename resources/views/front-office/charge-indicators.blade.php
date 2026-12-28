@@ -121,9 +121,6 @@ function smoothGoBack(fallbackUrl) {
                         </svg>
                     </button>
                     <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><a href="{{ route('hk.index') }}#room-status" title="Room Status Board" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Room Status Board</span></a>
-                        <a href="{{ route('hk.index') }}#amenities" title="Amenities & Supplies" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Amenities & Supplies</span></a>
-                        <a href="{{ route('hk.index') }}#linen" title="Linen Circulation" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Linen Circulation</span></a>
-                        <a href="{{ route('hk.index') }}#tasks-reports" title="Log Tugas & Laporan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Log Tugas & Laporan</span></a>
                     </div>
                 </div>
 
