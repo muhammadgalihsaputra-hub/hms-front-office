@@ -137,10 +137,10 @@ function smoothGoBack(fallbackUrl) {
                         </svg>
                     </button>
                     <div class="sidebar-group-items mt-1.5 space-y-1">
-                        @if(auth()->user()->isMaster())
-                            <a href="{{ route('fo.users.index') }}" title="Database User (Master)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Database User (Master)</span>
+                        @if(in_array(auth()->user()->role, ['admin', 'master']))
+<a href="{{ route('fo.users.index') }}" title="Kelola Akun & Import Excel" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Kelola Akun & Import Excel</span>
                             </a>
-                        @endif
+@endif
                     </div>
                 </div>
                 @endif
