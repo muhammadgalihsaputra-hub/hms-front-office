@@ -551,12 +551,16 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><a href="{{ route('fo.payments.index') }}" title="FO Cashier & DSR" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">FO Cashier & DSR</span>
+                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}">@if(in_array(auth()->user()->role, ['admin', 'master']))
+                        <a href="{{ route('fo.payments.index') }}" title="FO Cashier & DSR" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">FO Cashier & DSR</span>
                         </a>
+                        @endif
                         @if(in_array(auth()->user()->role, ['admin', 'master']))
                             
                         @endif
+                        @if(in_array(auth()->user()->role, ['admin', 'master']))
                         <a href="{{ route('fo.dsr.index') }}" title="Daily Sales Report (DSR)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Daily Sales Report (DSR)</span></a>
+                        @endif
                         <a href="{{ route('fo.index') }}#reports" title="Cash Report & CRM" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Cash Report & CRM</span></a>
                     </div>
                 </div>
@@ -568,7 +572,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1"><a href="{{ route('dashboard') }}" title="Kembali ke Dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-bold transition text-left text-amber-200 bg-emerald-950/50 border border-emerald-700/70 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">← Kembali ke Dashboard</span></a><a href="{{ route('fo.index') }}" title="Kembali ke Front Office" class="nav-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-bold transition text-left text-emerald-100 bg-emerald-950/40 border border-emerald-800/70 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">← Front Office</span></a><button type="button" onclick="switchHkTab('room-status')" data-hktab="room-status" title="Room Status Board" class="hk-nav-btn nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Room Status Board</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $stats['vacant_dirty'] + $stats['occupied_dirty'] }} Dirty</span></button>
+                    <div class="sidebar-group-items mt-1.5 space-y-1"><a href="{{ route('dashboard') }}" title="Kembali ke Dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-bold transition text-left text-amber-200 bg-emerald-950/50 border border-emerald-700/70 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">← Kembali ke Dashboard</span></a>@if(in_array(auth()->user()->role, ['admin', 'master']))
+                        <a href="{{ route('fo.index') }}" title="Kembali ke Front Office" class="nav-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-bold transition text-left text-emerald-100 bg-emerald-950/40 border border-emerald-800/70 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">← Front Office</span></a>
+                        @endif<button type="button" onclick="switchHkTab('room-status')" data-hktab="room-status" title="Room Status Board" class="hk-nav-btn nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Room Status Board</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $stats['vacant_dirty'] + $stats['occupied_dirty'] }} Dirty</span></button>
                     </div>
                 </div>
 
