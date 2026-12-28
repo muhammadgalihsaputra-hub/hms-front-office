@@ -679,7 +679,7 @@ setInterval(() => {
                             </form>
 
                             {{-- KARTU RINGKASAN REKAPITULASI --}}
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"><div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold uppercase text-emerald-700">Hadir Mengajar</div>
+                            <div class="grid grid-cols-3 gap-2.5.5"><div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold uppercase text-emerald-700">Hadir Mengajar</div>
                                     <div class="text-lg font-black text-emerald-950">{{ $attendanceRecap['mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
                                     <div class="text-[10px] font-semibold text-emerald-800">{{ $recapHours }}j {{ $recapMins }}m total</div>
                                 </div>
@@ -897,7 +897,7 @@ setInterval(() => {
 
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Sumber Reservasi (Booking Source)</label>
                                     <input type="hidden" name="booking_source" id="res-source-input" value="walk_in">
-                                    <div class="grid grid-cols-4 gap-2">@foreach(['walk_in' => 'Walk-In', 'individual' => 'Direct / Telp', 'ota' => 'OTA / Traveloka', 'group' => 'Corporate / Group'] as $srcKey => $srcLabel)
+                                    <div class="grid grid-cols-3 gap-2.5">@foreach(['walk_in' => 'Walk-In', 'individual' => 'Direct', 'ota' => 'OTA', 'group' => 'Corporate / Group'] as $srcKey => $srcLabel)
                                             <button type="button" onclick="pickBookingSource(this, '{{ $srcKey }}')" class="src-card py-2 px-2 rounded-xl text-[11px] font-bold border {{ $srcKey === 'walk_in' ? 'border-2 border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-white text-slate-600' }}">{{ $srcLabel }}
                                             </button>
                                         @endforeach
@@ -938,7 +938,22 @@ setInterval(() => {
 
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Paket Tarif (Rate Plan)</label>
                                     <input type="hidden" name="rate_plan" id="res-plan-input" value="RO" data-supp="0">
-                                    <div class="grid grid-cols-2 gap-2.5">@foreach(\App\Models\Reservation::RATE_PLANS as $code => $plan)
+                                    {{-- INPUT MANUAL GUEST SEGMENT & HARGA KAMAR (RTS INDIKATOR) --}}
+<div id="pms-manual-rate-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 mt-3">
+    <div>
+        <label class="block text-xs font-extrabold text-slate-700 mb-1">Guest Segment (Manual)</label>
+        <input type="text" name="guest_segment" placeholder="Contoh: FIT, GIT, Corporate, Gov..."
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+    </div>
+    <div>
+        <label class="block text-xs font-extrabold text-slate-700 mb-1">Harga Kamar / Malam (Manual)</label>
+        <input type="number" id="custom-room-rate" name="custom_room_rate" min="0" step="1000"
+            placeholder="Kosongkan jika ikut RTS" oninput="if(typeof updateRatePreview==='function') updateRatePreview();"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <div id="rts-indicator-text" class="text-[10px] text-slate-500 mt-1">Indikator RTS mengikuti kamar yang dipilih.</div>
+    </div>
+</div>
+<div class="grid grid-cols-2 gap-2.5 mt-3">@foreach(\App\Models\Reservation::RATE_PLANS as $code => $plan)
                                             <button type="button" onclick="pickPlanCard(this, '{{ $code }}', '{{ $plan['supplement'] }}')" class="plan-pick-card p-2 rounded-xl text-left border transition {{ $code === 'RO' ? 'border-2 border-emerald-600 bg-emerald-50 text-emerald-950' : 'border-slate-200 bg-white text-slate-700' }}"><div class="text-xs font-extrabold">{{ $code }}</div>
                                                 <div class="text-[10px] leading-tight opacity-80">{{ $plan['name'] }}</div>
                                                 <div class="text-[10px] font-bold text-amber-700 mt-0.5">+Rp {{ number_format($plan['supplement'], 0, ',', '.') }}</div>
@@ -1191,7 +1206,7 @@ setInterval(() => {
                         </div>
                     </div>
 
-                    <form action="{{ route('fo.room-types.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                    <form action="{{ route('fo.room-types.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5.5">
                         @csrf
                         <input type="text" id="rt-name-inp" name="name" required placeholder="Nama tipe kamar (custom / preset)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
                         <input type="number" id="rt-rate-inp" name="base_rate" required min="0" placeholder="Tarif Dasar / Malam (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
@@ -2638,6 +2653,52 @@ setInterval(function() {
         initExplicitFlashOnly();
     }
 })();
+</script>
+{{-- MODAL_RESERVASI_ROOM_RACK --}}
+<div id="pms-rack-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+                <h3 class="font-extrabold text-slate-900 text-base">Input Reservasi Cepat — Kamar <span id="rack-modal-room-num" class="text-emerald-800">-</span></h3>
+                <p id="rack-modal-rts" class="text-xs text-slate-500">Indikator RTS: -</p>
+            </div>
+            <button type="button" onclick="closeRackModal()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">Tutup</button>
+        </div>
+        <div class="space-y-3 text-xs">
+            <p class="text-slate-600 leading-relaxed">Kamar ini siap jual. Lanjutkan ke form <strong>Reservasi &amp; Check-In</strong> dengan kamar ini otomatis terpilih?</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeRackModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold">Batal</button>
+                <button type="button" onclick="goToReservationFromRack()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold">Pilih Kamar &amp; Input Reservasi</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    let _selectedRackRoomId = null;
+    function openRackModal(roomId, roomNum, rtsPrice) {
+        _selectedRackRoomId = roomId;
+        document.getElementById('rack-modal-room-num').textContent = roomNum;
+        document.getElementById('rack-modal-rts').textContent = 'Indikator RTS: Rp ' + Number(rtsPrice || 0).toLocaleString('id-ID') + ' / malam';
+        const m = document.getElementById('pms-rack-modal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeRackModal() {
+        const m = document.getElementById('pms-rack-modal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function goToReservationFromRack() {
+        closeRackModal();
+        if (typeof switchTab === 'function') switchTab('reservation');
+        if (_selectedRackRoomId) {
+            const radio = document.querySelector('#tab-reservation input[name="room_id"][value="' + _selectedRackRoomId + '"]');
+            if (radio) {
+                radio.checked = true;
+                radio.dispatchEvent(new Event('change', { bubbles: true }));
+                const customRate = document.getElementById('custom-room-rate');
+                if (customRate) customRate.focus();
+            }
+        }
+    }
 </script>
 </body>
 </html>
