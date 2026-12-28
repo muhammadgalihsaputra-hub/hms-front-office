@@ -335,6 +335,11 @@ setInterval(() => {
         }
     }
 </style>
+<script>
+@if(!auth()->user()->isMaster())
+if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || window.location.hash === '#master-data') { window.location.replace('/'); }
+@endif
+</script>
 </head>
 <body class="bg-stone-100 text-slate-800 antialiased">
 <!-- PMS Global Loading Screen -->
