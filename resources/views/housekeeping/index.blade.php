@@ -158,6 +158,14 @@
         display: inline-block;
     }
 </style>
+<style id="pms-hk-hu-style">
+    [data-room-status="hu"] {
+        background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%) !important;
+        border-color: #99f6e4 !important;
+        border-left-color: #0d9488 !important;
+        color: #134e4a !important;
+    }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 <!-- PMS Global Loading Screen -->
@@ -521,6 +529,7 @@
 <button type="button" onclick="filterRooms('occ', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span> OCC</button>
 <button type="button" onclick="filterRooms('ocd', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> OCD</button>
 <button type="button" onclick="filterRooms('oo', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> OO</button>
+<button type="button" onclick="filterRooms('hu', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-100 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span> HU</button>
                         <button type="button" onclick="filterRooms('out_of_order', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">OOO</button>
                     </div>
                 </div>
@@ -534,17 +543,18 @@
                                 $badgeMap = [
                                     'vci'            => ['VCI • Vacant Clean', 'bg-slate-100 text-slate-800 border-slate-300', 'border-slate-300 bg-white'],
 'vacant_clean'   => ['VCI • Vacant Clean', 'bg-slate-100 text-slate-800 border-slate-300', 'border-slate-300 bg-white'],
-'vdi'            => ['VDI • Dirty Inspected', 'bg-emerald-100 text-emerald-800 border-emerald-300', 'border-emerald-300 bg-emerald-50'],
-'vcn'            => ['VCN • Clean Not Inspected', 'bg-sky-100 text-sky-800 border-sky-300', 'border-sky-300 bg-sky-50'],
-'vdn'            => ['VDN • Dirty Not Inspected', 'bg-amber-100 text-amber-800 border-amber-300', 'border-amber-300 bg-amber-50'],
-'vacant_dirty'   => ['VDN • Dirty Not Inspected', 'bg-amber-100 text-amber-800 border-amber-300', 'border-amber-300 bg-amber-50'],
+'vcn'            => ['VCN • Vacant Clean non-inspected', 'bg-sky-100 text-sky-800 border-sky-300', 'border-sky-300 bg-sky-50'],
+'vdi'            => ['VDI • Vacant Dirty Inspected', 'bg-emerald-100 text-emerald-800 border-emerald-300', 'border-emerald-300 bg-emerald-50'],
+'vdn'            => ['VDN • Vacant Dirty non-inspected', 'bg-amber-100 text-amber-800 border-amber-300', 'border-amber-300 bg-amber-50'],
+'vacant_dirty'   => ['VDN • Vacant Dirty non-inspected', 'bg-amber-100 text-amber-800 border-amber-300', 'border-amber-300 bg-amber-50'],
 'occ'            => ['OCC • Occupied Clean', 'bg-slate-200 text-slate-800 border-slate-400', 'border-slate-400 bg-slate-100'],
 'occupied'       => ['OCC • Occupied Clean', 'bg-slate-200 text-slate-800 border-slate-400', 'border-slate-400 bg-slate-100'],
 'occupied_clean' => ['OCC • Occupied Clean', 'bg-slate-200 text-slate-800 border-slate-400', 'border-slate-400 bg-slate-100'],
 'ocd'            => ['OCD • Occupied Dirty', 'bg-purple-100 text-purple-800 border-purple-300', 'border-purple-300 bg-purple-50'],
 'occupied_dirty' => ['OCD • Occupied Dirty', 'bg-purple-100 text-purple-800 border-purple-300', 'border-purple-300 bg-purple-50'],
-'oo'             => ['OO • Out of Order', 'bg-rose-100 text-rose-800 border-rose-300', 'border-rose-300 bg-rose-50'],
-'out_of_order'   => ['OO • Out of Order', 'bg-rose-100 text-rose-800 border-rose-300', 'border-rose-300 bg-rose-50'],
+'oo'             => ['OO • Out of order', 'bg-rose-100 text-rose-800 border-rose-300', 'border-rose-300 bg-rose-50'],
+'out_of_order'   => ['OO • Out of order', 'bg-rose-100 text-rose-800 border-rose-300', 'border-rose-300 bg-rose-50'],
+'hu'             => ['HU • House use', 'bg-teal-100 text-teal-800 border-teal-300', 'border-teal-300 bg-teal-50'],
                                     'vacant_dirty'   => ['VD • Vacant Dirty', 'bg-amber-100 text-amber-800 border-amber-300', 'border-amber-300 bg-amber-50/50'],
                                     'occupied_clean' => ['OC • Occupied Clean', 'bg-sky-100 text-sky-800 border-sky-300', 'border-sky-200 bg-sky-50/40'],
                                     'occupied_dirty' => ['OD • Occupied Dirty', 'bg-orange-100 text-orange-800 border-orange-300', 'border-orange-300 bg-orange-50/50'],
@@ -575,13 +585,14 @@
 
                                         <select onchange="if(this.value){ quickRoomStatus({{ $room->id }}, this.value, 'status_update'); this.value=''; }" class="col-span-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700">
                                             <option value="">Ubah Status Manual...</option>
-<option value="vci">VCI — Vacant Clean Inspected (Putih)</option>
+<option value="vci">VCI — Vacant Clean (Putih)</option>
 <option value="vdi">VDI — Vacant Dirty Inspected (Hijau)</option>
-<option value="vcn">VCN — Vacant Clean Not Inspected (Biru)</option>
-<option value="vdn">VDN — Vacant Dirty Not Inspected (Kuning)</option>
+<option value="vcn">VCN — Vacant Clean non-inspected (Biru)</option>
+<option value="vdn">VDN — Vacant Dirty non-inspected (Kuning)</option>
 <option value="occ">OCC — Occupied Clean</option>
 <option value="ocd">OCD — Occupied Dirty (Ungu)</option>
-<option value="oo">OO — Out of Order (Merah)</option>
+<option value="oo">OO — Out of order (Merah)</option>
+<option value="hu">HU — House use (Teal)</option>
 </select>
                                     </div>
                                 </div>

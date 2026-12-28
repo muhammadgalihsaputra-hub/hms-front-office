@@ -414,7 +414,7 @@ class FrontOfficeController extends Controller
         }
 
         $validated = $request->validate([
-            'status' => 'required|in:vci,vdi,vcn,vdn,occ,ocd,oo,vacant_clean,vacant_dirty,occupied_dirty,out_of_order',
+            'status' => 'required|in:vci,vcn,vdi,vdn,occ,ocd,oo,hu,vacant_clean,vacant_dirty,occupied_dirty,out_of_order',
         ]);
 
         $room->update(['status' => $validated['status']]);
@@ -619,7 +619,7 @@ class FrontOfficeController extends Controller
             'room_number' => 'required|string|max:20|unique:rooms,room_number',
             'floor' => 'required|integer|min:1|max:99',
             'room_type_id' => 'required|exists:room_types,id',
-            'status' => 'required|in:vci,vdi,vcn,vdn,occ,ocd,oo,vacant_clean,vacant_dirty,occupied_dirty,out_of_order',
+            'status' => 'required|in:vci,vcn,vdi,vdn,occ,ocd,oo,hu,vacant_clean,vacant_dirty,occupied_dirty,out_of_order',
         ]);
 
         Room::create($validated);
@@ -635,7 +635,7 @@ class FrontOfficeController extends Controller
             'room_number' => 'required|string|max:20|unique:rooms,room_number,' . $room->id,
             'floor' => 'required|integer|min:1|max:99',
             'room_type_id' => 'required|exists:room_types,id',
-            'status' => 'required|in:vci,vdi,vcn,vdn,occ,ocd,oo,vacant_clean,vacant_dirty,occupied_dirty,out_of_order,occupied',
+            'status' => 'required|in:vci,vcn,vdi,vdn,occ,ocd,oo,hu,vacant_clean,vacant_dirty,occupied_dirty,out_of_order,occupied',
         ]);
 
         $room->update($validated);
