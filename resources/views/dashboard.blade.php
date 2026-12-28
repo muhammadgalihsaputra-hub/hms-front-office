@@ -2,11 +2,132 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>Pilih Divisi — PMS Pembelajaran Room Division Prodi Perhotelan</title>
     <link rel="icon" type="image/png" href="/images/logo-hms.png">
     <link rel="apple-touch-icon" href="/images/logo-hms.png">
     <script src="https://cdn.tailwindcss.com"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style id="pms-responsive-modern">
+    /* 1. Anti geser kanan-kiri & tinggi layar penuh yang paten */
+    html, body {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        min-height: 100vh !important;
+        -webkit-font-smoothing: antialiased;
+        background-attachment: fixed;
+    }
+
+    /* 2. Area konten utama selalu mengisi penuh tanpa ruang kosong aneh */
+    main, .main-content, #main-content {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 3. Grid kartu kamar responsif & rapi untuk 30 kamar (HP -> Tablet -> Desktop) */
+    .room-grid,
+    [class*="grid-cols-"]:has(.room-card),
+    [class*="grid-cols-"]:has([data-room-status]) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.75rem !important;
+        width: 100% !important;
+    }
+    @media (min-width: 640px) {
+        .room-grid,
+        [class*="grid-cols-"]:has(.room-card),
+        [class*="grid-cols-"]:has([data-room-status]) {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 0.875rem !important;
+        }
+    }
+    @media (min-width: 1024px) {
+        .room-grid,
+        [class*="grid-cols-"]:has(.room-card),
+        [class*="grid-cols-"]:has([data-room-status]) {
+            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            gap: 1rem !important;
+        }
+    }
+    @media (min-width: 1440px) {
+        .room-grid,
+        [class*="grid-cols-"]:has(.room-card),
+        [class*="grid-cols-"]:has([data-room-status]) {
+            grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        }
+    }
+
+    /* 4. Kartu kamar proporsional, modern & tinggi seragam (tidak timpang) */
+    .room-card, [data-room-status] {
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        border-radius: 1rem !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .room-card:hover, [data-room-status]:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09) !important;
+    }
+
+    /* 5. Baris filter status HK: scroll horizontal mulus di HP, rapi di Desktop */
+    div:has(> .room-filter-btn) {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 0.5rem !important;
+        padding-bottom: 0.35rem !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    div:has(> .room-filter-btn)::-webkit-scrollbar {
+        display: none;
+    }
+    .room-filter-btn {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+    }
+    @media (min-width: 1024px) {
+        div:has(> .room-filter-btn) {
+            flex-wrap: wrap !important;
+            overflow-x: visible !important;
+        }
+    }
+
+    /* 6. Tabel responsif di HP (tidak merusak layout halaman) */
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 768px) {
+        table {
+            display: table;
+        }
+    }
+
+    /* 7. Rapikan padding & ukuran tombol di layar HP */
+    @media (max-width: 640px) {
+        header {
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+        }
+        main {
+            padding: 0.875rem !important;
+        }
+        .room-card, [data-room-status] {
+            padding: 0.75rem !important;
+        }
+        .room-card select, [data-room-status] select {
+            font-size: 12px !important;
+            padding: 0.4rem 0.5rem !important;
+        }
+    }
+</style>
 </head>
 <body class="min-h-screen bg-[#070b14] text-white flex flex-col font-sans antialiased">
 <!-- PMS Global Loading Screen -->
