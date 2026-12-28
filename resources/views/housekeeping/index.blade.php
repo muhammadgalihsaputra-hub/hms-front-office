@@ -565,7 +565,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1"><button type="button" onclick="switchHkTab('room-status')" data-hktab="room-status" title="Room Status Board" class="hk-nav-btn nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Room Status Board</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $stats['vacant_dirty'] + $stats['occupied_dirty'] }} Dirty</span></button>
+                    <div class="sidebar-group-items mt-1.5 space-y-1"><a href="{{ route('dashboard') }}" title="Kembali ke Dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-bold transition text-left text-amber-200 bg-emerald-950/50 border border-emerald-700/70 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">← Kembali ke Dashboard</span></a><a href="{{ route('fo.index') }}" title="Kembali ke Front Office" class="nav-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-bold transition text-left text-emerald-100 bg-emerald-950/40 border border-emerald-800/70 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">← Front Office</span></a><button type="button" onclick="switchHkTab('room-status')" data-hktab="room-status" title="Room Status Board" class="hk-nav-btn nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Room Status Board</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $stats['vacant_dirty'] + $stats['occupied_dirty'] }} Dirty</span></button>
                     </div>
                 </div>
 
@@ -590,7 +590,7 @@
         </div>
 
         <div class="p-3.5 border-t border-emerald-800 space-y-2.5"><div class="sidebar-info-box bg-emerald-950/60 rounded-xl p-3 text-xs"><div class="font-bold text-white truncate">{{ auth()->user()->name }}</div>
-                <div class="text-[11px] text-amber-300 font-semibold">Housekeeping</div>
+                <div class="text-[11px] text-amber-300 font-semibold">{{ auth()->user()->roleLabel() }}</div>
             </div>
 
             <form action="{{ route('logout', [], false) }}" method="POST" data-no-ajax="true">
@@ -626,7 +626,7 @@
                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-900 text-amber-300 border border-slate-700" title="Data utama terlindungi dari penghapusan dummy">Mode Profesional
                     </span>
                 @endif
-            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">{{ auth()->user()->name }} (HK)
+            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">{{ auth()->user()->name }} ({{ auth()->user()->roleLabel() }})
                 </span>
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">{{ now()->format('d M Y') }}
                 </span>
@@ -729,7 +729,7 @@
                                         @endif
 
                                         <select onchange="if(this.value){ quickRoomStatus({{ $room->id }}, this.value, 'status_update'); this.value=''; }" class="col-span-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-                                            <option value="">Ubah Status Manual...</option>
+                                            <option value="">Ubah Status...</option>
 <option value="vci">VCI — Vacant Clean (Putih)</option>
 <option value="vdi">VDI — Vacant Dirty Inspected (Hijau)</option>
 <option value="vcn">VCN — Vacant Clean non-inspected (Biru)</option>
