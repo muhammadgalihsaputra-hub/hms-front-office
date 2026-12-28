@@ -70,7 +70,7 @@ class User extends Authenticatable
     {
         return match ($this->role) {
             'master' => 'Master (Developer)',
-            'admin' => 'Dosen',
+            'admin' => 'Dosen & Staff',
             default => 'Mahasiswa',
         };
     }

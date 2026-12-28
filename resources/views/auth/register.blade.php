@@ -75,7 +75,7 @@
                 </div>
             </div>
 
-            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"><strong>Peran Akun:</strong> Dosen (Pengamat &amp; Pembimbing). Akun Mahasiswa dibuat melalui import NIM oleh Dosen.</div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"><strong>Peran Akun:</strong> Dosen &amp; Staff. Akun Mahasiswa dibuat melalui import NIM oleh Dosen &amp; Staff.</div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Password (min. 6)</label>
                     <div class="relative"><input id="reg-password" type="password" name="password" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none pr-10">

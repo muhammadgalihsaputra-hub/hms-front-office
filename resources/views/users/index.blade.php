@@ -224,6 +224,44 @@ function smoothGoBack(fallbackUrl) {
             </form>
         </div>
 
+        <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-200 shadow-xs space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-sm font-extrabold text-emerald-950">Import Massal Akun Mahasiswa (Excel / CSV)</h2>
+                    <p class="text-xs text-emerald-800">Upload file <strong>.csv / .txt</strong> dari Excel (Save As CSV) atau copy-paste langsung kolom <strong>NIM</strong> dan <strong>Nama Mahasiswa</strong>. Password default = NIM.</p>
+                </div>
+                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-xs font-extrabold hover:bg-emerald-100 transition cursor-pointer shrink-0">
+                    <span>Pilih File CSV/Excel</span>
+                    <input type="file" accept=".csv,.txt,.tsv" class="hidden" onchange="loadStudentImportFile(this)">
+                </label>
+            </div>
+            <form action="{{ route('fo.users.bulk-import', [], false) }}" method="POST" class="space-y-2.5" data-no-ajax="true">
+                @csrf
+                <textarea id="students-bulk-textarea" name="students_data" rows="4" required
+                    placeholder="Contoh (1 mahasiswa per baris, pisahkan dengan koma atau tab dari Excel):&#10;2024001, Budi Santoso&#10;2024002	Siti Aminah"
+                    class="w-full border border-emerald-300 bg-white rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="import-file-status" class="text-[11px] font-semibold text-emerald-800"></span>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-xs transition">
+                        Import Data Mahasiswa
+                    </button>
+                </div>
+            </form>
+        </div>
+        <script>
+        function loadStudentImportFile(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const ta = document.getElementById('students-bulk-textarea');
+                const st = document.getElementById('import-file-status');
+                if (ta) ta.value = (e.target.result || '').trim();
+                if (st) st.textContent = 'File dimuat: ' + file.name + ' — silakan cek lalu klik Import Data Mahasiswa.';
+            };
+            reader.readAsText(file);
+        }
+        </script>
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"><h2 class="text-sm font-extrabold text-slate-900">🗂️ Daftar Seluruh Akun Terdaftar</h2>
                 <form method="GET" action="{{ route('fo.users.index', [], false) }}" class="flex flex-wrap items-center gap-2">
                     <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama, email, NIDN/NIM..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs w-48">

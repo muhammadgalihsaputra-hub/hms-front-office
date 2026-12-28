@@ -172,7 +172,7 @@ setInterval(() => {
     }
 </style>
 <style id="pms-fo-isolation">
-    #app-sidebar [data-group="modul-hk"] { display: none !important; }
+    @if(!in_array(auth()->user()->role, ['admin', 'master'], true)) #app-sidebar [data-group="modul-hk"] { display: none !important; } @endif
 </style>
 <style id="pms-fo-clean-v2">
     /* Sembunyikan opsi Corporate/Group di Booking Source */
