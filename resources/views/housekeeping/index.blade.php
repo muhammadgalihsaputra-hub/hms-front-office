@@ -395,7 +395,7 @@
         </div>
 
         <div class="p-3.5 border-t border-emerald-800 space-y-2.5"><div class="sidebar-info-box bg-emerald-950/60 rounded-xl p-3 text-xs"><div class="font-bold text-white truncate">{{ auth()->user()->name }}</div>
-                <div class="text-[11px] text-amber-300 font-semibold">{{ auth()->user()->roleLabel() }}</div>
+                <div class="text-[11px] text-amber-300 font-semibold">Housekeeping</div>
             </div>
 
             <form action="{{ route('logout', [], false) }}" method="POST" data-no-ajax="true">
@@ -412,7 +412,7 @@
         <header class="bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20">
             <div class="flex items-center gap-3"><button onclick="window.handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition">☰</button>
                 <div><h1 id="hkPageTitle" class="text-base md:text-lg font-extrabold text-slate-900">Room Status Board</h1>
-                    <p class="text-[11px] text-slate-500 hidden sm:block">Operasional & Inventaris Housekeeping • Manajemen Status & Operasional Kamar</p>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Housekeeping Room Status Board — PMS</p>
                 </div>
             </div>
             <div class="flex items-center gap-2.5">@if($lowStocks->count() > 0)
@@ -426,13 +426,12 @@
                     </button>
                 @endif
                                 @if(session('app_mode', 'professional') === 'practice')
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300" title="Data simulasi terisolasi dari data Profesional">Mode Praktikum
-                    </span>
+                    
                 @else
                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-900 text-amber-300 border border-slate-700" title="Data utama terlindungi dari penghapusan dummy">Mode Profesional
                     </span>
                 @endif
-            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">{{ auth()->user()->name }} ({{ auth()->user()->roleLabel() }})
+            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">{{ auth()->user()->name }} (Housekeeping)
                 </span>
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">{{ now()->format('d M Y') }}
                 </span>
@@ -443,11 +442,11 @@
         <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs"><div class="text-[11px] font-bold text-slate-400 uppercase">Total Kamar</div>
                 <div class="text-2xl font-black text-slate-800 mt-1">{{ $stats['total_rooms'] }}</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Master Rooms FO</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Total Kamar</div>
             </div>
-            <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 shadow-xs"><div class="text-[11px] font-bold text-emerald-700 uppercase">Vacant Clean (VC)</div>
+            <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 shadow-xs"><div class="text-[11px] font-bold text-emerald-700 uppercase">Siap Jual (VCI)</div>
                 <div class="text-2xl font-black text-emerald-800 mt-1">{{ $stats['vacant_clean'] }}</div>
-                <div class="text-[11px] text-emerald-600 mt-0.5">Siap Dijual FO</div>
+                <div class="text-[11px] text-emerald-600 mt-0.5">Vacant Clean Inspected</div>
             </div>
             <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 shadow-xs"><div class="text-[11px] font-bold text-amber-700 uppercase">Vacant Dirty (VD)</div>
                 <div class="text-2xl font-black text-amber-800 mt-1">{{ $stats['vacant_dirty'] }}</div>
@@ -470,12 +469,17 @@
         {{-- TAB 1: ROOM STATUS BOARD --}}
         <section id="tab-room-status" class="hk-tab-panel space-y-5">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs"><div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h2 class="text-base font-extrabold text-slate-900">Room Status Board (Status Kebersihan Kamar)</h2>
-                        <p class="text-xs text-slate-500">Klik tombol aksi cepat pada kartu kamar untuk memperbarui status kebersihan langsung ke database FO & mencatat log praktikum.</p>
+                        <p class="text-xs text-slate-500">Pilih status kamar sesuai hasil pemeriksaan lapangan.</p>
                     </div>
                     <div class="flex flex-wrap gap-1.5 text-[11px] font-bold"><button type="button" onclick="filterRooms('all', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-emerald-800 text-white">Semua</button>
                         <button type="button" onclick="filterRooms('vacant_dirty', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">VD (Dirty)</button>
-                        <button type="button" onclick="filterRooms('occupied_dirty', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">OD (Make-Up)</button>
-                        <button type="button" onclick="filterRooms('vacant_clean', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">VC (Ready)</button>
+                        <button type="button" onclick="filterRooms('vci', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400"></span> VCI</button>
+<button type="button" onclick="filterRooms('vdi', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> VDI</button>
+<button type="button" onclick="filterRooms('vcn', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> VCN</button>
+<button type="button" onclick="filterRooms('vdn', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> VDN</button>
+<button type="button" onclick="filterRooms('occ', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span> OCC</button>
+<button type="button" onclick="filterRooms('ocd', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> OCD</button>
+<button type="button" onclick="filterRooms('oo', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> OO</button>
                         <button type="button" onclick="filterRooms('out_of_order', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">OOO</button>
                     </div>
                 </div>
@@ -487,7 +491,19 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">@foreach($rooms as $room)
                             @php
                                 $badgeMap = [
-                                    'vacant_clean'   => ['VC • Vacant Clean', 'bg-emerald-100 text-emerald-800 border-emerald-300', 'border-emerald-200 bg-emerald-50/40'],
+                                    'vci'            => ['VCI • Vacant Clean', 'bg-slate-100 text-slate-800 border-slate-300', 'border-slate-300 bg-white'],
+'vacant_clean'   => ['VCI • Vacant Clean', 'bg-slate-100 text-slate-800 border-slate-300', 'border-slate-300 bg-white'],
+'vdi'            => ['VDI • Dirty Inspected', 'bg-emerald-100 text-emerald-800 border-emerald-300', 'border-emerald-300 bg-emerald-50'],
+'vcn'            => ['VCN • Clean Not Inspected', 'bg-sky-100 text-sky-800 border-sky-300', 'border-sky-300 bg-sky-50'],
+'vdn'            => ['VDN • Dirty Not Inspected', 'bg-amber-100 text-amber-800 border-amber-300', 'border-amber-300 bg-amber-50'],
+'vacant_dirty'   => ['VDN • Dirty Not Inspected', 'bg-amber-100 text-amber-800 border-amber-300', 'border-amber-300 bg-amber-50'],
+'occ'            => ['OCC • Occupied Clean', 'bg-slate-200 text-slate-800 border-slate-400', 'border-slate-400 bg-slate-100'],
+'occupied'       => ['OCC • Occupied Clean', 'bg-slate-200 text-slate-800 border-slate-400', 'border-slate-400 bg-slate-100'],
+'occupied_clean' => ['OCC • Occupied Clean', 'bg-slate-200 text-slate-800 border-slate-400', 'border-slate-400 bg-slate-100'],
+'ocd'            => ['OCD • Occupied Dirty', 'bg-purple-100 text-purple-800 border-purple-300', 'border-purple-300 bg-purple-50'],
+'occupied_dirty' => ['OCD • Occupied Dirty', 'bg-purple-100 text-purple-800 border-purple-300', 'border-purple-300 bg-purple-50'],
+'oo'             => ['OO • Out of Order', 'bg-rose-100 text-rose-800 border-rose-300', 'border-rose-300 bg-rose-50'],
+'out_of_order'   => ['OO • Out of Order', 'bg-rose-100 text-rose-800 border-rose-300', 'border-rose-300 bg-rose-50'],
                                     'vacant_dirty'   => ['VD • Vacant Dirty', 'bg-amber-100 text-amber-800 border-amber-300', 'border-amber-300 bg-amber-50/50'],
                                     'occupied_clean' => ['OC • Occupied Clean', 'bg-sky-100 text-sky-800 border-sky-300', 'border-sky-200 bg-sky-50/40'],
                                     'occupied_dirty' => ['OD • Occupied Dirty', 'bg-orange-100 text-orange-800 border-orange-300', 'border-orange-300 bg-orange-50/50'],
@@ -1376,6 +1392,36 @@ window.addEventListener('hashchange', syncHkFromHash);
         initExplicitFlashOnly();
     }
 })();
+</script>
+<script id="pms-hk-filter-fix">
+window.filterRooms = function (status, btn) {
+    document.querySelectorAll('.room-filter-btn').forEach(b => {
+        b.classList.remove('bg-emerald-800', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+    });
+    if (btn) {
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        btn.classList.add('bg-emerald-800', 'text-white');
+    }
+    const aliases = {
+        'vci': ['vci', 'vacant_clean'],
+        'vdi': ['vdi'],
+        'vcn': ['vcn'],
+        'vdn': ['vdn', 'vacant_dirty'],
+        'occ': ['occ', 'occupied', 'occupied_clean'],
+        'ocd': ['ocd', 'occupied_dirty'],
+        'oo':  ['oo', 'out_of_order'],
+    };
+    document.querySelectorAll('.room-card').forEach(card => {
+        const st = (card.getAttribute('data-room-status') || '').toLowerCase();
+        if (status === 'all') {
+            card.style.display = '';
+        } else {
+            const allowed = aliases[status] || [status];
+            card.style.display = allowed.includes(st) ? '' : 'none';
+        }
+    });
+};
 </script>
 </body>
 </html>
