@@ -3,57 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pilih Divisi — PMS Pembelajaran Room Division Prodi Perhotelan</title></div></div>
+    <title>Pilih Divisi — PMS Pembelajaran Room Division Prodi Perhotelan</title>
+    <link rel="icon" type="image/png" href="/images/-1.png">
+    <link rel="apple-touch-icon" href="/images/-1.png">
     <script src="https://cdn.tailwindcss.com"></script>
-<link rel="icon" type="image/png" href="/images/-1.png">
-<link rel="apple-touch-icon" href="/images/-1.png">
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-900 flex flex-col">
-    <header class="bg-emerald-950/90 border-b border-emerald-800/50 text-white px-6 py-4 flex items-center justify-between">
-        <div>
-            <div class="flex items-center"><img src="/images/-1.png" alt="Logo Poljan" class="w-10 h-10 object-contain rounded-lg bg-white p-0.5 shadow-xs mr-3 inline-block align-middle"><div><h1 class="text-xl font-black tracking-wide leading-tight">PMS</h1>
-            <p class="text-[11px] text-emerald-200/90">Pembelajaran Room Division Prodi Perhotelan</p>
-        </div>
-        <div class="flex items-center gap-3">
-            <div class="text-right hidden sm:block">
-                <div class="text-xs font-extrabold">{{ auth()->user()->name }}</div>
-                <div class="text-[10px] text-emerald-300">{{ auth()->user()->roleLabel() }}</div>
+<body class="min-h-screen bg-[#070b14] text-white flex flex-col font-sans antialiased">
+
+    {{-- NAVBAR ATAS: Kiri (Logo + Judul), Kanan (User + Keluar) --}}
+    <header class="w-full bg-[#064e3b] border-b border-emerald-900/60 shadow-md">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+            {{-- Kiri --}}
+            <div class="flex items-center gap-3 min-w-0">
+                <img src="/images/-1.png" alt="Logo Poljan" class="w-10 h-10 object-contain rounded-lg bg-white p-1 shadow-sm shrink-0">
+                <div class="leading-tight truncate">
+                    <div class="text-lg font-extrabold tracking-tight text-white">PMS</div>
+                    <div class="text-[11px] font-medium text-emerald-200 truncate">Pembelajaran Room Division Prodi Perhotelan</div>
+                </div>
             </div>
-            @if(in_array(auth()->user()->role, ['admin', 'master']))
-                <a href="{{ route('fo.users.index', [], false) }}" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-xs font-bold transition">Database User</a>
-            @endif
-            <form action="{{ route('logout', [], false) }}" method="POST">
-                @csrf
-                <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold transition">Keluar</button>
-            </form>
+
+            {{-- Kanan --}}
+            <div class="flex items-center gap-4 shrink-0">
+                <div class="text-right hidden sm:block leading-tight">
+                    <div class="text-sm font-bold text-white">{{ auth()->user()->name }}</div>
+                    <div class="text-[11px] font-semibold text-emerald-300">{{ auth()->user()->roleLabel() }}</div>
+                </div>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition shadow-sm cursor-pointer">
+                        Keluar
+                    </button>
+                </form>
+            </div>
         </div>
     </header>
 
-    <main class="flex-1 flex items-center justify-center p-6">
-        <div class="w-full max-w-3xl space-y-6">
-            <div class="text-center text-white space-y-1">
-                <h2 class="text-2xl font-black">Pilih Divisi Praktikum</h2>
-                <p class="text-xs text-slate-400">Silakan pilih ruang kerja Front Office atau Housekeeping.</p>
-            </div>
+    {{-- KONTEN UTAMA --}}
+    <main class="flex-1 flex flex-col items-center justify-center px-6 py-12">
+        <div class="text-center mb-10">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Pilih Divisi Praktikum</h1>
+            <p class="text-sm text-slate-400 mt-2">Silakan pilih ruang kerja Front Office atau Housekeeping.</p>
+        </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <a href="{{ route('fo.index', [], false) }}"
-                   class="group bg-white hover:bg-emerald-50 rounded-3xl p-10 shadow-xl border border-slate-200 hover:border-emerald-700 flex flex-col items-center justify-center text-center transition">
-                    <h3 class="text-2xl font-black text-slate-900 group-hover:text-emerald-900 transition">Front Office</h3>
-                    <span class="mt-4 inline-block px-6 py-2.5 rounded-xl bg-emerald-800 group-hover:bg-emerald-900 text-white font-extrabold text-sm transition">
-                        Masuk Front Office
-                    </span>
-                </a>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
+            {{-- Kartu Front Office --}}
+            <a href="/fo" class="group bg-white text-slate-900 rounded-3xl p-8 shadow-xl border border-slate-100 hover:-translate-y-1 hover:shadow-2xl transition-all duration-200 flex flex-col items-center text-center">
+                <div class="text-2xl font-extrabold text-slate-900 mb-2">Front Office</div>
+                <p class="text-xs text-slate-500 mb-6">Visual Room Rack, Reservation, In-House &amp; FO Cashier</p>
+                <span class="px-6 py-2.5 rounded-xl bg-[#065f46] group-hover:bg-[#047857] text-white text-sm font-bold transition shadow-sm">
+                    Masuk Front Office
+                </span>
+            </a>
 
-                <a href="{{ route('hk.index', [], false) }}"
-                   class="group bg-white hover:bg-slate-50 rounded-3xl p-10 shadow-xl border border-slate-200 hover:border-slate-800 flex flex-col items-center justify-center text-center transition">
-                    <h3 class="text-2xl font-black text-slate-900 transition">Housekeeping</h3>
-                    <span class="mt-4 inline-block px-6 py-2.5 rounded-xl bg-slate-900 group-hover:bg-slate-800 text-white font-extrabold text-sm transition">
-                        Masuk Housekeeping
-                    </span>
-                </a>
-            </div>
+            {{-- Kartu Housekeeping --}}
+            <a href="/hk" class="group bg-white text-slate-900 rounded-3xl p-8 shadow-xl border border-slate-100 hover:-translate-y-1 hover:shadow-2xl transition-all duration-200 flex flex-col items-center text-center">
+                <div class="text-2xl font-extrabold text-slate-900 mb-2">Housekeeping</div>
+                <p class="text-xs text-slate-500 mb-6">Room Status Board &amp; Pengaturan Status Kamar</p>
+                <span class="px-6 py-2.5 rounded-xl bg-slate-900 group-hover:bg-slate-800 text-white text-sm font-bold transition shadow-sm">
+                    Masuk Housekeeping
+                </span>
+            </a>
         </div>
     </main>
+
 </body>
 </html>
