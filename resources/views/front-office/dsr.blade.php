@@ -42,12 +42,6 @@
             </div>
         </div>
         <div class="flex items-center gap-2">
-            <button type="button" onclick="fillSampleData()" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs font-bold text-amber-200 transition">
-                Isi Contoh Angka
-            </button>
-            <button type="button" onclick="resetDsrForm()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-xs font-bold text-rose-100 transition">
-                Reset
-            </button>
             <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold shadow-sm transition">
                 🖨️ Cetak / Save PDF
             </button>
@@ -350,30 +344,6 @@
             document.getElementById('pv-sig-income-audit').textContent = s1 || '(______________________)';
             document.getElementById('pv-sig-chief-acc').textContent    = s2 || '(______________________)';
             document.getElementById('pv-sig-hotel-mgr').textContent    = s3 || '(______________________)';
-        }
-
-        function fillSampleData() {
-            const set = (id, t, am, ay, bm, by) => {
-                document.getElementById(`inp-${id}-today`).value = t;
-                document.getElementById(`inp-${id}-amtd`).value  = am;
-                document.getElementById(`inp-${id}-aytd`).value  = ay;
-                document.getElementById(`inp-${id}-bmtd`).value  = bm;
-                document.getElementById(`inp-${id}-bytd`).value  = by;
-            };
-            set('room_revenue',     18921425, 271850000, 3100000000, 260000000, 3000000000);
-            set('food_restaurant',   2697851,  38000000,  420000000,  35000000,  400000000);
-            set('bev_restaurant',      16529,   1200000,   14000000,   1000000,   12000000);
-            set('food_room_service',   16529,    950000,   11000000,    900000,   10000000);
-            set('bev_room_service',    61983,   1500000,   18000000,   1400000,   16000000);
-            set('laundry',             90909,   2200000,   25000000,   2000000,   24000000);
-            updateReport();
-        }
-
-        function resetDsrForm() {
-            SECTIONS.forEach(sec => sec.items.forEach(it => COLS.forEach(c => {
-                document.getElementById(`inp-${it.id}-${c.key}`).value = 0;
-            })));
-            updateReport();
         }
 
         buildInputTable();
