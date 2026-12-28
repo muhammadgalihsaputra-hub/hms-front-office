@@ -37,6 +37,14 @@
     [data-room-status="ocd"], [data-room-status="occupied_dirty"] { background-color: #f3e8ff !important; border-color: #a855f7 !important; color: #581c87 !important; }
     [data-room-status="oo"], [data-room-status="out_of_order"] { background-color: #fee2e2 !important; border-color: #f87171 !important; color: #7f1d1d !important; }
 </style>
+<style id="pms-hk-only-rooms">
+    /* HK hanya menampilkan Room Status Board (hapus Amenities, Linen, Log Tugas) */
+    #app-sidebar [data-hktab="amenities"],
+    #app-sidebar [data-hktab="linen"],
+    #app-sidebar [data-hktab="tasks-reports"] {
+        display: none !important;
+    }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 

@@ -174,6 +174,17 @@ setInterval(() => {
 <style id="pms-fo-isolation">
     #app-sidebar [data-group="modul-hk"] { display: none !important; }
 </style>
+<style id="pms-fo-clean-v2">
+    /* Sembunyikan opsi Corporate/Group di Booking Source */
+    #tab-reservation input[value*="corporate" i],
+    #tab-reservation input[value*="group" i],
+    #tab-reservation label:has(input[value*="corporate" i]),
+    #tab-reservation label:has(input[value*="group" i]) {
+        display: none !important;
+    }
+    /* Ubah label placeholder input harga manual */
+    #custom-room-rate::placeholder { color: #64748b; }
+</style>
 </head>
 <body class="bg-stone-100 text-slate-800 antialiased">
 
@@ -224,8 +235,8 @@ setInterval(() => {
                         </svg>
                     </button>
                     <div class="sidebar-group-items mt-1.5 space-y-1 hidden"><button type="button" onclick="switchTab('room-rack')" data-tab="room-rack" title="Visual Room Rack" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Visual Room Rack</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $stats['vacant_clean'] }}/{{ $stats['total_rooms'] }}</span></button>
-                        <button type="button" onclick="switchTab('reservation')" data-tab="reservation" title="Reservasi & Walk-In" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Reservasi & Walk-In</span></button>
-                        <button type="button" onclick="switchTab('inhouse')" data-tab="inhouse" title="In-House & Folio" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">In-House & Folio</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $reservations->count() }}</span></button>
+                        <button type="button" onclick="switchTab('reservation')" data-tab="reservation" title="Reservation" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Reservation</span></button>
+                        <button type="button" onclick="switchTab('inhouse')" data-tab="inhouse" title="In-House" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">In-House</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $reservations->count() }}</span></button>
                     </div>
                 </div>
 
@@ -927,7 +938,7 @@ setInterval(() => {
                                             <button type="button" onclick="pickRoomCard(this, '{{ $vRoom->id }}', '{{ $vRoom->roomType->base_rate }}')" class="room-pick-card p-2.5 rounded-xl text-left border transition {{ $loop->first ? 'border-2 border-emerald-600 bg-emerald-50 text-emerald-950' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400' }}">
                                                 <div class="text-xs font-extrabold">Kamar {{ $vRoom->room_number }}</div>
                                                 <div class="text-[10px] opacity-80">{{ $vRoom->roomType->name }}</div>
-                                                <div class="text-[10px] font-bold text-emerald-800 mt-0.5">Rp {{ number_format($vRoom->roomType->base_rate, 0, ',', '.') }}</div>
+                                                
                                             </button>
                                         @empty
                                             <div class="col-span-3 p-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">Semua kamar sedang terisi atau kotor. Set kamar menjadi Vacant Clean di Room Rack.
@@ -948,9 +959,9 @@ setInterval(() => {
     <div>
         <label class="block text-xs font-extrabold text-slate-700 mb-1">Harga Kamar / Malam (Manual)</label>
         <input type="number" id="custom-room-rate" name="custom_room_rate" min="0" step="1000"
-            placeholder="Kosongkan jika ikut RTS" oninput="if(typeof updateRatePreview==='function') updateRatePreview();"
+            placeholder="Masukkan harga kamar (Rp)" oninput="if(typeof updateRatePreview==='function') updateRatePreview();"
             class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-        <div id="rts-indicator-text" class="text-[10px] text-slate-500 mt-1">Indikator RTS mengikuti kamar yang dipilih.</div>
+        <div id="rts-indicator-text" class="text-[10px] text-slate-500 mt-1">Harga kamar diinput manual sesuai kesepakatan.</div>
     </div>
 </div>
 <div class="grid grid-cols-2 gap-2.5 mt-3">@foreach(\App\Models\Reservation::RATE_PLANS as $code => $plan)
