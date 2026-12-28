@@ -69,9 +69,9 @@ class User extends Authenticatable
     public function roleLabel(): string
     {
         return match ($this->role) {
-            'master' => 'Master (Dosen & Petinggi)',
-            'admin' => 'Admin (Staff Poljan)',
-            default => 'Front Office (Mahasiswa)',
+            'master' => 'Master (Developer)',
+            'admin' => 'Dosen',
+            default => 'Mahasiswa',
         };
     }
 }

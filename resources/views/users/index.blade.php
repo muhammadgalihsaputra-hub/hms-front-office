@@ -165,7 +165,7 @@ function smoothGoBack(fallbackUrl) {
                 <span>Kembali</span>
             </button>
             <div class="min-w-0"><h1 class="text-sm sm:text-base md:text-lg font-extrabold text-slate-900 truncate">Database User & Hak Akses (Master)</h1>
-                <p class="text-[11px] text-slate-500 hidden sm:block truncate">Master Data & Akun • Manajemen Akun Mahasiswa, Dosen & Admin</p>
+                <p class="text-[11px] text-slate-500 hidden sm:block truncate">Master Data & Akun • Manajemen Akun Mahasiswa & Dosen</p>
             </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">@if(session('app_mode', 'professional') === 'practice')
@@ -194,19 +194,19 @@ function smoothGoBack(fallbackUrl) {
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"><div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Total Akun Terdaftar</div>
                 <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ $counts['total'] }} <span class="text-xs font-semibold text-slate-400">User</span></div>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-amber-700">Master (Dosen & Petinggi)</div>
+            <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-amber-700">Master (Developer)</div>
                 <div class="text-2xl font-extrabold text-amber-800 mt-1">{{ $counts['master'] }} <span class="text-xs font-semibold text-slate-400">Akun</span></div>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-indigo-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-indigo-700">Admin (Staff Poljan)</div>
+            <div class="bg-white p-4 rounded-2xl border border-indigo-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-indigo-700">Dosen</div>
                 <div class="text-2xl font-extrabold text-indigo-800 mt-1">{{ $counts['admin'] }} <span class="text-xs font-semibold text-slate-400">Akun</span></div>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-emerald-700">Front Office (Mahasiswa)</div>
+            <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-emerald-700">Mahasiswa</div>
                 <div class="text-2xl font-extrabold text-emerald-800 mt-1">{{ $counts['front_office'] }} <span class="text-xs font-semibold text-slate-400">Akun</span></div>
             </div>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div><h2 class="text-sm font-extrabold text-slate-900">Tambah Akun Pengguna Baru</h2>
-                <p class="text-xs text-slate-500">Daftarkan akun untuk Petinggi/Dosen (Master), Staff Poljan (Admin), atau Petugas Mahasiswa (Front Office)</p>
+                <p class="text-xs text-slate-500">Daftarkan akun Mahasiswa (FO/HK) atau impor massal dari Excel/CSV</p>
             </div>
             <form action="{{ route('fo.users.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
                 @csrf
@@ -214,9 +214,9 @@ function smoothGoBack(fallbackUrl) {
                 <input type="email" name="email" required placeholder="Alamat email" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                 <input type="text" name="nidn_nim" placeholder="NIDN / NIP / NIM" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                 <select name="role" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50">
-                    <option value="front_office">Front Office (Mahasiswa)</option>
-                    <option value="admin">Admin (Staff Poljan)</option>
-                    <option value="master">Master (Dosen & Petinggi)</option>
+                    <option value="front_office">Mahasiswa</option>
+                    <option value="admin">Dosen</option>
+                    <option value="master">Master (Developer)</option>
                 </select>
                 <input type="password" name="password" required placeholder="Password (min. 6)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
                 <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs transition shadow-xs">Simpan User Baru
@@ -229,9 +229,9 @@ function smoothGoBack(fallbackUrl) {
                     <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama, email, NIDN/NIM..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs w-48">
                     <select name="role" class="border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold">
                         <option value="">Semua Role</option>
-                        <option value="master" {{ $roleFilter === 'master' ? 'selected' : '' }}>Master (Dosen & Petinggi)</option>
-                        <option value="admin" {{ $roleFilter === 'admin' ? 'selected' : '' }}>Admin (Staff Poljan)</option>
-                        <option value="front_office" {{ $roleFilter === 'front_office' ? 'selected' : '' }}>Front Office (Mahasiswa)</option>
+                        <option value="master" {{ $roleFilter === 'master' ? 'selected' : '' }}>Master (Developer)</option>
+                        <option value="admin" {{ $roleFilter === 'admin' ? 'selected' : '' }}>Dosen</option>
+                        <option value="front_office" {{ $roleFilter === 'front_office' ? 'selected' : '' }}>Mahasiswa</option>
                     </select>
                     <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold">Filter</button>
                     @if($search !== '' || $roleFilter !== '')
@@ -267,9 +267,9 @@ function smoothGoBack(fallbackUrl) {
                                     </td>
                                     <td class="p-2.5">
                                         <select name="role" class="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-extrabold {{ $u->role === 'master' ? 'bg-amber-50 text-amber-900 border-amber-300' : ($u->role === 'admin' ? 'bg-indigo-50 text-indigo-900 border-indigo-300' : 'bg-emerald-50 text-emerald-900 border-emerald-300') }}">
-                                            <option value="master" {{ $u->role === 'master' ? 'selected' : '' }}>Master (Dosen & Petinggi)</option>
-                                            <option value="admin" {{ $u->role === 'admin' ? 'selected' : '' }}>Admin (Staff Poljan)</option>
-                                            <option value="front_office" {{ $u->role === 'front_office' ? 'selected' : '' }}>Front Office (Mahasiswa)</option>
+                                            <option value="master" {{ $u->role === 'master' ? 'selected' : '' }}>Master (Developer)</option>
+                                            <option value="admin" {{ $u->role === 'admin' ? 'selected' : '' }}>Dosen</option>
+                                            <option value="front_office" {{ $u->role === 'front_office' ? 'selected' : '' }}>Mahasiswa</option>
                                         </select>
                                     </td>
                                     <td class="p-2.5">
