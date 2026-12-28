@@ -287,6 +287,26 @@
         }
     }
 </style>
+<style id="pms-sticky-sidebar">
+    /* Desktop: Sidebar diam paten (sticky), konten kanan yang scroll */
+    @media (min-width: 1024px) {
+        aside,
+        #sidebar,
+        .sidebar {
+            position: sticky !important;
+            top: 0 !important;
+            height: 100vh !important;
+            max-height: 100vh !important;
+            overflow-y: auto !important;
+            align-self: flex-start !important;
+            flex-shrink: 0 !important;
+        }
+        /* Pastikan parent layout flex tidak memotong sticky */
+        html, body {
+            overflow-x: clip !important;
+        }
+    }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 <!-- PMS Global Loading Screen -->
