@@ -215,6 +215,7 @@ class FrontOfficeController extends Controller
             'check_in_date' => 'required|date',
             'check_out_date' => 'required|date|after:check_in_date',
             'action_type' => 'required|in:reserve,checkin_now',
+            'custom_room_rate' => 'nullable|numeric|min:0',
         ]);
 
         DB::transaction(function () use ($validated) {
@@ -245,7 +246,7 @@ class FrontOfficeController extends Controller
             );
             $planCode = $validated['rate_plan'];
             $supplement = Reservation::RATE_PLANS[$planCode]['supplement'] ?? 0;
-            $rate = $room->roomType->base_rate + $supplement;
+            $rate = (isset($validated['custom_room_rate']) && $validated['custom_room_rate'] !== '' && $validated['custom_room_rate'] !== null) ? (float) $validated['custom_room_rate'] : ($room->roomType->base_rate + $supplement);
 
             $reservation = Reservation::create([
                 'booking_code' => 'HMS-' . strtoupper(Str::random(6)),
