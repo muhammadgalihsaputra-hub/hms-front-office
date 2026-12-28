@@ -235,7 +235,7 @@
                 </thead><tbody>`;
 
             SECTIONS.forEach(sec => {
-                html += `<tr class="bg-emerald-900/10"><td colspan="6" class="p-2 font-extrabold text-emerald-950 tracking-wide">${sec.title}</td></tr>`;
+                html += `<tr class="bg-emerald-900/10"><td colspan="6" class="p-2 font-extrabold text-emerald-950 tracking-wide text-center">${sec.title}</td></tr>`;
                 sec.items.forEach(it => {
                     html += `<tr class="border-b border-slate-100 hover:bg-slate-50">
                         <td class="p-1.5 pl-4 font-medium ${it.isMinus ? 'italic text-rose-700' : 'text-slate-800'}">${it.label}</td>
@@ -261,7 +261,7 @@
                 </thead><tbody>`;
 
             SECTIONS.forEach(sec => {
-                html += `<tr class="bg-slate-100"><td colspan="6" class="p-1.5 border border-slate-300 font-extrabold text-slate-900 uppercase tracking-wide">${sec.title}</td></tr>`;
+                html += `<tr class="bg-slate-100"><td colspan="6" class="p-1.5 border border-slate-300 font-extrabold text-slate-900 uppercase tracking-wide text-center">${sec.title}</td></tr>`;
                 sec.items.forEach(it => {
                     html += `<tr>
                         <td class="py-1 px-3 border border-slate-300 ${it.isMinus ? 'italic text-slate-700' : 'text-slate-800'}">${it.label}</td>
@@ -275,7 +275,7 @@
             });
 
             html += `
-                <tr class="bg-emerald-900/10"><td colspan="6" class="p-1.5 border border-slate-400 font-extrabold text-emerald-950 uppercase tracking-wide">TOTAL REVENUE</td></tr>
+                <tr class="bg-emerald-900/10"><td colspan="6" class="p-1.5 border border-slate-400 font-extrabold text-emerald-950 uppercase tracking-wide text-center">TOTAL REVENUE</td></tr>
                 <tr class="bg-emerald-50 font-extrabold text-slate-900">
                     <td class="p-1.5 border border-slate-400 uppercase">TOTAL NETT REVENUE</td>
                     ${COLS.map(c => `<td class="p-1.5 border border-slate-400 text-right font-mono" id="pv-nett-${c.key}">0</td>`).join('')}
