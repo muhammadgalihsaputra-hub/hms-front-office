@@ -570,7 +570,7 @@ class FrontOfficeController extends Controller
     // ==================== CRUD DINAMIS ROOM TYPE & ROOM ====================
     public function storeRoomType(Request $request)
     {
-        return back()->with('error', 'Penambahan/perubahan kamar dikunci (30 kamar standar). Dosen fokus pada kelola akun & import Excel mahasiswa.');
+        if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah data kamar.'); }
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
 
         $validated = $request->validate([
@@ -586,7 +586,7 @@ class FrontOfficeController extends Controller
 
     public function updateRoomType(Request $request, RoomType $roomType)
     {
-        return back()->with('error', 'Penambahan/perubahan kamar dikunci (30 kamar standar). Dosen fokus pada kelola akun & import Excel mahasiswa.');
+        if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah data kamar.'); }
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
 
         $validated = $request->validate([
@@ -602,7 +602,7 @@ class FrontOfficeController extends Controller
 
     public function destroyRoomType(RoomType $roomType)
     {
-        return back()->with('error', 'Penambahan/perubahan kamar dikunci (30 kamar standar). Dosen fokus pada kelola akun & import Excel mahasiswa.');
+        if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah data kamar.'); }
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
 
         if ($roomType->rooms()->count() > 0) {
@@ -616,7 +616,7 @@ class FrontOfficeController extends Controller
 
     public function storeRoom(Request $request)
     {
-        return back()->with('error', 'Penambahan/perubahan kamar dikunci (30 kamar standar). Dosen fokus pada kelola akun & import Excel mahasiswa.');
+        if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah data kamar.'); }
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
 
         $validated = $request->validate([
@@ -633,7 +633,7 @@ class FrontOfficeController extends Controller
 
     public function updateRoom(Request $request, Room $room)
     {
-        return back()->with('error', 'Penambahan/perubahan kamar dikunci (30 kamar standar). Dosen fokus pada kelola akun & import Excel mahasiswa.');
+        if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah data kamar.'); }
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
 
         $validated = $request->validate([
@@ -650,7 +650,7 @@ class FrontOfficeController extends Controller
 
     public function destroyRoom(Room $room)
     {
-        return back()->with('error', 'Penambahan/perubahan kamar dikunci (30 kamar standar). Dosen fokus pada kelola akun & import Excel mahasiswa.');
+        if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah data kamar.'); }
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Data khusus Admin / Master.'); }
 
         if ($room->status === 'occupied' || $room->reservations()->whereIn('status', ['reserved', 'checked_in'])->exists()) {
@@ -699,7 +699,7 @@ class FrontOfficeController extends Controller
     public function storeChargeIndicator(Request $request)
     {
        
-        return back()->with('error', 'Master Indikator Charge dinonaktifkan. Charge diinput manual langsung oleh FO.');
+        if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah master indikator charge.'); }
  return back()->with('error', 'Master Indikator Charge dinonaktifkan. Charge diinput manual langsung oleh FO pada Folio/Pembayaran.');
         /* GUARD_storeChargeIndicator */
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Indikator Charge hanya untuk Admin / Master.'); }
@@ -725,7 +725,7 @@ class FrontOfficeController extends Controller
     public function updateChargeIndicator(Request $request, ChargeIndicator $chargeIndicator)
     {
        
-        return back()->with('error', 'Master Indikator Charge dinonaktifkan. Charge diinput manual langsung oleh FO.');
+        if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah master indikator charge.'); }
  return back()->with('error', 'Master Indikator Charge dinonaktifkan. Charge diinput manual langsung oleh FO pada Folio/Pembayaran.');
         /* GUARD_updateChargeIndicator */
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Indikator Charge hanya untuk Admin / Master.'); }
@@ -752,7 +752,7 @@ class FrontOfficeController extends Controller
     public function destroyChargeIndicator(ChargeIndicator $chargeIndicator)
     {
        
-        return back()->with('error', 'Master Indikator Charge dinonaktifkan. Charge diinput manual langsung oleh FO.');
+        if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah master indikator charge.'); }
  return back()->with('error', 'Master Indikator Charge dinonaktifkan. Charge diinput manual langsung oleh FO pada Folio/Pembayaran.');
         /* GUARD_destroyChargeIndicator */
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Indikator Charge hanya untuk Admin / Master.'); }
@@ -771,8 +771,8 @@ class FrontOfficeController extends Controller
     public function chargeIndicatorsPage()
     {
        
-        return redirect()->route('fo.index')->with('info', 'Indikator charge diinput manual oleh FO pada menu Folio/Pembayaran.');
- return redirect()->route('fo.index')->with('info', 'Indikator charge diinput manual oleh FO pada menu Folio/Pembayaran.');
+        if (!auth()->user()->isMaster()) { return redirect()->route('fo.index')->with('info', 'Indikator charge diinput manual oleh FO pada menu Folio/Pembayaran.'); }
+ if (!auth()->user()->isMaster()) { return redirect()->route('fo.index')->with('info', 'Indikator charge diinput manual oleh FO pada menu Folio/Pembayaran.'); }
         $chargeIndicators = Schema::hasTable('charge_indicators')
             ? ChargeIndicator::orderBy('category')->orderBy('name')->get()
             : collect();

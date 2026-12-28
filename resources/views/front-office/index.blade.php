@@ -1017,9 +1017,9 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             <p class="text-xs text-slate-500">Klik kartu kamar yang siap jual untuk input Reservasi &amp; Check-In cepat</p>
         </div>
         @if(in_array(auth()->user()->role, ['admin', 'master']))
-            <button onclick="switchTab('master-data')" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 transition shadow-xs">
+            @if(auth()->user()->isMaster())<button onclick="switchTab('master-data')" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 transition shadow-xs">
                 + Kelola / Tambah Kamar
-            </button>
+            </button>@endif
         @endif
     </div>
 
