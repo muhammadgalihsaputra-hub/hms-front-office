@@ -11,7 +11,8 @@
 <body class="min-h-screen bg-slate-950 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-800/40">
         <div class="bg-slate-900 text-center px-6 py-7">
-            <h1 class="text-2xl font-black tracking-wide text-white">PMS</h1>
+            <img src="/images/-1.png" alt="Logo Poljan" class="w-16 h-16 mx-auto mb-3 object-contain rounded-xl bg-white/10 p-1.5 shadow-sm">
+<h1 class="text-2xl font-black tracking-wide text-white">PMS</h1>
             <p class="text-[11px] font-medium text-emerald-300 mt-1">Pembelajaran Room Division Prodi Perhotelan</p>
         </div>
 
