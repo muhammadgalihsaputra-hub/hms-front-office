@@ -45,6 +45,119 @@
         display: none !important;
     }
 </style>
+<style id="pms-hk-premium-ui">
+    /* Tipografi & transisi halus */
+    #hk-room-grid > div,
+    [data-room-status] {
+        border-radius: 1.25rem !important;
+        border-width: 1px !important;
+        border-left-width: 5px !important;
+        box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #hk-room-grid > div:hover,
+    [data-room-status]:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    /* 7 Palet Warna Elegan (Soft Background + Bold Left Accent Strip) */
+    [data-room-status="vci"], [data-room-status="vacant_clean"] {
+        background: #ffffff !important;
+        border-color: #e2e8f0 !important;
+        border-left-color: #94a3b8 !important;
+        color: #0f172a !important;
+    }
+    [data-room-status="vdi"] {
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+        border-color: #bbf7d0 !important;
+        border-left-color: #16a34a !important;
+        color: #14532d !important;
+    }
+    [data-room-status="vcn"] {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+        border-color: #bae6fd !important;
+        border-left-color: #0284c7 !important;
+        color: #0c4a6e !important;
+    }
+    [data-room-status="vdn"], [data-room-status="vacant_dirty"] {
+        background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%) !important;
+        border-color: #fde047 !important;
+        border-left-color: #ca8a04 !important;
+        color: #713f12 !important;
+    }
+    [data-room-status="occ"], [data-room-status="occupied"], [data-room-status="occupied_clean"] {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+        border-color: #cbd5e1 !important;
+        border-left-color: #334155 !important;
+        color: #0f172a !important;
+    }
+    [data-room-status="ocd"], [data-room-status="occupied_dirty"] {
+        background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%) !important;
+        border-color: #d8b4fe !important;
+        border-left-color: #9333ea !important;
+        color: #581c87 !important;
+    }
+    [data-room-status="oo"], [data-room-status="out_of_order"] {
+        background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%) !important;
+        border-color: #fecaca !important;
+        border-left-color: #dc2626 !important;
+        color: #7f1d1d !important;
+    }
+
+    /* Dropdown Ubah Status yang lebih modern & bersih */
+    [data-room-status] select {
+        appearance: auto;
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        border: 1px solid rgba(15, 23, 42, 0.14) !important;
+        border-radius: 0.75rem !important;
+        padding: 0.55rem 0.75rem !important;
+        font-size: 0.75rem !important;
+        font-weight: 700 !important;
+        color: #0f172a !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+        cursor: pointer;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    [data-room-status] select:focus {
+        outline: none !important;
+        border-color: #0f766e !important;
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15) !important;
+    }
+
+    /* Legenda modern */
+    .pms-legend-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 1rem;
+        margin-bottom: 1rem;
+    }
+    .pms-legend-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.25rem 0.65rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #334155;
+    }
+    .pms-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 9999px;
+        display: inline-block;
+    }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
