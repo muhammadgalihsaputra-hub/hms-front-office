@@ -406,6 +406,9 @@ class FrontOfficeController extends Controller
 
     public function updateRoomStatus(Request $request, Room $room)
     {
+        /* FO_READONLY_ROOM_STATUS */
+        return back()->withErrors(['room' => 'Status kebersihan kamar hanya dapat diubah melalui modul Housekeeping (HK).']);
+
         if ($room->status === 'occupied') {
             return back()->withErrors(['room' => 'Kamar sedang Occupied. Lakukan Check-Out atau Room Move terlebih dahulu.']);
         }
