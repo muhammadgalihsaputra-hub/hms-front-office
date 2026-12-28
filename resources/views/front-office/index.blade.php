@@ -727,7 +727,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     </div>
 
                                     <form action="{{ route('fo.lecturer.checkout', $act, false) }}" method="POST" data-no-ajax="true"
-                                          data-confirm-checkout="Konfirmasi Check-Out final untuk {{ addslashes($act->displayName()) }}? Sesi yang sudah di-Check-Out tidak dapat dibuka kembali.. Sesi yang sudah di-Check-Out bersifat final dan tidak dapat dibuka kembali."
+                                          data-confirm-checkout="Konfirmasi Check-Out final untuk {{ addslashes($act->displayName()) }}? Sesi yang sudah di-Check-Out tidak dapat dibuka kembali. Sesi yang sudah di-Check-Out bersifat final dan tidak dapat dibuka kembali."
                                           class="pt-2.5 border-t border-white/15 flex items-center justify-between gap-2">
                                         @csrf
                                         <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="rounded-lg bg-slate-900 border border-slate-600 text-white px-2 py-1 text-xs font-bold">
@@ -883,7 +883,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             </form>
 
                             {{-- KARTU RINGKASAN REKAPITULASI --}}
-                            <div class="grid grid-cols-3 gap-2.5.5"><div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold uppercase text-emerald-700">Hadir Mengajar</div>
+                            <div class="grid grid-cols-3 gap-2.5"><div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold uppercase text-emerald-700">Hadir Mengajar</div>
                                     <div class="text-lg font-black text-emerald-950">{{ $attendanceRecap['mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
                                     <div class="text-[10px] font-semibold text-emerald-800">{{ $recapHours }}j {{ $recapMins }}m total</div>
                                 </div>
@@ -1438,7 +1438,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                         </div>
                     </div>
 
-                    <form action="{{ route('fo.room-types.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5.5">
+                    <form action="{{ route('fo.room-types.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         @csrf
                         <input type="text" id="rt-name-inp" name="name" required placeholder="Nama tipe kamar (custom / preset)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
                         <input type="number" id="rt-rate-inp" name="base_rate" required min="0" placeholder="Tarif Dasar / Malam (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
@@ -1623,7 +1623,8 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     </div>
                 </div>
 
-                {{-- C. CRUD Master Indikator Charge dinonaktifkan (input manual oleh FO) --}}\n{{-- D. MODE PRAKTIKUM MAHASISWA: BERSIHKAN / HAPUS DATA DUMMY LATIHAN --}}
+                {{-- C. CRUD Master Indikator Charge dinonaktifkan (input manual oleh FO) --}}
+{{-- D. MODE PRAKTIKUM MAHASISWA: BERSIHKAN / HAPUS DATA DUMMY LATIHAN --}}
                 <div class="bg-gradient-to-br from-rose-50 via-white to-amber-50 p-5 rounded-2xl border-2 border-rose-200 shadow-xs space-y-4"><div class="flex flex-wrap items-start justify-between gap-3"><div class="space-y-1"><div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold uppercase tracking-wider">Lab Praktikum & Simulasi Mahasiswa
                             </div>
                             <h2 class="text-base font-extrabold text-slate-900">Reset / Hapus Seluruh Data Dummy Praktikum</h2>
@@ -1664,7 +1665,7 @@ const TAB_TITLES = {
     'reservation': 'Reservasi & Check-In Tamu',
     'inhouse': 'In-House & Guest Folio',
     'reports': 'Cash Report & Keuangan',
-    'master-data': 'Master Kamar & Vacation'
+    'master-data': 'Master Kamar & Tipe Kamar'
 };
 
 function _legacy_handleSidebarToggle() {
