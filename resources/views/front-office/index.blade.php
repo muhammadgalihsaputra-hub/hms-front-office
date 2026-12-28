@@ -448,6 +448,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                         @if(in_array(auth()->user()->role, ['admin', 'master']))
                             
                         @endif
+                        <a href="{{ route('fo.dsr.index') }}" title="Daily Revenue Report (DRR)" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Daily Revenue Report (DRR)</span></a>
                         <button type="button" onclick="switchTab('reports')" data-tab="reports" title="Cash Report & CRM" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Cash Report & CRM</span></button>
                     </div>
                 </div>

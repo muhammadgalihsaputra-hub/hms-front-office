@@ -23,11 +23,11 @@ class HousekeepingController extends Controller
 
         $stats = [
             'total_rooms'    => $rooms->count(),
-            'vacant_clean'   => $rooms->where('status', 'vacant_clean')->count(),
-            'vacant_dirty'   => $rooms->where('status', 'vacant_dirty')->count(),
+            'vacant_clean'   => $rooms->whereIn('status', ['vci', 'vcn', 'vacant_clean'])->count(),
+            'vacant_dirty'   => $rooms->whereIn('status', ['vdi', 'vdn', 'vacant_dirty'])->count(),
             'occupied_clean' => $rooms->where('status', 'occupied_clean')->count(),
-            'occupied_dirty' => $rooms->where('status', 'occupied_dirty')->count(),
-            'out_of_order'   => $rooms->where('status', 'out_of_order')->count(),
+            'occupied_dirty' => $rooms->whereIn('status', ['ocd', 'occupied_dirty'])->count(),
+            'out_of_order'   => $rooms->whereIn('status', ['oo', 'ooo', 'out_of_order'])->count(),
         ];
 
         $amenities = HkItem::where('category', 'amenity')->orderBy('code')->get();
@@ -66,13 +66,13 @@ class HousekeepingController extends Controller
                         DB::statement('ALTER TABLE rooms DROP CONSTRAINT IF EXISTS rooms_status_check');
                         $room->update(['status' => $after]);
                     } catch (\Throwable $e2) {
-                        if (in_array($after, ['occupied_clean', 'occupied_dirty'], true)) {
+                        if (in_array($after, ['occ', 'ocd', 'occupied_clean', 'occupied_dirty'], true)) {
                             $room->update(['status' => 'occupied']);
                         } else {
                             throw $e2;
                         }
                     }
-                } elseif (in_array($after, ['occupied_clean', 'occupied_dirty'], true)) {
+                } elseif (in_array($after, ['occ', 'ocd', 'occupied_clean', 'occupied_dirty'], true)) {
                     $room->update(['status' => 'occupied']);
                 } else {
                     throw $e;
@@ -330,7 +330,7 @@ class HousekeepingController extends Controller
             ]);
 
             if (!empty($data['set_ooo']) && !empty($data['room_id'])) {
-                Room::where('id', $data['room_id'])->update(['status' => 'out_of_order']);
+                Room::where('id', $data['room_id'])->update(['status' => 'oo']);
             }
         });
 
