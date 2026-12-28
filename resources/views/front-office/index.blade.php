@@ -308,12 +308,11 @@ setInterval(() => {
     <div class="flex-1 flex flex-col min-w-0"><header class="bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20">
             <div class="flex items-center gap-3"><button onclick="window.handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition">☰</button>
                 <div><h1 id="pageTitle" class="text-base md:text-lg font-extrabold text-slate-900">Dashboard Utama</h1>
-                    <p class="text-[11px] text-slate-500 hidden sm:block">Operasional Front Office & Presensi Pengajar Pengampu</p>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Front Office Management — PMS</p>
                 </div>
             </div>
             <div class="flex items-center gap-2.5">@if(session('app_mode', 'professional') === 'practice')
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300" title="Data simulasi terisolasi dari data Profesional">Mode Praktikum
-                    </span>
+                    
                 @else
                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-900 text-amber-300 border border-slate-700" title="Data utama terlindungi dari penghapusan dummy">Mode Profesional
                     </span>
@@ -818,52 +817,80 @@ setInterval(() => {
 
             {{-- ==================== 3. VISUAL ROOM RACK ==================== --}}
             <section id="tab-room-rack" class="tab-panel hidden space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-base font-extrabold text-slate-900">Visual Room Rack & Housekeeping Status</h2>
-                        <p class="text-xs text-slate-500">Klik tombol status kamar untuk memperbarui kesiapan kamar secara instan</p>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h2 class="text-base font-extrabold text-slate-900">Visual Room Rack</h2>
+            <p class="text-xs text-slate-500">Klik kartu kamar yang siap jual untuk input Reservasi &amp; Check-In cepat</p>
+        </div>
+        @if(in_array(auth()->user()->role, ['admin', 'master']))
+            <button onclick="switchTab('master-data')" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 transition shadow-xs">
+                + Kelola / Tambah Kamar
+            </button>
+        @endif
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        @foreach($rooms as $room)
+            @php
+                $st = strtolower($room->status);
+                $cardStyle = match($st) {
+                    'vci', 'vacant_clean' => 'bg-white border-slate-300 text-slate-900 hover:border-emerald-600 hover:shadow-md cursor-pointer',
+                    'vdi' => 'bg-emerald-50 border-emerald-400 text-emerald-950',
+                    'vcn' => 'bg-sky-50 border-sky-400 text-sky-950',
+                    'vdn', 'vacant_dirty' => 'bg-amber-50 border-amber-400 text-amber-950',
+                    'occ', 'occupied', 'occupied_clean' => 'bg-slate-100 border-slate-400 text-slate-900',
+                    'ocd', 'occupied_dirty' => 'bg-purple-50 border-purple-400 text-purple-950',
+                    'oo', 'out_of_order' => 'bg-rose-50 border-rose-400 text-rose-950',
+                    default => 'bg-slate-50 border-slate-300 text-slate-700',
+                };
+                $statusLabel = match($st) {
+                    'vci', 'vacant_clean' => 'VCI',
+                    'vdi' => 'VDI',
+                    'vcn' => 'VCN',
+                    'vdn', 'vacant_dirty' => 'VDN',
+                    'occ', 'occupied', 'occupied_clean' => 'OCC',
+                    'ocd', 'occupied_dirty' => 'OCD',
+                    'oo', 'out_of_order' => 'OO',
+                    default => strtoupper(str_replace('_', ' ', $st)),
+                };
+                $isAvailable = in_array($st, ['vci', 'vacant_clean']);
+            @endphp
+
+            <div id="room-card-{{ $room->id }}"
+                 @if($isAvailable) onclick="openRackModal({{ $room->id }}, '{{ $room->room_number }}', 0)" @endif
+                 class="p-4 rounded-2xl border {{ $cardStyle }} flex flex-col justify-between space-y-3 transition-all duration-200">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <div class="text-lg font-black leading-tight">Kamar {{ $room->room_number }}</div>
+                        <div class="text-xs font-semibold opacity-75 mt-0.5">{{ $room->roomType->name }} &bull; Lt. {{ $room->floor }}</div>
                     </div>
-                    @if(in_array(auth()->user()->role, ['admin', 'master']))
-                            <button onclick="switchTab('master-data')" class="px-3 py-1.5 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900">+ Kelola / Tambah Kamar
-                    </button>
-                        @endif
+                    <span id="room-badge-{{ $room->id }}" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/90 border border-current/20 uppercase tracking-wide shrink-0">
+                        {{ $statusLabel }}
+                    </span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">@foreach($rooms as $room)
-                        @php
-                            $cardStyle = match($room->status) {
-                                'vacant_clean' => 'bg-emerald-50/80 border-emerald-300 text-emerald-950',
-                                'occupied' => 'bg-rose-50/80 border-rose-300 text-rose-950',
-                                'vacant_dirty' => 'bg-amber-50/80 border-amber-300 text-amber-950',
-                                default => 'bg-slate-100 border-slate-300 text-slate-700',
-                            };
-                        @endphp
-                        <div id="room-card-{{ $room->id }}" class="p-4 rounded-2xl border {{ $cardStyle }} flex flex-col justify-between space-y-3 transition-colors duration-200">
-                            <div class="flex items-start justify-between"><div><div class="text-lg font-extrabold">Kamar {{ $room->room_number }}</div>
-                                    <div class="text-xs font-semibold opacity-80">{{ $room->roomType->name }} &bull; Lt. {{ $room->floor }}</div>
-                                    <div class="text-[11px] font-bold mt-0.5">Rp {{ number_format($room->roomType->base_rate, 0, ',', '.') }}/mlm</div>
-                                </div>
-                                <span id="room-badge-{{ $room->id }}" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/80 border border-current/20 uppercase">
-                                    {{ str_replace('_', ' ', $room->status) }}
-                                </span>
-                            </div>
-
-                            @if($room->status === 'occupied' && $room->activeReservation)
-                                <div class="p-2.5 rounded-xl bg-white/80 text-xs"><div class="font-bold text-slate-900">{{ $room->activeReservation->guest->full_name }}</div>
-                                    <div class="text-[11px] text-slate-500">Out: {{ \Carbon\Carbon::parse($room->activeReservation->check_out_date)->format('d M Y') }}</div>
-                                </div>
-                            @elseif($room->status !== 'occupied')
-                                <div data-room-actions="{{ $room->id }}" class="flex gap-1.5 pt-1">
-                                    <button type="button" onclick="instantRoomStatus({{ $room->id }}, '{{ route('fo.rooms.status', $room) }}', 'vacant_clean')" class="btn-set-clean flex-1 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-bold hover:bg-emerald-800 {{ $room->status === 'vacant_clean' ? 'hidden' : '' }}">
-                                        ✓ Set Clean
-                                    </button>
-                                    <button type="button" onclick="instantRoomStatus({{ $room->id }}, '{{ route('fo.rooms.status', $room) }}', 'out_of_order')" class="btn-set-ooo flex-1 py-1.5 rounded-lg bg-slate-700 text-white text-[11px] font-bold hover:bg-slate-800 {{ $room->status === 'out_of_order' ? 'hidden' : '' }}">
-                                        Set OOO
-                                    </button>
-                                </div>
-                            @endif
-                        </div>
-                    @endforeach
-                </div>
-            </section>
+                @if(in_array($st, ['occ', 'occupied', 'occupied_clean', 'ocd', 'occupied_dirty']) && $room->activeReservation)
+                    <div class="p-2.5 rounded-xl bg-white/80 border border-slate-200/80 text-xs">
+                        <div class="font-bold text-slate-900 truncate">{{ $room->activeReservation->guest->full_name }}</div>
+                        <div class="text-[11px] text-slate-500">Out: {{ \Carbon\Carbon::parse($room->activeReservation->check_out_date)->format('d M Y') }}</div>
+                    </div>
+                @elseif($isAvailable)
+                    <div class="pt-1">
+                        <span class="inline-flex w-full items-center justify-center py-1.5 rounded-xl bg-emerald-800/95 text-white text-[11px] font-bold">
+                            + Input Reservasi
+                        </span>
+                    </div>
+                @else
+                    <div class="pt-1">
+                        <span class="inline-flex w-full items-center justify-center py-1.5 rounded-xl bg-black/5 text-[11px] font-bold opacity-75">
+                            Status diatur Housekeeping
+                        </span>
+                    </div>
+                @endif
+            </div>
+        @endforeach
+    </div>
+</section>
 
             {{-- ==================== 4. RESERVASI & WALK-IN (FRIENDLY UI + AUTOFILL TAMU) ==================== --}}
             <section id="tab-reservation" class="tab-panel hidden">
@@ -2689,7 +2716,7 @@ setInterval(function() {
     function openRackModal(roomId, roomNum, rtsPrice) {
         _selectedRackRoomId = roomId;
         document.getElementById('rack-modal-room-num').textContent = roomNum;
-        document.getElementById('rack-modal-rts').textContent = 'Indikator RTS: Rp ' + Number(rtsPrice || 0).toLocaleString('id-ID') + ' / malam';
+        document.getElementById('rack-modal-rts').textContent = 'Kamar siap jual — harga diinput manual di form reservasi.';
         const m = document.getElementById('pms-rack-modal');
         m.classList.remove('hidden'); m.classList.add('flex');
     }
