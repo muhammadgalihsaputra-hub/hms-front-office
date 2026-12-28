@@ -23,6 +23,10 @@ class FrontOfficeController extends Controller
 {
         public function index(Request $request)
     {
+        if ($request->query('tab') === 'master-data' && !auth()->user()->isMaster()) {
+            return redirect()->route('fo.index');
+        }
+
         try {
             if (!Schema::hasTable('charge_indicators')) {
                 Schema::create('charge_indicators', function ($t) {
@@ -700,7 +704,6 @@ class FrontOfficeController extends Controller
     {
        
         if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah master indikator charge.'); }
- return back()->with('error', 'Master Indikator Charge dinonaktifkan. Charge diinput manual langsung oleh FO pada Folio/Pembayaran.');
         /* GUARD_storeChargeIndicator */
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Indikator Charge hanya untuk Admin / Master.'); }
 
@@ -726,7 +729,6 @@ class FrontOfficeController extends Controller
     {
        
         if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah master indikator charge.'); }
- return back()->with('error', 'Master Indikator Charge dinonaktifkan. Charge diinput manual langsung oleh FO pada Folio/Pembayaran.');
         /* GUARD_updateChargeIndicator */
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Indikator Charge hanya untuk Admin / Master.'); }
 
@@ -753,7 +755,6 @@ class FrontOfficeController extends Controller
     {
        
         if (!auth()->user()->isMaster()) { return back()->with('error', 'Akses dikunci: Hanya Master (Developer) yang dapat mengubah master indikator charge.'); }
- return back()->with('error', 'Master Indikator Charge dinonaktifkan. Charge diinput manual langsung oleh FO pada Folio/Pembayaran.');
         /* GUARD_destroyChargeIndicator */
         if (!in_array(auth()->user()->role, ['admin', 'master'], true)) { abort(403, 'Akses Master Indikator Charge hanya untuk Admin / Master.'); }
 
@@ -772,7 +773,6 @@ class FrontOfficeController extends Controller
     {
        
         if (!auth()->user()->isMaster()) { return redirect()->route('fo.index')->with('info', 'Indikator charge diinput manual oleh FO pada menu Folio/Pembayaran.'); }
- if (!auth()->user()->isMaster()) { return redirect()->route('fo.index')->with('info', 'Indikator charge diinput manual oleh FO pada menu Folio/Pembayaran.'); }
         $chargeIndicators = Schema::hasTable('charge_indicators')
             ? ChargeIndicator::orderBy('category')->orderBy('name')->get()
             : collect();

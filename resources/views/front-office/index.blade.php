@@ -2448,7 +2448,7 @@ if (_origSwitchTab) {
 }
 </script>
 
-@if(!in_array(auth()->user()->role, ['admin', 'master']))
+@if(!auth()->user()->isMaster())
 <script>
 /* BLOCK_STUDENT_MASTER_TAB */
 document.addEventListener('DOMContentLoaded', function() {

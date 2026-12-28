@@ -19,7 +19,7 @@ class AuthController extends Controller
     public function showLogin()
     {
         if (Auth::check()) {
-            return redirect()->route('dashboard');
+            return in_array(Auth::user()->role, ['master', 'admin'], true) ? redirect()->route('fo.index') : redirect()->route('dashboard');
         }
         return view('auth.login');
     }
@@ -43,7 +43,8 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             session(['app_mode' => 'practice']);
-            return redirect()->route('dashboard')->with('success', 'Selamat datang, ' . Auth::user()->name . '!');
+            $target = in_array(Auth::user()->role, ['master', 'admin'], true) ? 'fo.index' : 'dashboard';
+            return redirect()->route($target)->with('success', 'Selamat datang, ' . Auth::user()->name . '!');
         }
 
         return back()->withErrors(['email' => 'Email / NIM atau password tidak sesuai.'])->onlyInput('email');
