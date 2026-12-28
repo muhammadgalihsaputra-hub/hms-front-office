@@ -94,19 +94,19 @@ function smoothGoBack(fallbackUrl) {
                         </svg>
                     </button>
                     <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><a href="{{ route('fo.index') }}#room-rack" title="Visual Room Rack" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Visual Room Rack</span></a>
-                        <a href="{{ route('fo.index') }}#reservation" title="Reservasi & Walk-In" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Reservasi & Walk-In</span></a>
-                        <a href="{{ route('fo.index') }}#inhouse" title="In-House & Folio" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">In-House & Folio</span></a>
+                        <a href="{{ route('fo.index') }}#reservation" title="Reservation" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Reservation</span></a>
+                        <a href="{{ route('fo.index') }}#inhouse" title="In-House" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">In-House</span></a>
                     </div>
                 </div>
 
                 {{-- 3. KASIR & SETTLEMENT --}}
-                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="kasir-settlement"><button type="button" onclick="toggleSidebarGroup('kasir-settlement', this)" title="Kasir & Settlement" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-emerald-950/70 border border-emerald-700/70 hover:bg-emerald-950 transition"><span class="sidebar-label truncate">Kasir & Settlement</span>
+                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="kasir-settlement"><button type="button" onclick="toggleSidebarGroup('kasir-settlement', this)" title="FO Cashier" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-emerald-950/70 border border-emerald-700/70 hover:bg-emerald-950 transition"><span class="sidebar-label truncate">FO Cashier</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1"><a href="{{ route('fo.payments.index') }}" title="Pembayaran & Settlement" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Pembayaran & Settlement</span>
+                    <div class="sidebar-group-items mt-1.5 space-y-1"><a href="{{ route('fo.payments.index') }}" title="FO Cashier & DSR" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">FO Cashier & DSR</span>
                         </a>
                         @if(in_array(auth()->user()->role, ['admin', 'master']))
                             
@@ -165,7 +165,7 @@ function smoothGoBack(fallbackUrl) {
                 <span>Kembali</span>
             </button>
             <div class="min-w-0"><h1 class="text-sm sm:text-base md:text-lg font-extrabold text-slate-900 truncate">Pembayaran & Multiple Settlement</h1>
-                <p class="text-[11px] text-slate-500 hidden sm:block truncate">Kasir & Settlement • Pelunasan Folio Tamu & Split Payment</p>
+                <p class="text-[11px] text-slate-500 hidden sm:block truncate">FO Cashier • Pelunasan Folio Tamu & Split Payment</p>
             </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">@if(session('app_mode', 'professional') === 'practice')
