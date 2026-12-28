@@ -162,7 +162,6 @@ class FrontOfficeController extends Controller
             : 0;
 
         $users = User::whereIn('role', ['master', 'admin'])->orderBy('name')->get();
-        $chargeIndicators = ChargeIndicator::orderBy('category')->orderBy('name')->get();
 
         $chargeIndicators = Schema::hasTable('charge_indicators')
             ? ChargeIndicator::orderBy('category')->orderBy('name')->get()
@@ -174,7 +173,7 @@ class FrontOfficeController extends Controller
             "occupied_dirty" => \App\Models\Room::whereIn("status", ["ocd", "occupied_dirty"])->count(),
             "out_of_order" => \App\Models\Room::whereIn("status", ["oo", "out_of_order"])->count(),
             "low_stocks" => class_exists(\App\Models\Housekeeping\HkItem::class)
-                ? \App\Models\Housekeeping\HkItem::whereColumn("clean_stock", "<=", "min_stock")->count()
+                ? \App\Models\Housekeeping\HkItem::whereColumn("stock_clean", "<=", "min_stock")->count()
                 : 0,
             "open_reports" => class_exists(\App\Models\Housekeeping\HkReport::class)
                 ? \App\Models\Housekeeping\HkReport::where("status", "open")->count()

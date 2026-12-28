@@ -704,7 +704,6 @@
 'oo'             => ['OO • Out of order', 'bg-rose-100 text-rose-800 border-rose-300', 'border-rose-300 bg-rose-50'],
 'out_of_order'   => ['OO • Out of order', 'bg-rose-100 text-rose-800 border-rose-300', 'border-rose-300 bg-rose-50'],
 'hu'             => ['HU • House use', 'bg-teal-100 text-teal-800 border-teal-300', 'border-teal-300 bg-teal-50'],
-                                    'vacant_dirty'   => ['VD • Vacant Dirty', 'bg-amber-100 text-amber-800 border-amber-300', 'border-amber-300 bg-amber-50/50'],
                                     'occupied_clean' => ['OC • Occupied Clean', 'bg-sky-100 text-sky-800 border-sky-300', 'border-sky-200 bg-sky-50/40'],
                                     'occupied_dirty' => ['OD • Occupied Dirty', 'bg-orange-100 text-orange-800 border-orange-300', 'border-orange-300 bg-orange-50/50'],
                                     'out_of_order'   => ['OOO • Out of Order', 'bg-rose-100 text-rose-800 border-rose-300', 'border-rose-300 bg-rose-50/50'],
@@ -718,7 +717,7 @@
                                         <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold border {{ $meta[1] }}">{{ $meta[0] }}</span>
                                     </div>
                                     @if($room->activeReservation && $room->activeReservation->guest)
-                                        <div class="mt-2.5 px-2.5 py-1.5 rounded-lg bg-white/80 border border-slate-200 text-[11px] text-slate-700">Tamu: <strong>{{ $room->activeReservation->guest->name }}</strong>
+                                        <div class="mt-2.5 px-2.5 py-1.5 rounded-lg bg-white/80 border border-slate-200 text-[11px] text-slate-700">Tamu: <strong>{{ $room->activeReservation->guest->full_name }}</strong>
                                         </div>
                                     @endif
                                 </div>
