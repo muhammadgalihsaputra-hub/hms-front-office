@@ -5,7 +5,7 @@
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
     <meta charset="UTF-8">
     
-    <title>Login — PMS Pembelajaran Room Division Prodi Perhotelan</title>
+    <title>Login — PMS Room Division Prodi Perhotelan</title>
     <script src="https://cdn.tailwindcss.com"></script>
 <link rel="icon" type="image/png" href="/images/-1.png">
 <link rel="apple-touch-icon" href="/images/-1.png">
@@ -137,7 +137,7 @@
     <img src="/images/-1.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
     <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
         <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
-        <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Pembelajaran Room Division Prodi Perhotelan</div>
+        <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Room Division Prodi Perhotelan</div>
     </div>
     <div style="width:120px;height:3px;background:rgba(255,255,255,0.12);border-radius:9999px;overflow:hidden;margin-top:4px;">
         <div style="width:45%;height:100%;background:#10b981;border-radius:9999px;animation:pmsBar 1.1s ease-in-out infinite;"></div>
@@ -177,7 +177,7 @@
         <div class="bg-slate-900 text-center px-6 py-7">
             <img src="/images/-1.png" alt="Logo Poljan" class="w-20 h-20 mx-auto mb-3 object-contain drop-shadow-md">
 <h1 class="text-2xl font-black tracking-wide text-white">PMS</h1>
-            <p class="text-[11px] font-medium text-emerald-300 mt-1">Pembelajaran Room Division Prodi Perhotelan</p>
+            <p class="text-[11px] font-medium text-emerald-300 mt-1">Room Division Prodi Perhotelan</p>
         </div>
 
         <form action="{{ route('login.post', [], false) }}" method="POST" class="p-6 space-y-4">

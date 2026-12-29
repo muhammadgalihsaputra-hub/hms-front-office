@@ -5,7 +5,7 @@
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
     <meta charset="UTF-8">
     
-    <title>Pilih Divisi — PMS Pembelajaran Room Division Prodi Perhotelan</title>
+    <title>Pilih Divisi — PMS Room Division Prodi Perhotelan</title>
     <link rel="icon" type="image/png" href="/images/-1.png">
     <link rel="apple-touch-icon" href="/images/-1.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -137,7 +137,7 @@
     <img src="/images/-1.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
     <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
         <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
-        <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Pembelajaran Room Division Prodi Perhotelan</div>
+        <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Room Division Prodi Perhotelan</div>
     </div>
     <div style="width:120px;height:3px;background:rgba(255,255,255,0.12);border-radius:9999px;overflow:hidden;margin-top:4px;">
         <div style="width:45%;height:100%;background:#10b981;border-radius:9999px;animation:pmsBar 1.1s ease-in-out infinite;"></div>
@@ -182,7 +182,7 @@
                 <img src="/images/-1.png" alt="Logo Poljan" class="w-10 h-10 object-contain shrink-0">
                 <div class="leading-tight truncate">
                     <div class="text-lg font-extrabold tracking-tight text-white">PMS</div>
-                    <div class="text-[11px] font-medium text-emerald-200 truncate">Pembelajaran Room Division Prodi Perhotelan</div>
+                    <div class="text-[11px] font-medium text-emerald-200 truncate">Room Division Prodi Perhotelan</div>
                 </div>
             </div>
 
