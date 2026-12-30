@@ -1366,9 +1366,16 @@ function selectResSource(btn, key) {
                                     {{-- INPUT MANUAL GUEST SEGMENT & HARGA KAMAR (RTS INDIKATOR) --}}
 <div id="pms-manual-rate-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 mt-3">
     <div>
-        <label class="block text-xs font-extrabold text-slate-700 mb-1">Guest Segment (Manual)</label>
-        <input type="text" name="guest_segment" placeholder="Contoh: FIT, GIT, Corporate, Gov..."
-            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <label class="block text-xs font-extrabold text-slate-700 mb-1">Guest Segment</label>
+        <select name="guest_segment" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="">— Select Segment —</option>
+            <option value="FIT">FIT</option>
+            <option value="GIT">GIT</option>
+            <option value="Government">Government</option>
+            <option value="Corporate">Corporate</option>
+            <option value="VIP">VIP</option>
+            <option value="VVIP">VVIP</option>
+        </select>
     </div>
     <div>
         <label class="block text-xs font-extrabold text-slate-700 mb-1">Room Rate / Night (Manual)</label>
