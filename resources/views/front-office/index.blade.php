@@ -1406,9 +1406,9 @@ function selectResSource(btn, key) {
                             </div>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100"><button type="submit" name="action_type" value="reserve" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-xs transition">Save as Reservation (Booking)
-                            </button>
-                            <button type="submit" name="action_type" value="checkin_now" class="flex-1 py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-sm transition">Process Check-In
+                        <div class="pt-3 border-t border-slate-100">
+                            <button type="submit" name="action_type" value="reserve" class="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-sm transition cursor-pointer">
+                                Save as Reservation (Booking)
                             </button>
                         </div>
                     </form>
@@ -1858,14 +1858,24 @@ function selectResSource(btn, key) {
             {{-- TAB: GUEST LIST --}}
             <div id="tab-guest-list" class="tab-panel hidden space-y-4">
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-                    <div class="p-4 md:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div class="p-4 md:p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                         <div>
                             <h2 class="text-base md:text-lg font-extrabold text-slate-900">Guest List</h2>
                             <p class="text-xs text-slate-500">Database tamu yang pernah melakukan reservasi / menginap</p>
                         </div>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            Total: {{ $guests->count() }} Tamu
-                        </span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="text" id="gl-search" oninput="glFilter()" placeholder="Cari nama, ID, HP, email..."
+                                class="w-full sm:w-56 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:outline-none">
+                            <input type="date" id="gl-date" onchange="glFilter()" title="Filter tanggal"
+                                class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:outline-none">
+                            <button type="button" onclick="glReset()"
+                                class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-600 transition">
+                                Reset
+                            </button>
+                            <span id="gl-total-badge" class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                Total: {{ $guests->count() }} Tamu
+                            </span>
+                        </div>
                     </div>
 
                     <div class="overflow-x-auto">
@@ -1878,27 +1888,64 @@ function selectResSource(btn, key) {
                                     <th class="px-4 py-3">Phone</th>
                                     <th class="px-4 py-3">Email</th>
                                     <th class="px-4 py-3">Special Requests</th>
-                                    <th class="px-4 py-3 text-center">Total Stays</th>
+                                    <th class="px-4 py-3 text-center">Date</th>
+                                    <th class="px-4 py-3 text-center">Stays</th>
+                                    <th class="px-4 py-3 text-center">Action &amp; Billing (A4)</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100">
+                            <tbody id="gl-tbody" class="divide-y divide-slate-100">
                                 @forelse($guests as $i => $guest)
-                                    <tr class="hover:bg-slate-50/80 transition">
-                                        <td class="px-4 py-3 text-slate-500 font-semibold">{{ $i + 1 }}</td>
+                                    @php
+                                        $gDate = optional($guest->created_at)->format('Y-m-d') ?? '';
+                                        $gDateLabel = optional($guest->created_at)->format('d M Y') ?? '-';
+                                        $gPayload = json_encode([
+                                            'full_name' => $guest->full_name,
+                                            'id_number' => $guest->id_number ?? '',
+                                            'phone' => $guest->phone ?? '',
+                                            'email' => $guest->email ?? '',
+                                            'preferences' => $guest->preferences ?? '',
+                                            'date' => $gDateLabel,
+                                        ]);
+                                    @endphp
+                                    <tr class="gl-row hover:bg-slate-50/80 transition"
+                                        data-search="{{ strtolower(($guest->full_name ?? '') . ' ' . ($guest->id_number ?? '') . ' ' . ($guest->phone ?? '') . ' ' . ($guest->email ?? '')) }}"
+                                        data-date="{{ $gDate }}">
+                                        <td class="px-4 py-3 text-slate-500 font-semibold gl-num">{{ $i + 1 }}</td>
                                         <td class="px-4 py-3 font-bold text-slate-900">{{ $guest->full_name }}</td>
                                         <td class="px-4 py-3 text-slate-600">{{ $guest->id_number ?: '-' }}</td>
                                         <td class="px-4 py-3 text-slate-600">{{ $guest->phone ?: '-' }}</td>
                                         <td class="px-4 py-3 text-slate-600">{{ $guest->email ?: '-' }}</td>
                                         <td class="px-4 py-3 text-slate-600">{{ $guest->preferences ?: '-' }}</td>
+                                        <td class="px-4 py-3 text-center text-slate-600 whitespace-nowrap">{{ $gDateLabel }}</td>
                                         <td class="px-4 py-3 text-center">
                                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                                 {{ $guest->reservations_count }}x
                                             </span>
                                         </td>
+                                        <td class="px-4 py-3">
+                                            <div class="flex flex-wrap items-center justify-center gap-1.5">
+                                                <button type="button" onclick='glCheckIn(@json($gPayload))'
+                                                    class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold transition whitespace-nowrap">
+                                                    Check-In
+                                                </button>
+                                                <button type="button" onclick='glPrintBill(@json($gPayload), 1)'
+                                                    class="px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition whitespace-nowrap">
+                                                    Bill 1
+                                                </button>
+                                                <button type="button" onclick='glPrintBill(@json($gPayload), 2)'
+                                                    class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-bold transition whitespace-nowrap">
+                                                    Bill 2
+                                                </button>
+                                                <button type="button" onclick='glPrintBill(@json($gPayload), 3)'
+                                                    class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold transition whitespace-nowrap">
+                                                    Bill 3
+                                                </button>
+                                            </div>
+                                        </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="7" class="px-4 py-8 text-center text-slate-400">
+                                        <td colspan="9" class="px-4 py-8 text-center text-slate-400">
                                             Belum ada data tamu di database.
                                         </td>
                                     </tr>
@@ -1906,8 +1953,195 @@ function selectResSource(btn, key) {
                             </tbody>
                         </table>
                     </div>
+
+                    {{-- Pagination Bar --}}
+                    <div class="p-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-600">
+                        <div id="gl-page-info" class="font-medium">Menampilkan data</div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="gl-prev" onclick="glChangePage(-1)"
+                                class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 font-bold disabled:opacity-40 disabled:cursor-not-allowed">
+                                Prev
+                            </button>
+                            <span id="gl-page-num" class="px-3 py-1.5 font-extrabold text-slate-800">1 / 1</span>
+                            <button type="button" id="gl-next" onclick="glChangePage(1)"
+                                class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 font-bold disabled:opacity-40 disabled:cursor-not-allowed">
+                                Next
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <script>
+            let glPage = 1;
+            const glPerPage = 10;
+
+            function glGetFilteredRows() {
+                const q = (document.getElementById('gl-search')?.value || '').trim().toLowerCase();
+                const d = (document.getElementById('gl-date')?.value || '').trim();
+                return Array.from(document.querySelectorAll('#gl-tbody .gl-row')).filter(row => {
+                    const matchQ = !q || (row.dataset.search || '').includes(q);
+                    const matchD = !d || (row.dataset.date || '') === d;
+                    return matchQ && matchD;
+                });
+            }
+
+            function glRender() {
+                const allRows = Array.from(document.querySelectorAll('#gl-tbody .gl-row'));
+                const filtered = glGetFilteredRows();
+                const totalPages = Math.max(1, Math.ceil(filtered.length / glPerPage));
+                if (glPage > totalPages) glPage = totalPages;
+                if (glPage < 1) glPage = 1;
+
+                const start = (glPage - 1) * glPerPage;
+                const end = start + glPerPage;
+
+                allRows.forEach(r => r.classList.add('hidden'));
+                filtered.slice(start, end).forEach((r, idx) => {
+                    r.classList.remove('hidden');
+                    const numCell = r.querySelector('.gl-num');
+                    if (numCell) numCell.textContent = start + idx + 1;
+                });
+
+                const badge = document.getElementById('gl-total-badge');
+                if (badge) badge.textContent = 'Total: ' + filtered.length + ' Tamu';
+
+                const info = document.getElementById('gl-page-info');
+                if (info) {
+                    info.textContent = filtered.length === 0
+                        ? 'Tidak ada data yang cocok'
+                        : 'Menampilkan ' + (start + 1) + '–' + Math.min(end, filtered.length) + ' dari ' + filtered.length + ' tamu';
+                }
+
+                const pNum = document.getElementById('gl-page-num');
+                if (pNum) pNum.textContent = glPage + ' / ' + totalPages;
+
+                const prev = document.getElementById('gl-prev');
+                const next = document.getElementById('gl-next');
+                if (prev) prev.disabled = glPage <= 1;
+                if (next) next.disabled = glPage >= totalPages;
+            }
+
+            function glFilter() {
+                glPage = 1;
+                glRender();
+            }
+
+            function glReset() {
+                const s = document.getElementById('gl-search');
+                const d = document.getElementById('gl-date');
+                if (s) s.value = '';
+                if (d) d.value = '';
+                glPage = 1;
+                glRender();
+            }
+
+            function glChangePage(delta) {
+                glPage += delta;
+                glRender();
+            }
+
+            function glCheckIn(raw) {
+                const g = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                if (typeof switchTab === 'function') switchTab('reservation');
+                const setVal = (sel, val) => {
+                    const el = document.querySelector(sel);
+                    if (el) el.value = val || '';
+                };
+                setVal('input[name="full_name"]', g.full_name);
+                setVal('input[name="id_number"]', g.id_number);
+                setVal('input[name="phone"]', g.phone);
+                setVal('input[name="email"]', g.email);
+                setVal('#g-preferences, input[name="preferences"]', g.preferences);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function glPrintBill(raw, billNo) {
+                const g = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                const titles = {
+                    1: 'BILL 1 — PEMBAYARAN PERTAMA (DP)',
+                    2: 'BILL 2 — PEMBAYARAN KEDUA',
+                    3: 'BILL 3 — PELUNASAN'
+                };
+                const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                const refCode = 'INV-' + billNo + '-' + Date.now().toString().slice(-6);
+
+                const w = window.open('', '_blank', 'width=900,height=700');
+                w.document.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>${titles[billNo]} - ${g.full_name}</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #0f172a; margin: 0; padding: 12px; font-size: 12px; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #065f46; padding-bottom: 10px; margin-bottom: 14px; }
+  .header h1 { margin: 0; font-size: 18px; color: #065f46; }
+  .header p { margin: 2px 0 0; font-size: 11px; color: #475569; }
+  .badge { background: #ecfdf5; border: 1px solid #065f46; color: #065f46; padding: 6px 10px; font-weight: bold; font-size: 11px; border-radius: 6px; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; margin-bottom: 16px; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; }
+  th { background: #f1f5f9; text-transform: uppercase; font-size: 11px; text-align: left; }
+  td.num, th.num { text-align: right; }
+  .balance-row td { font-weight: bold; background: #f8fafc; font-size: 13px; }
+  .actions { margin-top: 16px; text-align: right; }
+  @media print { .actions { display: none; } body { padding: 0; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>PMS — Room Division Prodi Perhotelan</h1>
+      <p>Guest Billing Statement (A4)</p>
+    </div>
+    <div class="badge">${titles[billNo]}</div>
+  </div>
+  <div class="meta">
+    <div><strong>Guest Name:</strong> ${g.full_name}</div>
+    <div><strong>No. Referensi:</strong> ${refCode}</div>
+    <div><strong>ID / Passport:</strong> ${g.id_number || '-'}</div>
+    <div><strong>Tanggal Cetak:</strong> ${today}</div>
+    <div><strong>Phone:</strong> ${g.phone || '-'}</div>
+    <div><strong>Email:</strong> ${g.email || '-'}</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%">Date</th>
+        <th style="width:36%">Transaction Item</th>
+        <th style="width:18%">No. Referensi</th>
+        <th class="num" style="width:16%">Debit (Rp)</th>
+        <th class="num" style="width:16%">Kredit (Rp)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>${today}</td>
+        <td>${titles[billNo]}</td>
+        <td>${refCode}</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+      </tr>
+      <tr><td style="height:26px"></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:26px"></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:26px"></td><td></td><td></td><td></td><td></td></tr>
+      <tr class="balance-row">
+        <td colspan="4" class="num">BALANCE</td>
+        <td class="num">Rp 0</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="actions">
+    <button onclick="window.print()" style="padding:8px 16px;background:#065f46;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Print / Save as PDF (A4)</button>
+  </div>
+</body>
+</html>`);
+                w.document.close();
+            }
+
+            document.addEventListener('DOMContentLoaded', glRender);
+            </script>
 </main>
     </div>
 </div>
