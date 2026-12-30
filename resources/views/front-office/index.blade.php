@@ -1898,6 +1898,15 @@ function selectResSource(btn, key) {
                                     @php
                                         $gDate = optional($guest->created_at)->format('Y-m-d') ?? '';
                                         $gDateLabel = optional($guest->created_at)->format('d M Y') ?? '-';
+                                        $latestRes = $guest->reservations->first();
+                                        $folioItems = $latestRes ? $latestRes->folioItems : collect();
+                                        $subtotalCharges = (float) $folioItems->where('type', 'charge')->sum('amount');
+                                        $serviceCharge = round($subtotalCharges * 0.10, 2);
+                                        $taxPb1 = round(($subtotalCharges + $serviceCharge) * 0.11, 2);
+                                        $grandTotal = $subtotalCharges + $serviceCharge + $taxPb1;
+                                        $totalPayments = (float) $folioItems->where('type', 'payment')->sum('amount');
+                                        $folioBalance = $grandTotal - $totalPayments;
+                                        $isPaid = $grandTotal > 0 ? ($folioBalance <= 0) : ($totalPayments > 0 || $subtotalCharges == 0);
                                         $gPayload = json_encode([
                                             'full_name' => $guest->full_name,
                                             'id_number' => $guest->id_number ?? '',
@@ -1905,6 +1914,23 @@ function selectResSource(btn, key) {
                                             'email' => $guest->email ?? '',
                                             'preferences' => $guest->preferences ?? '',
                                             'date' => $gDateLabel,
+                                            'room_number' => optional(optional($latestRes)->room)->room_number ?? '-',
+                                            'check_in' => optional($latestRes)->check_in_date ? \Carbon\Carbon::parse($latestRes->check_in_date)->format('d M Y') : '-',
+                                            'check_out' => optional($latestRes)->check_out_date ? \Carbon\Carbon::parse($latestRes->check_out_date)->format('d M Y') : '-',
+                                            'items' => $folioItems->map(fn($it) => [
+                                                'date' => optional($it->created_at)->format('d M Y') ?? '-',
+                                                'description' => $it->description,
+                                                'type' => $it->type,
+                                                'method' => $it->payment_method ?? '',
+                                                'amount' => (float) $it->amount,
+                                            ])->values()->all(),
+                                            'subtotal' => $subtotalCharges,
+                                            'service' => $serviceCharge,
+                                            'tax' => $taxPb1,
+                                            'grand_total' => $grandTotal,
+                                            'payments' => $totalPayments,
+                                            'balance' => $folioBalance,
+                                            'is_paid' => $isPaid,
                                         ]);
                                     @endphp
                                     <tr class="gl-row hover:bg-slate-50/80 transition"
@@ -1928,17 +1954,12 @@ function selectResSource(btn, key) {
                                                     class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold transition whitespace-nowrap">
                                                     Check-In
                                                 </button>
-                                                <button type="button" onclick='glPrintBill(@json($gPayload), 1)'
-                                                    class="px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition whitespace-nowrap">
-                                                    Bill 1
-                                                </button>
-                                                <button type="button" onclick='glPrintBill(@json($gPayload), 2)'
-                                                    class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-bold transition whitespace-nowrap">
-                                                    Bill 2
-                                                </button>
-                                                <button type="button" onclick='glPrintBill(@json($gPayload), 3)'
-                                                    class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold transition whitespace-nowrap">
-                                                    Bill 3
+                                                <span class="px-2 py-1 rounded-lg text-[10px] font-extrabold tracking-wide whitespace-nowrap {{ $isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700' }}">
+                                                    {{ $isPaid ? 'LUNAS' : 'BELUM LUNAS' }}
+                                                </span>
+                                                <button type="button" onclick='glPrintFolio(@json($gPayload))'
+                                                    class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold transition whitespace-nowrap">
+                                                    Guest Folio
                                                 </button>
                                             </div>
                                         </td>
