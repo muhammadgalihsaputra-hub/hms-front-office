@@ -13,14 +13,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
 <style>
-    .sidebar-mini { width: 5.25rem !important; }
-    .sidebar-mini .sidebar-label,
-    .sidebar-mini .sidebar-badge,
-    .sidebar-mini .sidebar-chevron,
-    .sidebar-mini .sidebar-info-box,
-    .sidebar-mini .reset-btn-text { display: none !important; }
-    .sidebar-mini .sidebar-mini-icon { display: inline-block !important; }
-    .sidebar-mini .nav-btn { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
 </style>
 <script>
 function _legacy_handleSidebarToggle() {
@@ -54,7 +46,7 @@ function smoothGoBack(fallbackUrl) {
 }
 </script>
 </head>
-<body class="bg-stone-100 text-slate-800 antialiased min-h-screen">
+<body class="bg-stone-100 text-slate-800 antialiased min-h-screen flex">
 <!-- UNIFIED_SHELL_START -->
 <div id="sidebar-backdrop" onclick="window.handleSidebarToggle()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
     @include("layouts.sidebar")
@@ -484,7 +476,7 @@ function smoothGoBack(fallbackUrl) {
         position: fixed;
         top: 1.15rem;
         right: 1.15rem;
-        z-index: 999999;
+        z-index: 35;
         display: flex;
         flex-direction: column;
         gap: 0.65rem;
