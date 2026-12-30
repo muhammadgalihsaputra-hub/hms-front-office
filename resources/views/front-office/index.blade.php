@@ -661,7 +661,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     <tr>
                                         <td class="p-2.5 text-slate-500">{{ $pay->created_at->format('d/m H:i') }}</td>
                                         <td class="p-2.5 font-bold text-slate-800">
-                                            Room {{ $pay->reservation?->room?->room_number ?? '-' }} — {{ $pay->reservation?->guest?->full_name ?? 'Tamu' }}
+                                            Room {{ $pay->reservation?->room?->room_number ?? '-' }} — {{ $pay->reservation?->guest?->full_name ?? 'Guest' }}
                                         </td>
                                         <td class="p-2.5 text-slate-600">{{ $pay->description }}</td>
                                         <td class="p-2.5 uppercase font-bold text-slate-700">{{ $pay->payment_method }}</td>
@@ -701,7 +701,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-400 text-slate-950">{{ $activeAttendances->count() }} Active
                                     </span>
                                 </h2>
-                                <p class="text-[11px] text-emerald-200/80">Timer berjalan otomatis secara real-time. Klik <strong>Check-Out Sekarang</strong> saat dosen selesai mengajar (bersifat final & terkunci).</p>
+                                <p class="text-[11px] text-emerald-200/80">Timer runs automatically in real-time. Click <strong>Check-Out Now</strong> when the instructor finishes teaching (final & locked).</p>
                             </div>
                         </div>
                         <div class="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-amber-300" id="live-monitor-clock">{{ now()->format('H:i:s') }} WIB
@@ -720,7 +720,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                         <div class="text-xs text-emerald-200 font-semibold mt-1">{{ $act->course_name }}</div>
                                         <div class="text-[11px] text-slate-300 mt-0.5">@if($act->study_program) {{ $act->study_program }} &bull; @endif
                                             @if($act->class_group) Kelas {{ $act->class_group }} &bull; @endif
-                                            Masuk: <strong class="text-white">{{ $act->checked_in_at?->format('H:i') }}</strong>
+                                            Check-In: <strong class="text-white">{{ $act->checked_in_at?->format('H:i') }}</strong>
                                         </div>
                                         <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/70 border border-emerald-600/50 text-[11px] font-mono font-bold text-amber-300 live-stopwatch"
                                              data-start-ts="{{ $act->checked_in_at?->timestamp ?? now()->timestamp }}">
@@ -729,7 +729,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     </div>
 
                                     <form action="{{ route('fo.lecturer.checkout', $act, false) }}" method="POST" data-no-ajax="true"
-                                          data-confirm-checkout="Konfirmasi Check-Out final untuk {{ addslashes($act->displayName()) }}? Sessions yang sudah di-Check-Out tidak dapat dibuka kembali. Sessions yang sudah di-Check-Out bersifat final dan tidak dapat dibuka kembali."
+                                          data-confirm-checkout="Confirm final Check-Out for {{ addslashes($act->displayName()) }}? Checked-out sessions are final and cannot be reopened."
                                           class="pt-2.5 border-t border-white/15 flex items-center justify-between gap-2">
                                         @csrf
                                         <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="rounded-lg bg-slate-900 border border-slate-600 text-white px-2 py-1 text-xs font-bold">
@@ -778,7 +778,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Instructor Name *</label>
-                                    <input type="text" id="lec-name-inp" name="lecturer_name" required placeholder="Enter full name & title pengajar" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <input type="text" id="lec-name-inp" name="lecturer_name" required placeholder="Enter instructor full name & title" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                 </div>
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1">Study Program *</label>
                                     <input type="text" name="study_program" required list="prodi-list" placeholder="Select or type study program" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
@@ -972,7 +972,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                         @if(in_array(auth()->user()->role, ['admin', 'master']))
                                                     <form action="{{ route('fo.lecturer.destroy', $att, false) }}" method="POST" data-no-ajax="true" class="inline">
                                                             @csrf @method('DELETE')
-                                                            <button type="submit" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Hapus records"></button>
+                                                            <button type="submit" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Delete record"></button>
                                                         </form>
                                                 @endif
                                                     </div>
@@ -980,7 +980,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="6" class="p-6 text-center text-slate-400">No data available presensi mengajar pada rentang tanggal ini.</td>
+                                                <td colspan="6" class="p-6 text-center text-slate-400">No teaching attendance records found for this date range.</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -1107,10 +1107,10 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     <form action="{{ route('fo.reservations.store', [], false) }}" method="POST" class="space-y-5">
                         @csrf
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">{{-- Kolom Kiri: Data Tamu --}}
-                            <div class="space-y-3.5"><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">1. Identitas Tamu</div>
+                            <div class="space-y-3.5"><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">1. Guest Identity</div>
 
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1">Full Guest Name *</label>
-                                    <input type="text" id="g-full-name" name="full_name" required placeholder="Nama lengkap tamu" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                    <input type="text" id="g-full-name" name="full_name" required placeholder="Guest full name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">ID Card / Passport No.</label>
@@ -1164,7 +1164,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                 
                                             </button>
                                         @empty
-                                            <div class="col-span-3 p-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">Semua kamar sedang terisi atau kotor. Set kamar menjadi Vacant Clean di Room Rack.
+                                            <div class="col-span-3 p-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">All rooms are currently occupied or dirty. Set a room to Vacant Clean in the Room Rack.
                                             </div>
                                         @endforelse
                                     </div>
@@ -1200,7 +1200,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 <div id="rate-preview-box" class="p-3.5 rounded-2xl bg-slate-900 text-white space-y-1"><div id="rate-preview-text" class="flex items-center justify-between text-xs text-emerald-300 font-semibold"><span>Estimasi Tarif Rooms:</span>
                                         <span>Rp 0 / malam</span>
                                     </div>
-                                    <div id="rate-total-text" class="flex items-center justify-between text-sm font-extrabold text-amber-300 pt-1 border-t border-slate-700"><span>Total Tagihan (1 Malam):</span>
+                                    <div id="rate-total-text" class="flex items-center justify-between text-sm font-extrabold text-amber-300 pt-1 border-t border-slate-700"><span>Total Bill (1 Night):</span>
                                         <span>Rp 0</span>
                                     </div>
                                 </div>
@@ -1218,8 +1218,8 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
             {{-- ==================== 5. IN-HOUSE & GUEST FOLIO (DENGAN KALKULATOR KEMBALIAN) ==================== --}}
             <section id="tab-inhouse" class="tab-panel hidden space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-base font-extrabold text-slate-900">In-House Guest Folio, Pelunasan &amp; Check-Out</h2>
-                    <p class="text-xs text-slate-500">Catat tambahan charge, hitung otomatis uang kembalian pelunasan, dan proses Check-Out tamu</p></div><button type="button" onclick="const co=document.querySelector('#tab-inhouse form[action*=checkout] button'); if(co){co.scrollIntoView({behavior:'smooth',block:'center'});}else{alert('Belum ada tamu yang siap Check-Out (pastikan tagihan lunas).');}" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition shadow-xs shrink-0">Check-Out</button>
+                <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-base font-extrabold text-slate-900">In-House Guest Folio, Settlement &amp; Check-Out</h2>
+                    <p class="text-xs text-slate-500">Record extra charges, auto-calculate settlement change, and process guest Check-Out</p></div><button type="button" onclick="const co=document.querySelector('#tab-inhouse form[action*=checkout] button'); if(co){co.scrollIntoView({behavior:'smooth',block:'center'});}else{alert('No guests are ready for Check-Out yet (ensure all balances are paid).');}" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition shadow-xs shrink-0">Check-Out</button>
                 </div>
 
                 @forelse($reservations as $res)
@@ -1248,7 +1248,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     <a href="{{ route('fo.payments.index', ['reservation_id' => $res->id]) }}" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold">
                                         Lunasi (Rp {{ number_format($sisaTagihan, 0, ',', '.') }})
                                     </a>
-                                    <button type="button" disabled title="Check-out terkunci sampai seluruh tagihan dilunasi" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 text-xs font-extrabold cursor-not-allowed">Check-Out
+                                    <button type="button" disabled title="Check-out is locked until the full balance is paid" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 text-xs font-extrabold cursor-not-allowed">Check-Out
                                     </button>
                                 @else
                                     <form action="{{ route('fo.reservations.checkout', $res, false) }}" method="POST">
@@ -1275,11 +1275,11 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             </div>
 
                             {{-- Form Charge / Pembayaran + Kalkulator Kembalian --}}
-                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2.5"><div class="text-xs font-extrabold text-slate-700 uppercase">Tambah Charge / Pelunasan</div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2.5"><div class="text-xs font-extrabold text-slate-700 uppercase">Add Charge / Payment</div>
                                 <form action="{{ route('fo.reservations.folio.add', $res, false) }}" method="POST" class="space-y-2 folio-calc-form" data-balance="{{ $sisaTagihan }}">
                                     @csrf
                                     <div class="grid grid-cols-2 gap-1.5"><input type="hidden" name="type" value="payment" class="folio-type-val">
-                                        <button type="button" onclick="pickFolioType(this, 'payment')" class="ft-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 border-emerald-600 bg-emerald-50 text-emerald-900 transition">✓ Pembayaran</button>
+                                        <button type="button" onclick="pickFolioType(this, 'payment')" class="ft-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border-2 border-emerald-600 bg-emerald-50 text-emerald-900 transition">✓ Payment</button>
                                         <button type="button" onclick="pickFolioType(this, 'charge')" class="ft-btn py-2 px-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 transition">+ Tambah Charge</button>
                                     </div>
 
@@ -1299,7 +1299,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                             @endforeach
                                         </select>
                                     </div>
-                                    <input type="text" name="description" value="Pelunasan Tagihan Rooms" required placeholder="Keterangan transaksi" class="folio-desc-input w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
+                                    <input type="text" name="description" value="Room Bill Settlement" required placeholder="Transaction description" class="folio-desc-input w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
 
                                     <div class="flex gap-1.5"><div class="relative flex-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">Rp</span>
                                             <input type="hidden" name="amount" class="folio-amount-raw">
@@ -1312,11 +1312,11 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     </div>
 
                                     {{-- Kalkulator Kembalian Real-time (Otomatis muncul jelas saat nominal > tagihan) --}}
-                                    <div class="folio-change-preview p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold flex items-center justify-between text-slate-700"><span>Total Tagihan:</span>
+                                    <div class="folio-change-preview p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold flex items-center justify-between text-slate-700"><span>Total Bill:</span>
                                         <span>Rp {{ number_format($sisaTagihan, 0, ',', '.') }}</span>
                                     </div>
 
-                                    <button type="submit" class="w-full py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold transition">Simpan Transaksi Folio
+                                    <button type="submit" class="w-full py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold transition">Save Folio Transaction
                                     </button>
                                 </form>
                             </div>
@@ -1346,7 +1346,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                         </div>
                     </div>
                 @empty
-                    <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs text-slate-400">Belum ada tamu In-House atau Reservasi aktif.
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-xs text-slate-400">No active In-House guests or Reservations.
                     </div>
                 @endforelse
             </section>
@@ -1794,11 +1794,11 @@ function pickFolioType(btn, val) {
     if (val === 'payment') {
         pmBox?.classList.remove('hidden');
         ciBox?.classList.add('hidden');
-        if (descInp && descInp.value === '') descInp.value = 'Pelunasan Tagihan Rooms';
+        if (descInp && descInp.value === '') descInp.value = 'Room Bill Settlement';
     } else {
         pmBox?.classList.add('hidden');
         ciBox?.classList.remove('hidden');
-        if (descInp && descInp.value === 'Pelunasan Tagihan Rooms') descInp.value = '';
+        if (descInp && descInp.value === 'Room Bill Settlement') descInp.value = '';
     }
     calcFolioChange(form.querySelector('.folio-amount-input'));
 }
@@ -1868,7 +1868,7 @@ function calcFolioChange(inp, overrideVal = null) {
 
     if (!val || val <= 0) {
         preview.className = 'folio-change-preview p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold flex items-center justify-between text-slate-700';
-        preview.innerHTML = '<span>Total Tagihan:</span><span>Rp ' + formatRibuanTitik(balance) + '</span>';
+        preview.innerHTML = '<span>Total Bill:</span><span>Rp ' + formatRibuanTitik(balance) + '</span>';
         return;
     }
 

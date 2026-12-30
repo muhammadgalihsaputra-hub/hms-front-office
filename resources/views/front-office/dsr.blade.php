@@ -71,7 +71,7 @@
                         class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Date Laporan</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Report Date</label>
                     <input type="date" id="inp-date" value="{{ now()->format('Y-m-d') }}" oninput="updateReport()"
                         class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold">
                 </div>
