@@ -76,8 +76,7 @@ function smoothGoBack(fallbackUrl) {
             <nav class="p-3 pt-1 space-y-2 text-sm">
                                 {{-- 1. BERANDA (STANDALONE) --}}
                 <div class="space-y-1">
-                    <a href="{{ route(fo.index) }}#dashboard" title="Beranda" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Beranda</span></a>
-                    <a href="{{ route(fo.index) }}#lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span></a>
+                    <a href="{{ route(fo.index) }}#dashboard" title="Main Dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Main Dashboard</span></a>
                 </div>
 
                 {{-- 2. FRONT OFFICE OPERATIONS --}}
@@ -140,6 +139,10 @@ function smoothGoBack(fallbackUrl) {
                     </div>
                 </div>
                 @endif
+                {{-- INSTRUCTOR ATTENDANCE (BOTTOM) --}}
+                <div class="pt-1.5 border-t border-emerald-800/70">
+                    <a href="{{ route(fo.index) }}#lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span></a>
+                </div>
             </nav>
         </div>
 

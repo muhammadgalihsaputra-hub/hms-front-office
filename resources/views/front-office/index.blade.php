@@ -414,8 +414,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
             <nav class="p-3 pt-1 space-y-2 text-sm">
                 {{-- 1. BERANDA & INSTRUCTOR ATTENDANCE (STANDALONE) --}}
-                <div class="space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Beranda" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Beranda</span></button>
-                        <button type="button" onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Active</span></button>
+                <div class="space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Main Dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Main Dashboard</span></button>
                     </div>
                 {{-- 2. FRONT OFFICE OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="FRONT OFFICE OPERATIONS" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">FRONT OFFICE OPERATIONS</span>
@@ -477,6 +476,10 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     </div>
                 </div>
                 @endif
+                {{-- INSTRUCTOR ATTENDANCE (BOTTOM) --}}
+                <div class="pt-1.5 border-t border-emerald-800/70">
+                    <button type="button" onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Active</span></button>
+                </div>
             </nav>
         </div>
 
