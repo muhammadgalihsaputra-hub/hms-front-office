@@ -654,28 +654,28 @@
             </div>
             <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 shadow-xs"><div class="text-[11px] font-bold text-amber-700 uppercase">Vacant Dirty (VD)</div>
                 <div class="text-2xl font-black text-amber-800 mt-1">{{ $stats['vacant_dirty'] }}</div>
-                <div class="text-[11px] text-amber-600 mt-0.5">Perlu Dibersihkan</div>
+                <div class="text-[11px] text-amber-600 mt-0.5">Needs Cleaning</div>
             </div>
             <div class="bg-sky-50 rounded-2xl p-4 border border-sky-200 shadow-xs"><div class="text-[11px] font-bold text-sky-700 uppercase">Occupied Clean (OC)</div>
                 <div class="text-2xl font-black text-sky-800 mt-1">{{ $stats['occupied_clean'] }}</div>
-                <div class="text-[11px] text-sky-600 mt-0.5">Terisi & Bersih</div>
+                <div class="text-[11px] text-sky-600 mt-0.5">Occupied & Clean</div>
             </div>
             <div class="bg-orange-50 rounded-2xl p-4 border border-orange-200 shadow-xs"><div class="text-[11px] font-bold text-orange-700 uppercase">Occupied Dirty (OD)</div>
                 <div class="text-2xl font-black text-orange-800 mt-1">{{ $stats['occupied_dirty'] }}</div>
-                <div class="text-[11px] text-orange-600 mt-0.5">Perlu Make-Up Room</div>
+                <div class="text-[11px] text-orange-600 mt-0.5">Needs Make-Up Room</div>
             </div>
             <div class="bg-rose-50 rounded-2xl p-4 border border-rose-200 shadow-xs"><div class="text-[11px] font-bold text-rose-700 uppercase">Out of Order (OOO)</div>
                 <div class="text-2xl font-black text-rose-800 mt-1">{{ $stats['out_of_order'] }}</div>
-                <div class="text-[11px] text-rose-600 mt-0.5">Rusak / Perbaikan</div>
+                <div class="text-[11px] text-rose-600 mt-0.5">Damaged / Maintenance</div>
             </div>
         </section>
 
         {{-- TAB 1: ROOM STATUS BOARD --}}
         <section id="tab-room-status" class="hk-tab-panel space-y-5">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs"><div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h2 class="text-base font-extrabold text-slate-900">Room Status Board (Status Kebersihan Rooms)</h2>
-                        <p class="text-xs text-slate-500">Pilih status kamar sesuai hasil pemeriksaan lapangan.</p>
+                        <p class="text-xs text-slate-500">Select Status kamar sesuai hasil pemeriksaan lapangan.</p>
                     </div>
-                    <div class="flex flex-wrap gap-1.5 text-[11px] font-bold"><button type="button" onclick="filterRooms('all', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-emerald-800 text-white">Semua</button>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] font-bold"><button type="button" onclick="filterRooms('all', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-emerald-800 text-white">All</button>
                         <button type="button" onclick="filterRooms('vacant_dirty', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">VD (Dirty)</button>
                         <button type="button" onclick="filterRooms('vci', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400"></span> VCI</button>
 <button type="button" onclick="filterRooms('vdi', this)" class="room-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 text-xs font-bold transition"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> VDI</button>
@@ -690,7 +690,7 @@
                 </div>
 
                 @if($rooms->isEmpty())
-                    <div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">Belum ada data kamar di tabel <code>rooms</code>. @if(in_array(auth()->user()->role, ['admin', 'master'])) Silakan tambahkan kamar melalui menu <strong>Front Office → Master Room & Vacation</strong>. @else Hubungi Admin / Dosen Pengampu untuk menambahkan master kamar. @endif
+                    <div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">No data available kamar di tabel <code>rooms</code>. @if(in_array(auth()->user()->role, ['admin', 'master'])) Silakan tambahkan kamar melalui menu <strong>Front Office → Master Room & Vacation</strong>. @else Hubungi Admin / Dosen Pengampu untuk menambahkan master kamar. @endif
                     </div>
                 @else
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">@foreach($rooms as $room)
@@ -738,7 +738,7 @@
                                         @endif
 
                                         <select onchange="if(this.value){ quickRoomStatus({{ $room->id }}, this.value, 'status_update'); this.value=''; }" class="col-span-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-                                            <option value="">Ubah Status...</option>
+                                            <option value="">Change Status...</option>
 <option value="vci">VCI — Vacant Clean (Putih)</option>
 <option value="vdi">VDI — Vacant Dirty Inspected (Hijau)</option>
 <option value="vcn">VCN — Vacant Clean non-inspected (Biru)</option>
@@ -787,7 +787,7 @@
                     <p class="text-xs text-slate-500 mb-4">Catat stok masuk (Restock) atau pemakaian kamar (Keluar) secara langsung.</p>
 
                     @if($amenities->isEmpty())
-                        <div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">Belum ada data master Amenities. Silakan tambahkan menggunakan form di sebelah kiri.
+                        <div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">No data available master Amenities. Silakan tambahkan menggunakan form di sebelah kiri.
                         </div>
                     @else
                         <table class="w-full text-left border-collapse text-xs">
@@ -796,7 +796,7 @@
                                     <th class="py-2.5 px-2">Kode & Nama Item</th>
                                     <th class="py-2.5 px-2 text-center">Stok Tersedia</th>
                                     <th class="py-2.5 px-2">Mutasi Cepat (Masuk / Keluar)</th>
-                                    <th class="py-2.5 px-2 text-right">Aksi</th>
+                                    <th class="py-2.5 px-2 text-right">Action</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
@@ -868,7 +868,7 @@
                     <p class="text-xs text-slate-500 mb-4">Alur perhotelan: Linen <strong>Bersih</strong> dipasang ke kamar (<strong>In-Use</strong>) → dilepas saat cleaning menjadi <strong>Kotor/Laundry</strong> → dicuci selesai kembali ke <strong>Bersih</strong>.</p>
 
                     @if($linens->isEmpty())
-                        <div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">Belum ada data master Linen. Silakan tambahkan menggunakan form di sebelah kiri.
+                        <div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">No data available master Linen. Silakan tambahkan menggunakan form di sebelah kiri.
                         </div>
                     @else
                         <table class="w-full text-left border-collapse text-xs">
@@ -879,7 +879,7 @@
                                     <th class="py-2.5 px-2 text-center">In-Use</th>
                                     <th class="py-2.5 px-2 text-center">Dirty</th>
                                     <th class="py-2.5 px-2">Perpindahan Sirkulasi</th>
-                                    <th class="py-2.5 px-2 text-right">Aksi</th>
+                                    <th class="py-2.5 px-2 text-right">Action</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
@@ -1038,8 +1038,8 @@
                                 <th class="py-2 px-2">Kamar</th>
                                 <th class="py-2 px-2">Petugas HK</th>
                                 <th class="py-2 px-2">Perubahan Status</th>
-                                <th class="py-2 px-2">Amenities / Catatan</th>
-                                <th class="py-2 px-2 text-right">Aksi</th>
+                                <th class="py-2 px-2">Amenities / records</th>
+                                <th class="py-2 px-2 text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -1074,7 +1074,7 @@
                                 <th class="py-2 px-2">Temuan / Kerusakan</th>
                                 <th class="py-2 px-2">Pelapor</th>
                                 <th class="py-2 px-2 text-center">Status</th>
-                                <th class="py-2 px-2 text-right">Aksi</th>
+                                <th class="py-2 px-2 text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">

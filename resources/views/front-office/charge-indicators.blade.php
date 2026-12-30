@@ -221,7 +221,7 @@ function smoothGoBack(fallbackUrl) {
                             <th class="p-3">Kategori</th>
                             <th class="p-3">Tarif Default (Rp)</th>
                             <th class="p-3">Keterangan</th>
-                            <th class="p-3 text-right">Aksi</th>
+                            <th class="p-3 text-right">Action</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">

@@ -45,7 +45,7 @@
         </div>
         <div class="flex items-center gap-2">
             <button type="button" onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold shadow-sm transition">
-                🖨️ Cetak / Save PDF
+                🖨️ Print / Save PDF
             </button>
         </div>
     </header>
@@ -71,7 +71,7 @@
                         class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal Laporan</label>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Date Laporan</label>
                     <input type="date" id="inp-date" value="{{ now()->format('Y-m-d') }}" oninput="updateReport()"
                         class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold">
                 </div>

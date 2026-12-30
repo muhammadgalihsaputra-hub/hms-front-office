@@ -288,7 +288,7 @@ function smoothGoBack(fallbackUrl) {
                             <th class="p-3">NIDN / NIP / NIM</th>
                             <th class="p-3">Role Akses</th>
                             <th class="p-3">Ganti Password</th>
-                            <th class="p-3 text-right">Aksi</th>
+                            <th class="p-3 text-right">Action</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">

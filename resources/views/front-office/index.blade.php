@@ -25,9 +25,9 @@ function updateLecturerDurPreview() {
         if (total <= 0) {
             prev.textContent = '0 Menit';
         } else if (h > 0 && m > 0) {
-            prev.textContent = `${total} Menit (${h} Jam ${m} Menit)`;
+            prev.textContent = `${total} Menit (${h} hrs ${m} Menit)`;
         } else if (h > 0) {
-            prev.textContent = `${total} Menit (${h} Jam)`;
+            prev.textContent = `${total} Menit (${h} hrs)`;
         } else {
             prev.textContent = `${total} Menit`;
         }
@@ -63,9 +63,9 @@ function updateLecturerDurPreview(autoFillOut = false) {
         if (total <= 0) {
             prev.textContent = '0 Menit';
         } else if (h > 0 && m > 0) {
-            prev.textContent = `${h} Jam ${m} Menit (${total} Menit)`;
+            prev.textContent = `${h} hrs ${m} Menit (${total} Menit)`;
         } else if (h > 0) {
-            prev.textContent = `${h} Jam (${total} Menit)`;
+            prev.textContent = `${h} hrs (${total} Menit)`;
         } else {
             prev.textContent = `${total} Menit`;
         }
@@ -115,7 +115,7 @@ setInterval(() => {
         const hrs = Math.floor(diffSec / 3600);
         const mins = Math.floor((diffSec % 3600) / 60);
         const secs = diffSec % 60;
-        el.textContent = `⏱️ Berjalan realtime: ${hrs > 0 ? hrs + ' jam ' : ''}${mins} menit ${secs} detik`;
+        el.textContent = `⏱️ Berjalan realtime: ${hrs > 0 ? hrs + ' hrs ' : ''}${mins} menit ${secs} detik`;
     });
 }, 1000);
 </script>
@@ -742,8 +742,8 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     @endif
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">{{-- KIRI (5 KOLOM): FORM INPUT PRESENSI & STATUS MENGAJAR DOSEN --}}
-                    <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="border-b border-slate-100 pb-3"><h2 class="text-base font-extrabold text-slate-900">Input Presensi & Status Mengajar</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">{{-- KIRI (5 KOLOM): FORM Attendance Input & Teaching Status DOSEN --}}
+                    <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="border-b border-slate-100 pb-3"><h2 class="text-base font-extrabold text-slate-900">Attendance Input & Teaching Status</h2>
                             <p class="text-xs text-slate-500 mt-0.5">Record live session Check-In or recap instructor attendance</p>
                         </div>
 
@@ -752,7 +752,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             <input type="hidden" name="submit_mode" id="lec-submit-mode" value="checkin">
 
                             {{-- STATUS KEHADIRAN MENGAJAR --}}
-                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"><label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Status Kehadiran Dosen *</label>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"><label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Instructor Attendance Status *</label>
                                 <div class="grid grid-cols-2 gap-1.5 text-xs"><label class="flex items-center gap-2 p-2 rounded-lg border border-emerald-300 bg-emerald-50 font-bold text-emerald-950 cursor-pointer"><input type="radio" name="teaching_status" value="mengajar" checked onchange="toggleTeachingFields(this.value)" class="accent-emerald-700">
                                         <span>Present</span>
                                     </label>
@@ -778,7 +778,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Instructor Name *</label>
-                                    <input type="text" id="lec-name-inp" name="lecturer_name" required placeholder="Masukkan nama lengkap & gelar pengajar" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                    <input type="text" id="lec-name-inp" name="lecturer_name" required placeholder="Enter full name & title pengajar" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                 </div>
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1">Study Program *</label>
                                     <input type="text" name="study_program" required list="prodi-list" placeholder="Select or type study program" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
@@ -809,9 +809,9 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 </div>
                             </div>
 
-                            {{-- PENANGGALAN & JAM MENGAJAR --}}
-                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5"><div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Penanggalan & Jam Mengajar</div>
-                                <div class="grid grid-cols-3 gap-2"><div><label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal *</label>
+                            {{-- Teaching Date & Time --}}
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5"><div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Teaching Date & Time</div>
+                                <div class="grid grid-cols-3 gap-2"><div><label class="block text-[10px] font-bold text-slate-600 mb-1">Date *</label>
                                         <input type="date" name="teaching_date" value="{{ today()->format('Y-m-d') }}" required class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold">
                                     </div>
                                     <div><label class="block text-[10px] font-bold text-slate-600 mb-1">Start Time *</label>
@@ -847,8 +847,8 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
                     {{-- KANAN (7 KOLOM): PAPAN DOSEN MENGAJAR HARI INI (MULTI-DOSEN 1-KLIK CHECK-OUT) + REKAPITULASI --}}
                     <div class="lg:col-span-7 space-y-6">{{-- 2. NAVIGASI MAJU / MUNDUR RENTANG TANGGAL & REKAPITULASI MENGAJAR --}}
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3"><div><h3 class="text-sm font-extrabold text-slate-900">Rekapitulasi & Daftar Kehadiran Dosen</h3>
-                                    <p class="text-[11px] text-slate-500">Periode: <strong>{{ $sCarbon->format('d M Y') }}</strong> s/d <strong>{{ $eCarbon->format('d M Y') }}</strong> ({{ $spanDays }} hari)</p>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3"><div><h3 class="text-sm font-extrabold text-slate-900">Instructor Attendance Recap & List</h3>
+                                    <p class="text-[11px] text-slate-500">Period: <strong>{{ $sCarbon->format('d M Y') }}</strong> to <strong>{{ $eCarbon->format('d M Y') }}</strong> ({{ $spanDays }} days)</p>
                                 </div>
 
                                 {{-- TOMBOL MUNDUR / HARI INI / BULAN INI / MAJU --}}
@@ -874,10 +874,10 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             {{-- FORM PILIH RENTANG TANGGAL CUSTOM --}}
                             <form method="GET" action="{{ route('fo.index', [], false) }}" class="flex flex-wrap items-end gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
                                 <input type="hidden" name="tab" value="lecturer-attendance">
-                                <div><label class="block text-[10px] font-bold text-slate-500 mb-0.5">Dari Tanggal</label>
+                                <div><label class="block text-[10px] font-bold text-slate-500 mb-0.5">From Date</label>
                                     <input type="date" name="att_start" value="{{ $attStartDate }}" class="border border-slate-300 bg-white rounded-lg px-2.5 py-1 text-xs font-bold">
                                 </div>
-                                <div><label class="block text-[10px] font-bold text-slate-500 mb-0.5">Sampai Tanggal</label>
+                                <div><label class="block text-[10px] font-bold text-slate-500 mb-0.5">To Date</label>
                                     <input type="date" name="att_end" value="{{ $attEndDate }}" class="border border-slate-300 bg-white rounded-lg px-2.5 py-1 text-xs font-bold">
                                 </div>
                                 <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs">Apply Range
@@ -891,15 +891,15 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 </div>
                                 <div class="p-3 rounded-xl bg-red-50/80 border border-red-200"><div class="text-[10px] font-bold uppercase text-rose-700">Absent</div>
                                     <div class="text-lg font-black text-rose-900">{{ $attendanceRecap['tidak_mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sessions</span></div>
-                                    <div class="text-[10px] font-semibold text-rose-700">Kelas kosong</div>
+                                    <div class="text-[10px] font-semibold text-rose-700">No class held</div>
                                 </div>
-                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-[10px] font-bold uppercase text-amber-800">Izin / Substituted</div>
+                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-[10px] font-bold uppercase text-amber-800">Leave / Substituted</div>
                                     <div class="text-lg font-black text-amber-950">{{ $attendanceRecap['izin_count'] ?? 0 }} <span class="text-xs font-bold">Sessions</span></div>
-                                    <div class="text-[10px] font-semibold text-amber-800">Tercatat alasan</div>
+                                    <div class="text-[10px] font-semibold text-amber-800">Reason recorded</div>
                                 </div>
-                                <div class="p-3 rounded-xl bg-slate-900 text-white"><div class="text-[10px] font-bold uppercase text-amber-300">Rasio Kehadiran</div>
+                                <div class="p-3 rounded-xl bg-slate-900 text-white"><div class="text-[10px] font-bold uppercase text-amber-300">Attendance Rate</div>
                                     <div class="text-lg font-black text-white">{{ $attendanceRecap['attendance_rate'] ?? 0 }}%</div>
-                                    <div class="text-[10px] text-slate-300">From {{ $attendanceRecap['total_records'] ?? 0 }} catatan</div>
+                                    <div class="text-[10px] text-slate-300">From {{ $attendanceRecap['total_records'] ?? 0 }} records</div>
                                 </div>
                             </div>
 
@@ -907,12 +907,12 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             <div class="overflow-x-auto"><table class="w-full text-left text-xs">
                                     <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                                         <tr>
-                                            <th class="p-2.5">Pengajar & Prodi</th>
-                                            <th class="p-2.5">Mata Kuliah & Kelas</th>
+                                            <th class="p-2.5">Instructor & Program</th>
+                                            <th class="p-2.5">Course & Class</th>
                                             <th class="p-2.5">Status</th>
-                                            <th class="p-2.5">Tanggal & Jam</th>
-                                            <th class="p-2.5">Durasi</th>
-                                            <th class="p-2.5 text-right">Aksi</th>
+                                            <th class="p-2.5">Date & Time</th>
+                                            <th class="p-2.5">Duration</th>
+                                            <th class="p-2.5 text-right">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-100">
@@ -945,7 +945,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                     @endif
                                                 </td>
                                                 <td class="p-2.5">
-                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold {{ $badgeClass }}">{{ $isLive ? '🟡 Masih Mengajar' : (in_array($st, ['mengajar', 'selesai']) ? 'Completed Mengajar' : $att->statusLabel()) }}
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold {{ $badgeClass }}">{{ $isLive ? '🟡 Masih Mengajar' : (in_array($st, ['mengajar', 'selesai']) ? 'Completed' : $att->statusLabel()) }}
                                                     </span>
                                                 </td>
                                                 <td class="p-2.5 whitespace-nowrap">
@@ -972,7 +972,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                         @if(in_array(auth()->user()->role, ['admin', 'master']))
                                                     <form action="{{ route('fo.lecturer.destroy', $att, false) }}" method="POST" data-no-ajax="true" class="inline">
                                                             @csrf @method('DELETE')
-                                                            <button type="submit" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Hapus catatan"></button>
+                                                            <button type="submit" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-bold" title="Hapus records"></button>
                                                         </form>
                                                 @endif
                                                     </div>
@@ -980,7 +980,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="6" class="p-6 text-center text-slate-400">Belum ada data presensi mengajar pada rentang tanggal ini.</td>
+                                                <td colspan="6" class="p-6 text-center text-slate-400">No data available presensi mengajar pada rentang tanggal ini.</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -1384,7 +1384,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     <div class="overflow-x-auto"><table class="w-full text-left text-xs">
                             <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                                 <tr>
-                                    <th class="p-2.5">Tanggal & Jam</th>
+                                    <th class="p-2.5">Date & Time</th>
                                     <th class="p-2.5">Tamu & Rooms</th>
                                     <th class="p-2.5">Rincian Pelunasan</th>
                                     <th class="p-2.5">Method</th>
@@ -1401,7 +1401,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                         <td class="p-2.5 text-right font-extrabold text-emerald-700">Rp {{ number_format($pay->amount, 0, ',', '.') }}</td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="5" class="p-5 text-center text-slate-400">Belum ada data pelunasan.</td></tr>
+                                    <tr><td colspan="5" class="p-5 text-center text-slate-400">No data available pelunasan.</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
@@ -1455,7 +1455,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     <th class="p-2.5">Tarif Dasar (Rp)</th>
                                     <th class="p-2.5">Deskripsi</th>
                                     <th class="p-2.5">Jumlah Rooms</th>
-                                    <th class="p-2.5 text-right">Aksi</th>
+                                    <th class="p-2.5 text-right">Action</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
@@ -1586,7 +1586,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     <th class="p-2.5">Lantai</th>
                                     <th class="p-2.5">Tipe Rooms</th>
                                     <th class="p-2.5">Status</th>
-                                    <th class="p-2.5 text-right">Aksi</th>
+                                    <th class="p-2.5 text-right">Action</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
@@ -2044,9 +2044,9 @@ function updateLecturerDurPreview() {
         if (total <= 0) {
             prev.textContent = '0 Menit';
         } else if (h > 0 && m > 0) {
-            prev.textContent = `${total} Menit (${h} Jam ${m} Menit)`;
+            prev.textContent = `${total} Menit (${h} hrs ${m} Menit)`;
         } else if (h > 0) {
-            prev.textContent = `${total} Menit (${h} Jam)`;
+            prev.textContent = `${total} Menit (${h} hrs)`;
         } else {
             prev.textContent = `${total} Menit`;
         }
@@ -2082,9 +2082,9 @@ function updateLecturerDurPreview(autoFillOut = false) {
         if (total <= 0) {
             prev.textContent = '0 Menit';
         } else if (h > 0 && m > 0) {
-            prev.textContent = `${h} Jam ${m} Menit (${total} Menit)`;
+            prev.textContent = `${h} hrs ${m} Menit (${total} Menit)`;
         } else if (h > 0) {
-            prev.textContent = `${h} Jam (${total} Menit)`;
+            prev.textContent = `${h} hrs (${total} Menit)`;
         } else {
             prev.textContent = `${total} Menit`;
         }
@@ -2134,7 +2134,7 @@ setInterval(() => {
         const hrs = Math.floor(diffSec / 3600);
         const mins = Math.floor((diffSec % 3600) / 60);
         const secs = diffSec % 60;
-        el.textContent = `⏱️ Berjalan realtime: ${hrs > 0 ? hrs + ' jam ' : ''}${mins} menit ${secs} detik`;
+        el.textContent = `⏱️ Berjalan realtime: ${hrs > 0 ? hrs + ' hrs ' : ''}${mins} menit ${secs} detik`;
     });
 }, 1000);
 </script>

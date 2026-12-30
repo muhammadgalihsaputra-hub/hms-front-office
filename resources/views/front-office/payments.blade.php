@@ -244,7 +244,7 @@ function smoothGoBack(fallbackUrl) {
                                 </div>
                                 <p class="text-xs text-slate-300 mt-1">
                                     {{ $selectedReservation->room->roomType->name }} &bull; Paket {{ $selectedReservation->rate_plan }} &bull;
-                                    {{ \Carbon\Carbon::parse($selectedReservation->check_in_date)->format('d M Y') }} s/d {{ \Carbon\Carbon::parse($selectedReservation->check_out_date)->format('d M Y') }}
+                                    {{ \Carbon\Carbon::parse($selectedReservation->check_in_date)->format('d M Y') }} to {{ \Carbon\Carbon::parse($selectedReservation->check_out_date)->format('d M Y') }}
                                 </p>
                             </div>
 
