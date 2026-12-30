@@ -482,7 +482,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
                 {{-- Transaksi Pelunasan Terbaru di Dashboard --}}
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div class="flex items-center justify-between"><h2 class="text-sm font-extrabold text-slate-900">Recent Settlements & Payments</h2>
-                                        <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="flex items-center gap-3"><span class="sidebar-label whitespace-nowrap">FO Cashier & DSR</span>
+                                        <a href="{{ route('fo.dsr.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="flex items-center gap-3"><span class="sidebar-label whitespace-nowrap">FO Cashier & DSR</span>
                     </span>
                     
                 </a>
@@ -1300,7 +1300,7 @@ function selectResSource(btn, key) {
                                         <button class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Check-In</button>
                                     </form>
                                 @elseif($sisaTagihan > 0)
-                                    <a href="{{ route('fo.payments.index', ['reservation_id' => $res->id]) }}" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold">
+                                    <a href="{{ route('fo.dsr.index') }}" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold">
                                         Lunasi (Rp {{ number_format($sisaTagihan, 0, ',', '.') }})
                                     </a>
                                     <button type="button" disabled title="Check-out is locked until the full balance is paid" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 text-xs font-extrabold cursor-not-allowed">Check-Out

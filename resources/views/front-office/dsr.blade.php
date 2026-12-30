@@ -32,7 +32,7 @@
     {{-- Top Navbar (disembunyikan saat cetak) --}}
     <header class="no-print bg-emerald-950 text-white px-6 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-            <a href="{{ route('fo.payments.index') }}" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold transition">
+            <a href="{{ route('fo.dsr.index') }}" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold transition">
                 ← Back to FO Cashier
             </a>
             <a href="{{ route('fo.index') }}" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs font-semibold text-emerald-100 transition">

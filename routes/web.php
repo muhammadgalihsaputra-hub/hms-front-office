@@ -15,7 +15,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', [FrontOfficeController::class, 'index'])->name('fo.index');
 
     // Dedicated Web Page: Pembayaran & Multiple Settlement
-    Route::get('/payments', [FrontOfficeController::class, 'paymentsPage'])->name('fo.payments.index');
+    Route::redirect('/payments', '/dsr')->name('fo.payments.index');
     Route::view('/dsr', 'front-office.dsr')->name('fo.dsr.index');
 
     // Dedicated Web Page: Master Indikator Charge
