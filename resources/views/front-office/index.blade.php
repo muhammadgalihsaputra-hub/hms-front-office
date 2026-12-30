@@ -414,16 +414,16 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
             <nav class="p-3 pt-1 space-y-2 text-sm">
                 {{-- 1. BERANDA & INSTRUCTOR ATTENDANCE (STANDALONE) --}}
-                <div class="space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Main Dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Main Dashboard</span></button>
+                <div class="space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Dashboard</span></button>
                     </div>
-                {{-- 2. FRONT OFFICE OPERATIONS --}}
-                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="FRONT OFFICE OPERATIONS" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">FRONT OFFICE OPERATIONS</span>
+                {{-- 2. Front Office --}}
+                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="Front Office" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Front Office</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><button type="button" onclick="switchTab('room-rack')" data-tab="room-rack" title="Visual Room Rack" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Visual Room Rack</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $stats['vacant_clean'] }}/{{ $stats['total_rooms'] }}</span></button>
+                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><button type="button" onclick="switchTab('room-rack')" data-tab="room-rack" title="Room Available" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Room Available</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $stats['vacant_clean'] }}/{{ $stats['total_rooms'] }}</span></button>
                         <button type="button" onclick="switchTab('reservation')" data-tab="reservation" title="Reservation" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Reservation</span></button>
                         <button type="button" onclick="switchTab('inhouse')" data-tab="inhouse" title="In-House" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">In-House</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $reservations->count() }}</span></button>
                     </div>
@@ -499,7 +499,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
     {{-- KONTEN UTAMA --}}
     <div class="flex-1 flex flex-col min-w-0"><header class="bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20">
             <div class="flex items-center gap-3"><button onclick="window.handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition">☰</button>
-                <div><h1 id="pageTitle" class="text-base md:text-lg font-extrabold text-slate-900">Main Dashboard</h1>
+                <div><h1 id="pageTitle" class="text-base md:text-lg font-extrabold text-slate-900">Dashboard</h1>
                     <p class="text-[11px] text-slate-500 hidden sm:block">Front Office Management — PMS</p>
                 </div>
             </div>
@@ -1006,11 +1006,11 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                 </script>
             </section>
 
-            {{-- ==================== 3. VISUAL ROOM RACK ==================== --}}
+            {{-- ==================== 3. Room Available ==================== --}}
             <section id="tab-room-rack" class="tab-panel hidden space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-            <h2 class="text-base font-extrabold text-slate-900">Visual Room Rack</h2>
+            <h2 class="text-base font-extrabold text-slate-900">Room Available</h2>
             <p class="text-xs text-slate-500">Click a ready-to-sell room card for quick Reservation &amp; Check-In</p>
         </div>
         @if(in_array(auth()->user()->role, ['admin', 'master']))
@@ -1656,9 +1656,9 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
 <script>
 const TAB_TITLES = {
-    'dashboard': 'Main Dashboard',
+    'dashboard': 'Dashboard',
     'lecturer-attendance': 'Instructor Teaching Attendance',
-    'room-rack': 'Visual Room Rack',
+    'room-rack': 'Room Available',
     'reservation': 'Reservasi & Check-In Tamu',
     'inhouse': 'In-House & Guest Folio',
     'reports': 'Cash Report & Keuangan',
