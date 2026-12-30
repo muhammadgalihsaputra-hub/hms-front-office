@@ -542,7 +542,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Outstanding Balance</div>
                         <div class="text-lg md:text-2xl font-extrabold text-amber-600 mt-1">Rp {{ number_format($stats['outstanding_balance'], 0, ',', '.') }}</div>
-                        <div class="text-[11px] text-slate-500 mt-1">Dari {{ $stats['inhouse_count'] }} In-House rooms</div>
+                        <div class="text-[11px] text-slate-500 mt-1">From {{ $stats['inhouse_count'] }} In-House rooms</div>
                     </div>
 
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Room Occupancy</div>
@@ -899,7 +899,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 </div>
                                 <div class="p-3 rounded-xl bg-slate-900 text-white"><div class="text-[10px] font-bold uppercase text-amber-300">Rasio Kehadiran</div>
                                     <div class="text-lg font-black text-white">{{ $attendanceRecap['attendance_rate'] ?? 0 }}%</div>
-                                    <div class="text-[10px] text-slate-300">Dari {{ $attendanceRecap['total_records'] ?? 0 }} catatan</div>
+                                    <div class="text-[10px] text-slate-300">From {{ $attendanceRecap['total_records'] ?? 0 }} catatan</div>
                                 </div>
                             </div>
 
