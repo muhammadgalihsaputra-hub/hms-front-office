@@ -1995,7 +1995,7 @@ function selectResSource(btn, key) {
 
             <script>
             let glPage = 1;
-            const glPerPage = 10;
+            const glPerPage = 8;
 
             function glGetFilteredRows() {
                 const q = (document.getElementById('gl-search')?.value || '').trim().toLowerCase();
