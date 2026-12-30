@@ -387,7 +387,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 </script>
 
 {{-- FLOATING EMBLEM LOADING SCREEN (TANPA KOTAK FRAME) --}}
-<div id="hms-global-loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center text-center bg-slate-950/60 backdrop-blur-xs transition-opacity duration-200">@if("{{ asset('images/logo-hms.png') }}" !== "")
+<div id="hms-global-loader" class="hidden fixed inset-0 z-[100] flex flex-col items-center justify-center text-center bg-slate-950/60 backdrop-blur-xs transition-opacity duration-200">@if(true)
         <img src="{{ asset('images/logo-hms.png') }}" alt="HMS Logo" style="display:block;margin:0 auto;transform-origin:center center;" class="mx-auto block w-32 h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 object-contain hms-logo-pulse">
     @endif
     <div id="hms-loader-title" class="mt-3 w-full text-center text-xs font-extrabold tracking-wider uppercase text-amber-300 drop-shadow">Memuat Sistem HMS...</div>
@@ -2527,7 +2527,7 @@ function showInstantToast(msg, isError = false) {
         document.body.appendChild(t);
     }
     t.className = 'fixed bottom-5 right-5 left-5 sm:left-auto z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-2xl border text-xs font-bold text-white transition-all duration-300 ' + (isError ? 'bg-rose-700 border-rose-400' : 'bg-slate-900 border-amber-400/60');
-    const logoHtml = '{{ asset('images/logo-hms.png') }}' !== '' ? '<img src="{{ asset('images/logo-hms.png') }}" class="w-6 h-6 object-contain shrink-0">' : '';
+    const logoHtml = "{{ asset('images/logo-hms.png') }}" !== "" ? '<img src="{{ asset('images/logo-hms.png') }}" class="w-6 h-6 object-contain shrink-0">' : '';
     t.innerHTML = logoHtml + '<span>' + msg + '</span>';
     t.style.opacity = '1';
     clearTimeout(window._toastTimer);
