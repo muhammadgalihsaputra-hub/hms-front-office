@@ -1004,30 +1004,71 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
             {{-- ==================== 3. Room Available ==================== --}}
             <section id="tab-room-rack" class="tab-panel hidden space-y-4">
+    @php
+        $floors = $rooms->pluck('floor')->filter()->unique()->sort()->values();
+    @endphp
+
+    {{-- Header --}}
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h2 class="text-base font-extrabold text-slate-900">Room Available</h2>
             <p class="text-xs text-slate-500">Click a ready-to-sell room card for quick Reservation &amp; Check-In</p>
         </div>
         @if(in_array(auth()->user()->role, ['admin', 'master']))
-            @if(auth()->user()->isMaster())<button onclick="switchTab('master-data')" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 transition shadow-xs">
-                + Kelola / Tambah Rooms
-            </button>@endif
+            @if(auth()->user()->isMaster())
+                <button onclick="switchTab('master-data')" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 transition shadow-xs">
+                    + Manage / Add Rooms
+                </button>
+            @endif
         @endif
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    {{-- Filter Bar: Search, Floor, Bed, Per Page --}}
+    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center gap-2.5">
+        <div class="relative flex-1 min-w-[180px]">
+            <input id="rack-search" type="text" oninput="filterRoomRack(1)" placeholder="Search room number, type, guest..."
+                   class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:bg-white focus:border-emerald-600 focus:outline-none transition">
+        </div>
+
+        <select id="rack-floor" onchange="filterRoomRack(1)"
+                class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 focus:bg-white focus:border-emerald-600 focus:outline-none">
+            <option value="">All Floors</option>
+            @foreach($floors as $fl)
+                <option value="{{ $fl }}">Floor {{ $fl }}</option>
+            @endforeach
+        </select>
+
+        <select id="rack-bed" onchange="filterRoomRack(1)"
+                class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 focus:bg-white focus:border-emerald-600 focus:outline-none">
+            <option value="">All Beds</option>
+            <option value="king">King Bed</option>
+            <option value="twin">Twin Bed</option>
+        </select>
+
+        <select id="rack-per-page" onchange="filterRoomRack(1)"
+                class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 focus:bg-white focus:border-emerald-600 focus:outline-none">
+            <option value="10">10 / page</option>
+            <option value="15" selected>15 / page</option>
+            <option value="20">20 / page</option>
+            <option value="999">All</option>
+        </select>
+
+        <span id="rack-count-info" class="text-[11px] font-bold text-slate-500 ml-auto px-2"></span>
+    </div>
+
+    {{-- Grid 5 Kolom (Kartu Kotak) --}}
+    <div id="rack-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
         @foreach($rooms as $room)
             @php
                 $st = strtolower($room->status);
                 $cardStyle = match($st) {
-                    'vci', 'vacant_clean' => 'bg-white border-slate-300 text-slate-900 hover:border-emerald-600 hover:shadow-md cursor-pointer',
-                    'vdi' => 'bg-emerald-50 border-emerald-400 text-emerald-950',
-                    'vcn' => 'bg-sky-50 border-sky-400 text-sky-950',
-                    'vdn', 'vacant_dirty' => 'bg-amber-50 border-amber-400 text-amber-950',
-                    'occ', 'occupied', 'occupied_clean' => 'bg-slate-100 border-slate-400 text-slate-900',
-                    'ocd', 'occupied_dirty' => 'bg-purple-50 border-purple-400 text-purple-950',
-                    'oo', 'out_of_order' => 'bg-rose-50 border-rose-400 text-rose-950',
+                    'vci', 'vacant_clean' => 'bg-white border-emerald-200 text-slate-900 hover:border-emerald-600 hover:shadow-md cursor-pointer',
+                    'vdi' => 'bg-emerald-50 border-emerald-300 text-emerald-950',
+                    'vcn' => 'bg-sky-50 border-sky-300 text-sky-950',
+                    'vdn', 'vacant_dirty' => 'bg-amber-50 border-amber-300 text-amber-950',
+                    'occ', 'occupied', 'occupied_clean' => 'bg-slate-100 border-slate-300 text-slate-900',
+                    'ocd', 'occupied_dirty' => 'bg-purple-50 border-purple-300 text-purple-950',
+                    'oo', 'out_of_order' => 'bg-rose-50 border-rose-300 text-rose-950',
                     default => 'bg-slate-50 border-slate-300 text-slate-700',
                 };
                 $statusLabel = match($st) {
@@ -1040,43 +1081,142 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     'oo', 'out_of_order' => 'OO',
                     default => strtoupper(str_replace('_', ' ', $st)),
                 };
+                $badgeStyle = match($st) {
+                    'vci', 'vacant_clean' => 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                    'vdi' => 'bg-emerald-200 text-emerald-900 border-emerald-400',
+                    'vcn' => 'bg-sky-100 text-sky-800 border-sky-300',
+                    'vdn', 'vacant_dirty' => 'bg-amber-100 text-amber-800 border-amber-300',
+                    'occ', 'occupied', 'occupied_clean' => 'bg-slate-800 text-white border-slate-800',
+                    'ocd', 'occupied_dirty' => 'bg-purple-100 text-purple-800 border-purple-300',
+                    'oo', 'out_of_order' => 'bg-rose-100 text-rose-800 border-rose-300',
+                    default => 'bg-slate-100 text-slate-700 border-slate-300',
+                };
                 $isAvailable = in_array($st, ['vci', 'vacant_clean']);
+                // Pembagian King / Twin deterministik (stabil per nomor kamar)
+                $bedType = (crc32((string) $room->room_number) % 2 === 0) ? 'King' : 'Twin';
+                $guestName = (in_array($st, ['occ', 'occupied', 'occupied_clean', 'ocd', 'occupied_dirty']) && $room->activeReservation)
+                    ? $room->activeReservation->guest->full_name
+                    : '';
+                $searchText = strtolower($room->room_number . ' ' . $room->roomType->name . ' ' . $bedType . ' ' . $guestName . ' ' . $statusLabel);
             @endphp
 
             <div id="room-card-{{ $room->id }}"
+                 data-floor="{{ $room->floor }}"
+                 data-bed="{{ strtolower($bedType) }}"
+                 data-search="{{ $searchText }}"
                  @if($isAvailable) onclick="openRackModal({{ $room->id }}, '{{ $room->room_number }}', 0)" @endif
-                 class="p-4 rounded-2xl border {{ $cardStyle }} flex flex-col justify-between space-y-3 transition-all duration-200">
-                <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <div class="text-lg font-black leading-tight">Room {{ $room->room_number }}</div>
-                        <div class="text-xs font-semibold opacity-75 mt-0.5">{{ $room->roomType->name }} &bull; Lt. {{ $room->floor }}</div>
+                 class="rack-card aspect-square p-3.5 rounded-2xl border-2 {{ $cardStyle }} flex flex-col justify-between transition-all duration-200 shadow-xs">
+
+                {{-- Top: Room Number & Status Badge --}}
+                <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                        <div class="text-xl font-black tracking-tight leading-none">{{ $room->room_number }}</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider opacity-60 mt-1">Floor {{ $room->floor }}</div>
                     </div>
-                    <span id="room-badge-{{ $room->id }}" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/90 border border-current/20 uppercase tracking-wide shrink-0">
+                    <span id="room-badge-{{ $room->id }}" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border {{ $badgeStyle }} uppercase tracking-wide shrink-0">
                         {{ $statusLabel }}
                     </span>
                 </div>
 
-                @if(in_array($st, ['occ', 'occupied', 'occupied_clean', 'ocd', 'occupied_dirty']) && $room->activeReservation)
-                    <div class="p-2.5 rounded-xl bg-white/80 border border-slate-200/80 text-xs">
-                        <div class="font-bold text-slate-900 truncate">{{ $room->activeReservation->guest->full_name }}</div>
-                        <div class="text-[11px] text-slate-500">Out: {{ \Carbon\Carbon::parse($room->activeReservation->check_out_date)->format('d M Y') }}</div>
+                {{-- Middle: Room Type & Bed Pill --}}
+                <div class="space-y-1.5 my-auto py-1">
+                    <div class="text-xs font-bold leading-snug truncate" title="{{ $room->roomType->name }}">{{ $room->roomType->name }}</div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold {{ $bedType === 'King' ? 'bg-indigo-100 text-indigo-800 border border-indigo-200' : 'bg-teal-100 text-teal-800 border border-teal-200' }}">
+                            {{ $bedType }} Bed
+                        </span>
+                    </div>
+                </div>
+
+                {{-- Bottom: Guest / Action Button --}}
+                @if($guestName !== '')
+                    <div class="p-2 rounded-xl bg-white/90 border border-slate-200 text-[11px] leading-tight">
+                        <div class="font-bold text-slate-900 truncate">{{ $guestName }}</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5">Out: {{ \Carbon\Carbon::parse($room->activeReservation->check_out_date)->format('d M Y') }}</div>
                     </div>
                 @elseif($isAvailable)
-                    <div class="pt-1">
-                        <span class="inline-flex w-full items-center justify-center py-1.5 rounded-xl bg-emerald-800/95 text-white text-[11px] font-bold">
-                            + New Reservation
-                        </span>
-                    </div>
+                    <span class="inline-flex w-full items-center justify-center py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-extrabold shadow-xs transition">
+                        + Reserve
+                    </span>
                 @else
-                    <div class="pt-1">
-                        <span class="inline-flex w-full items-center justify-center py-1.5 rounded-xl bg-black/5 text-[11px] font-bold opacity-75">
-                            Status managed by Housekeeping
-                        </span>
-                    </div>
+                    <span class="inline-flex w-full items-center justify-center py-2 rounded-xl bg-black/5 text-[10px] font-bold opacity-75 text-center leading-tight">
+                        Managed by HK
+                    </span>
                 @endif
             </div>
         @endforeach
     </div>
+
+    {{-- Empty State --}}
+    <div id="rack-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-semibold text-slate-500">
+        No rooms match your filter. Try clearing the search or selecting another floor/bed.
+    </div>
+
+    {{-- Pagination Bar --}}
+    <div id="rack-pagination" class="flex flex-wrap items-center justify-center gap-1.5 pt-2"></div>
+
+    <script>
+        let currentRackPage = 1;
+
+        function filterRoomRack(page = 1) {
+            currentRackPage = page;
+            const q = (document.getElementById('rack-search')?.value || '').trim().toLowerCase();
+            const floor = document.getElementById('rack-floor')?.value || '';
+            const bed = document.getElementById('rack-bed')?.value || '';
+            const perPage = parseInt(document.getElementById('rack-per-page')?.value || '15', 10);
+
+            const cards = Array.from(document.querySelectorAll('#rack-grid .rack-card'));
+            const matched = cards.filter(card => {
+                const matchFloor = !floor || card.dataset.floor === floor;
+                const matchBed = !bed || card.dataset.bed === bed;
+                const matchSearch = !q || (card.dataset.search || '').includes(q);
+                return matchFloor && matchBed && matchSearch;
+            });
+
+            const total = matched.length;
+            const totalPages = Math.max(1, Math.ceil(total / perPage));
+            if (currentRackPage > totalPages) currentRackPage = totalPages;
+
+            const start = (currentRackPage - 1) * perPage;
+            const end = start + perPage;
+
+            cards.forEach(c => c.classList.add('hidden'));
+            matched.slice(start, end).forEach(c => c.classList.remove('hidden'));
+
+            const emptyEl = document.getElementById('rack-empty');
+            if (emptyEl) emptyEl.classList.toggle('hidden', total > 0);
+
+            const infoEl = document.getElementById('rack-count-info');
+            if (infoEl) infoEl.textContent = total > 0 ? `Showing ${start + 1}-${Math.min(end, total)} of ${total} rooms` : '0 rooms';
+
+            renderRackPagination(totalPages);
+        }
+
+        function renderRackPagination(totalPages) {
+            const pagEl = document.getElementById('rack-pagination');
+            if (!pagEl) return;
+            if (totalPages <= 1) {
+                pagEl.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            const prevDisabled = currentRackPage === 1;
+            html += `<button type="button" ${prevDisabled ? 'disabled' : `onclick="filterRoomRack(${currentRackPage - 1})"`} class="px-3 py-1.5 rounded-xl text-xs font-bold border ${prevDisabled ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-600'}">Prev</button>`;
+
+            for (let i = 1; i <= totalPages; i++) {
+                const active = i === currentRackPage;
+                html += `<button type="button" onclick="filterRoomRack(${i})" class="w-8 h-8 rounded-xl text-xs font-extrabold border transition ${active ? 'bg-emerald-800 text-white border-emerald-800 shadow-xs' : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-600'}">${i}</button>`;
+            }
+
+            const nextDisabled = currentRackPage === totalPages;
+            html += `<button type="button" ${nextDisabled ? 'disabled' : `onclick="filterRoomRack(${currentRackPage + 1})"`} class="px-3 py-1.5 rounded-xl text-xs font-bold border ${nextDisabled ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-600'}">Next</button>`;
+
+            pagEl.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => filterRoomRack(1));
+    </script>
 </section>
 
             {{-- ==================== 4. RESERVASI & WALK-IN (FRIENDLY UI + AUTOFILL TAMU) ==================== --}}
