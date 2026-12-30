@@ -405,7 +405,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                 <button type="button" onclick="window.handleSidebarToggle()" class="lg:hidden text-emerald-200 hover:text-white p-1">✕</button>
             </div>
 
-            <div class="px-3 pt-2.5 pb-1 flex items-center justify-between"><span class="sidebar-label text-[10px] font-bold uppercase tracking-widest text-emerald-300/60">Navigasi Terpadu</span>
+            <div class="px-3 pt-2.5 pb-1 flex items-center justify-between"><span class="sidebar-label text-[10px] font-bold uppercase tracking-widest text-emerald-300/60">INTEGRATED NAVIGATION</span>
                 <button type="button" onclick="window.toggleDesktopSidebarMini()" title="Perkecil / Perlebar Sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-950/60 text-emerald-200 hover:bg-emerald-700 hover:text-white transition mx-auto lg:mx-0"><svg id="sidebar-collapse-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
                     </svg>
@@ -414,7 +414,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
             <nav class="p-3 pt-1 space-y-2 text-sm">
                 {{-- 1. RECAP & ACADEMIC --}}
-                <div class="sidebar-group" data-group="rekap-akademik"><button type="button" onclick="toggleSidebarGroup('rekap-akademik', this)" title="Rekapitulasi & Akademik" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-emerald-950/70 border border-emerald-700/70 hover:bg-emerald-950 transition"><span class="sidebar-label truncate">Rekapitulasi & Akademik</span>
+                <div class="sidebar-group" data-group="rekap-akademik"><button type="button" onclick="toggleSidebarGroup('rekap-akademik', this)" title="RECAP & ACADEMIC" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-emerald-950/70 border border-emerald-700/70 hover:bg-emerald-950 transition"><span class="sidebar-label truncate">RECAP & ACADEMIC</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -426,7 +426,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                 </div>
 
                 {{-- 2. FRONT OFFICE OPERATIONS --}}
-                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="Operasional Front Office" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Front Office</span>
+                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="FRONT OFFICE OPERATIONS" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">FRONT OFFICE OPERATIONS</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -456,7 +456,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                 </div>
 
                 {{-- 4. HOUSEKEEPING OPERATIONS --}}
-                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-hk"><button type="button" onclick="toggleSidebarGroup('modul-hk', this)" title="Operasional Housekeeping" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Housekeeping</span>
+                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-hk"><button type="button" onclick="toggleSidebarGroup('modul-hk', this)" title="HOUSEKEEPING OPERATIONS" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">HOUSEKEEPING OPERATIONS</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -535,23 +535,23 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             {{-- ==================== 1. DASHBOARD UTAMA TERINTEGRASI ==================== --}}
             <section id="tab-dashboard" class="tab-panel space-y-6">
                 {{-- Kartu KPI Utama --}}
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"><div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Pelunasan Today</div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"><div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Today's Settlement</div>
                         <div class="text-lg md:text-2xl font-extrabold text-emerald-700 mt-1">Rp {{ number_format($stats['today_revenue'], 0, ',', '.') }}</div>
                         <div class="text-[11px] text-slate-500 mt-1">Auto-recorded from Folio</div>
                     </div>
 
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Sisa Tagihan Berjalan</div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Outstanding Balance</div>
                         <div class="text-lg md:text-2xl font-extrabold text-amber-600 mt-1">Rp {{ number_format($stats['outstanding_balance'], 0, ',', '.') }}</div>
                         <div class="text-[11px] text-slate-500 mt-1">Dari {{ $stats['inhouse_count'] }} In-House rooms</div>
                     </div>
 
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Okupansi Rooms</div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Room Occupancy</div>
                         <div class="text-lg md:text-2xl font-extrabold text-slate-900 mt-1">{{ $stats['occupied'] }} <span class="text-sm font-semibold text-slate-400">/ {{ $stats['total_rooms'] }} Rooms</span></div>
                         <div class="text-[11px] text-emerald-700 font-semibold mt-1">{{ $stats['vacant_clean'] }} Ready to Sell &bull; {{ $stats['vacant_dirty'] }} Dirty</div>
                     </div>
 
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Pengajar Active</div>
-                        <div class="text-lg md:text-2xl font-extrabold text-indigo-700 mt-1">{{ $activeAttendances->count() }} <span class="text-sm font-semibold text-slate-400">Sesi</span></div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Active Instructor</div>
+                        <div class="text-lg md:text-2xl font-extrabold text-indigo-700 mt-1">{{ $activeAttendances->count() }} <span class="text-sm font-semibold text-slate-400">Sessions</span></div>
                         <div class="text-[11px] text-slate-500 mt-1"><button onclick="switchTab('lecturer-attendance')" class="text-indigo-700 font-bold hover:underline">Manage Instructor Attendance →</button>
                         </div>
                     </div>
@@ -583,11 +583,11 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                         <div class="overflow-x-auto"><table class="w-full text-left text-xs">
                                 <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                                     <tr>
-                                        <th class="p-2.5">Room & Tamu</th>
-                                        <th class="p-2.5">Jadwal Inap</th>
+                                        <th class="p-2.5">Room & Guest</th>
+                                        <th class="p-2.5">Stay Dates</th>
                                         <th class="p-2.5">Status</th>
-                                        <th class="p-2.5 text-right">Saldo Tagihan</th>
-                                        <th class="p-2.5 text-right">Aksi Cepat</th>
+                                        <th class="p-2.5 text-right">Balance</th>
+                                        <th class="p-2.5 text-right">Quick Action</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100">
@@ -649,11 +649,11 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     <div class="overflow-x-auto"><table class="w-full text-left text-xs">
                             <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                                 <tr>
-                                    <th class="p-2.5">Waktu</th>
-                                    <th class="p-2.5">Room & Tamu</th>
-                                    <th class="p-2.5">Keterangan Pelunasan</th>
-                                    <th class="p-2.5">Metode</th>
-                                    <th class="p-2.5 text-right">Nominal Masuk</th>
+                                    <th class="p-2.5">Time</th>
+                                    <th class="p-2.5">Room & Guest</th>
+                                    <th class="p-2.5">Payment Description</th>
+                                    <th class="p-2.5">Method</th>
+                                    <th class="p-2.5 text-right">Amount Paid</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
@@ -886,15 +886,15 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
                             {{-- KARTU RINGKASAN REKAPITULASI --}}
                             <div class="grid grid-cols-3 gap-2.5"><div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold uppercase text-emerald-700">Present</div>
-                                    <div class="text-lg font-black text-emerald-950">{{ $attendanceRecap['mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
+                                    <div class="text-lg font-black text-emerald-950">{{ $attendanceRecap['mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sessions</span></div>
                                     <div class="text-[10px] font-semibold text-emerald-800">{{ $recapHours }}j {{ $recapMins }}m total</div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-red-50/80 border border-red-200"><div class="text-[10px] font-bold uppercase text-rose-700">Absent</div>
-                                    <div class="text-lg font-black text-rose-900">{{ $attendanceRecap['tidak_mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
+                                    <div class="text-lg font-black text-rose-900">{{ $attendanceRecap['tidak_mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sessions</span></div>
                                     <div class="text-[10px] font-semibold text-rose-700">Kelas kosong</div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-[10px] font-bold uppercase text-amber-800">Izin / Substituted</div>
-                                    <div class="text-lg font-black text-amber-950">{{ $attendanceRecap['izin_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
+                                    <div class="text-lg font-black text-amber-950">{{ $attendanceRecap['izin_count'] ?? 0 }} <span class="text-xs font-bold">Sessions</span></div>
                                     <div class="text-[10px] font-semibold text-amber-800">Tercatat alasan</div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-slate-900 text-white"><div class="text-[10px] font-bold uppercase text-amber-300">Rasio Kehadiran</div>
@@ -967,7 +967,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                                 </button>
                                                             </form>
                                                         @else
-                                                            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold" title="Sesi telah selesai & dikunci">Done</span>
+                                                            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold" title="Sessions telah selesai & dikunci">Done</span>
                                                         @endif
                                                         @if(in_array(auth()->user()->role, ['admin', 'master']))
                                                     <form action="{{ route('fo.lecturer.destroy', $att, false) }}" method="POST" data-no-ajax="true" class="inline">
@@ -1387,7 +1387,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     <th class="p-2.5">Tanggal & Jam</th>
                                     <th class="p-2.5">Tamu & Rooms</th>
                                     <th class="p-2.5">Rincian Pelunasan</th>
-                                    <th class="p-2.5">Metode</th>
+                                    <th class="p-2.5">Method</th>
                                     <th class="p-2.5 text-right">Jumlah Diterima</th>
                                 </tr>
                             </thead>
@@ -1681,7 +1681,7 @@ function _legacy_handleSidebarToggle() {
         const willMinimize = !sb.classList.contains('is-minimized');
         sb.classList.toggle('is-minimized', willMinimize);
         try { localStorage.setItem('hms_sidebar_mini', willMinimize ? '1' : '0'); } catch (e) {}
-        if (typeof closeSidebarPopover === 'function') closeSidebarPopover();
+        if (typeof cloSessionsdebarPopover === 'function') cloSessionsdebarPopover();
     }
 }
 
@@ -2326,10 +2326,10 @@ window.toggleDesktopSidebarMini = function() {
     const willMinimize = !sb.classList.contains('is-minimized');
     sb.classList.toggle('is-minimized', willMinimize);
     try { localStorage.setItem('hms_sidebar_mini', willMinimize ? '1' : '0'); } catch (e) {}
-    window.closeSidebarPopover();
+    window.cloSessionsdebarPopover();
 };
 
-window.closeSidebarPopover = function() {
+window.cloSessionsdebarPopover = function() {
     const pop = document.getElementById('sidebar-mini-popover');
     if (pop) pop.classList.add('hidden');
 };
@@ -2349,7 +2349,7 @@ window.toggleSidebarGroup = function(groupName, btnEl) {
         if (!pop || !popTitle || !popItems) return;
 
         if (!pop.classList.contains('hidden') && pop.dataset.activeGroup === groupName) {
-            window.closeSidebarPopover();
+            window.cloSessionsdebarPopover();
             return;
         }
 
@@ -2366,7 +2366,7 @@ window.toggleSidebarGroup = function(groupName, btnEl) {
                 });
                 clone.classList.remove('justify-center');
                 clone.classList.add('w-full', 'flex', 'items-center', 'gap-2.5', 'px-3', 'py-2', 'rounded-xl', 'text-left');
-                clone.addEventListener('click', function() { window.closeSidebarPopover(); });
+                clone.addEventListener('click', function() { window.cloSessionsdebarPopover(); });
                 popItems.appendChild(clone);
             });
         }
@@ -2419,7 +2419,7 @@ window.toggleSidebarGroup = function(groupName, btnEl) {
         const pop = document.getElementById('sidebar-mini-popover');
         if (!pop || pop.classList.contains('hidden')) return;
         if (!pop.contains(e.target) && !e.target.closest('.sidebar-group-btn')) {
-            if (typeof window.closeSidebarPopover === 'function') window.closeSidebarPopover();
+            if (typeof window.cloSessionsdebarPopover === 'function') window.cloSessionsdebarPopover();
         }
     });
 })();
@@ -2582,7 +2582,7 @@ setInterval(function() {
             </div>
             <div class="space-y-1"><h3 id="hms-act-title" class="text-base font-extrabold text-slate-900">Konfirmasi Check-Out Mengajar</h3>
                 <p id="hms-act-msg" class="text-xs text-slate-600 leading-relaxed">
-                    Apakah Anda yakin ingin menyelesaikan sesi mengajar ini?
+                    Apakah Anda yakin ingin menyelesaikan Sessions mengajar ini?
                 </p>
             </div>
         </div>
