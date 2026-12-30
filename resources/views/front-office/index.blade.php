@@ -2056,6 +2056,90 @@ function selectResSource(btn, key) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
+            function glPrintFolio(raw) {
+                const g = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                const fmt = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+                const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                const refCode = 'FOLIO-' + Date.now().toString().slice(-6);
+                const statusText = g.is_paid ? 'LUNAS' : 'BELUM LUNAS';
+                const statusColor = g.is_paid ? '#065f46' : '#be123c';
+                const statusBg = g.is_paid ? '#ecfdf5' : '#fff1f2';
+                const rows = (g.items && g.items.length)
+                    ? g.items.map(it => `<tr>
+                        <td>${it.date}</td>
+                        <td>${it.description}${it.method ? ' (' + it.method + ')' : ''}</td>
+                        <td class="num">${it.type === 'charge' ? fmt(it.amount) : '-'}</td>
+                        <td class="num">${it.type === 'payment' ? fmt(it.amount) : '-'}</td>
+                      </tr>`).join('')
+                    : `<tr><td colspan="4" style="text-align:center;color:#64748b;">Belum ada transaksi folio</td></tr>`;
+
+                const w = window.open('', '_blank', 'width=900,height=720');
+                w.document.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Guest Folio - ${g.full_name}</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #0f172a; margin: 0; padding: 12px; font-size: 12px; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #065f46; padding-bottom: 10px; margin-bottom: 14px; }
+  .header h1 { margin: 0; font-size: 18px; color: #065f46; }
+  .header p { margin: 2px 0 0; font-size: 11px; color: #475569; }
+  .badge { background: ${statusBg}; border: 1.5px solid ${statusColor}; color: ${statusColor}; padding: 6px 12px; font-weight: bold; font-size: 12px; border-radius: 6px; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; margin-bottom: 14px; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 10px; }
+  th { background: #f1f5f9; text-transform: uppercase; font-size: 11px; text-align: left; }
+  td.num, th.num { text-align: right; }
+  .summary td { background: #f8fafc; }
+  .balance-row td { font-weight: bold; background: #ecfdf5; font-size: 13px; }
+  .actions { margin-top: 16px; text-align: right; }
+  .actions button { padding: 8px 16px; background: #065f46; color: #fff; border: 0; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  @media print { .actions { display: none; } body { padding: 0; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>PMS — Room Division Prodi Perhotelan</h1>
+      <p>GUEST FOLIO (A4) — Otomatisasi Tagihan &amp; Pembayaran</p>
+    </div>
+    <div class="badge">STATUS: ${statusText}</div>
+  </div>
+  <div class="meta">
+    <div><strong>Guest Name:</strong> ${g.full_name}</div>
+    <div><strong>No. Folio:</strong> ${refCode}</div>
+    <div><strong>ID / Passport:</strong> ${g.id_number || '-'}</div>
+    <div><strong>Room:</strong> ${g.room_number || '-'}</div>
+    <div><strong>Check-In / Out:</strong> ${g.check_in} — ${g.check_out}</div>
+    <div><strong>Tanggal Cetak:</strong> ${today}</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%">Tanggal</th>
+        <th>Keterangan Transaksi</th>
+        <th class="num" style="width:20%">Charge (Debit)</th>
+        <th class="num" style="width:20%">Payment (Kredit)</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rows}
+      <tr class="summary"><td colspan="2"><strong>Subtotal Charges</strong></td><td class="num"><strong>${fmt(g.subtotal)}</strong></td><td class="num">-</td></tr>
+      <tr class="summary"><td colspan="2">Service Charge (10%)</td><td class="num">${fmt(g.service)}</td><td class="num">-</td></tr>
+      <tr class="summary"><td colspan="2">Pajak / Tax PB1 (11%)</td><td class="num">${fmt(g.tax)}</td><td class="num">-</td></tr>
+      <tr class="summary"><td colspan="2"><strong>Grand Total</strong></td><td class="num"><strong>${fmt(g.grand_total)}</strong></td><td class="num"><strong>${fmt(g.payments)}</strong></td></tr>
+      <tr class="balance-row"><td colspan="3">BALANCE (Sisa Tagihan)</td><td class="num">${fmt(g.balance)}</td></tr>
+    </tbody>
+  </table>
+  <div class="actions">
+    <button onclick="window.print()">Print / Save as PDF (A4)</button>
+  </div>
+</body>
+</html>`);
+                w.document.close();
+            }
+
             function glPrintBill(raw, billNo) {
                 const g = typeof raw === 'string' ? JSON.parse(raw) : raw;
                 const titles = {

@@ -82,6 +82,9 @@ class FrontOfficeController extends Controller
             ->get();
 
         $guests = Guest::withCount('reservations')
+            ->with(['reservations' => function ($q) {
+                $q->latest()->with(['folioItems', 'room']);
+            }])
             ->latest()
             ->get();
 
