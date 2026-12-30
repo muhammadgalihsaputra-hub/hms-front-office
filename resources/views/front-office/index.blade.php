@@ -1285,7 +1285,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 </div>
 
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1">OTA / Group Agency Name (If any)</label>
-                                    <select name="ota_name" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:outline-none">
+                                    <select name="ota_or_group_name" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:outline-none">
     <option value="">— Select OTA —</option>
     <option value="Traveloka">Traveloka</option>
     <option value="Agoda">Agoda</option>
