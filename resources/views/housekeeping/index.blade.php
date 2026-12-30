@@ -195,7 +195,7 @@
         .room-grid,
         [class*="grid-cols-"]:has(.room-card),
         [class*="grid-cols-"]:has([data-room-status]) {
-            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
             gap: 1rem !important;
         }
     }
@@ -298,11 +298,21 @@
         /* Geser konten kanan agar tidak tertutup sidebar */
         main,
         .main-content,
-        #main-content,
-        header {
+        #main-content {
             margin-left: 260px !important;
             width: calc(100% - 260px) !important;
             max-width: calc(100% - 260px) !important;
+        }
+        aside.sidebar-mini,
+        #app-sidebar.sidebar-mini {
+            width: 5.25rem !important;
+        }
+        aside.sidebar-mini ~ * main,
+        #app-sidebar.sidebar-mini ~ * main,
+        body:has(#app-sidebar.sidebar-mini) main {
+            margin-left: 5.25rem !important;
+            width: calc(100% - 5.25rem) !important;
+            max-width: calc(100% - 5.25rem) !important;
         }
     }
 </style>
@@ -451,8 +461,8 @@
     @include("layouts.sidebar")
 
     {{-- MAIN CONTENT AREA --}}
-    <main class="flex-1 min-w-0 p-4 lg:p-7 space-y-6">
-        <header class="bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20">
+    <div class="flex-1 min-w-0 flex flex-col">
+        <header class="w-full bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20">
             <div class="flex items-center gap-3"><button onclick="window.handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition">☰</button>
                 <div><h1 id="hkPageTitle" class="text-base md:text-lg font-extrabold text-slate-900">Room Status Board</h1>
                     <p class="text-[11px] text-slate-500 hidden sm:block">Housekeeping Room Status Board — PMS</p>
@@ -480,6 +490,7 @@
                 </span>
             </div>
         </header>
+    <main class="flex-1 min-w-0 p-4 lg:p-7 space-y-6">
 
         {{-- KPI SUMMARY CARDS --}}
         <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
