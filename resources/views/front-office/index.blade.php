@@ -420,7 +420,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Main Dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Main Dashboard</span></button>
+                    <div class="sidebar-group-items mt-1.5 space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Beranda" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Beranda</span></button>
                         <button type="button" onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Active</span></button>
                     </div>
                 </div>
