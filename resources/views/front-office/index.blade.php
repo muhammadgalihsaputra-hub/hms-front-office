@@ -413,18 +413,10 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             </div>
 
             <nav class="p-3 pt-1 space-y-2 text-sm">
-                {{-- 1. RECAP & ACADEMIC --}}
-                <div class="sidebar-group" data-group="rekap-akademik"><button type="button" onclick="toggleSidebarGroup('rekap-akademik', this)" title="RECAP & ACADEMIC" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-emerald-950/70 border border-emerald-700/70 hover:bg-emerald-950 transition"><span class="sidebar-label truncate">RECAP & ACADEMIC</span>
-                        <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
-                        <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Beranda" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Beranda</span></button>
+                {{-- 1. BERANDA & INSTRUCTOR ATTENDANCE (STANDALONE) --}}
+                <div class="space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Beranda" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Beranda</span></button>
                         <button type="button" onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Active</span></button>
                     </div>
-                </div>
-
                 {{-- 2. FRONT OFFICE OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="FRONT OFFICE OPERATIONS" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">FRONT OFFICE OPERATIONS</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
