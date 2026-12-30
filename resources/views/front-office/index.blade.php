@@ -1275,25 +1275,63 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     </div>
                                 </div>
 
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Booking Source</label>
-                                    <input type="hidden" name="booking_source" id="res-source-input" value="walk_in">
-                                    <div class="grid grid-cols-3 gap-2.5">@foreach(['walk_in' => 'Walk-In', 'individual' => 'Direct', 'ota' => 'OTA', 'group' => 'Corporate / Group'] as $srcKey => $srcLabel)
-                                            <button type="button" onclick="pickBookingSource(this, '{{ $srcKey }}')" class="src-card py-2 px-2 rounded-xl text-[11px] font-bold border {{ $srcKey === 'walk_in' ? 'border-2 border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-white text-slate-600' }}">{{ $srcLabel }}
-                                            </button>
-                                        @endforeach
-                                    </div>
-                                </div>
+                                <div>
+    <label class="block text-xs font-bold text-slate-700 mb-1.5">Source</label>
+    <input type="hidden" name="booking_source" id="res-source-input" value="walk_in">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="selectResSource(this, 'walk_in')" class="src-card py-2 px-2 rounded-xl text-[11px] font-bold border border-2 border-emerald-600 bg-emerald-50 text-emerald-900">Walk-In</button>
+        <button type="button" onclick="selectResSource(this, 'individual')" class="src-card py-2 px-2 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-600">Direct Booking</button>
+        <button type="button" onclick="selectResSource(this, 'phone')" class="src-card py-2 px-2 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-600">Phone</button>
+        <button type="button" onclick="selectResSource(this, 'ota')" class="src-card py-2 px-2 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-600">OTA</button>
+    </div>
 
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1">OTA / Group Agency Name (If any)</label>
-                                    <select name="ota_or_group_name" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:outline-none">
-    <option value="">— Select OTA —</option>
-    <option value="Traveloka">Traveloka</option>
-    <option value="Agoda">Agoda</option>
-    <option value="Tiket.com">Tiket.com</option>
-    <option value="Booking.com">Booking.com</option>
-    <option value="Expedia">Expedia</option>
-</select>
-                                </div>
+    <div id="ota-dropdown-wrap" class="mt-2.5 hidden">
+        <select name="ota_or_group_name" id="ota-or-group-select" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:outline-none">
+            <option value="">— Select OTA —</option>
+            <option value="Traveloka">Traveloka</option>
+            <option value="Agoda">Agoda</option>
+            <option value="Tiket.com">Tiket.com</option>
+            <option value="Booking.com">Booking.com</option>
+            <option value="Expedia">Expedia</option>
+        </select>
+    </div>
+    <input type="hidden" id="phone-source-flag" value="">
+</div>
+
+<script>
+function selectResSource(btn, key) {
+    document.querySelectorAll('.src-card').forEach(b => {
+        b.classList.remove('border-2', 'border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+        b.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
+    });
+    btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+    btn.classList.add('border-2', 'border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+
+    const input = document.getElementById('res-source-input');
+    const otaWrap = document.getElementById('ota-dropdown-wrap');
+    const otaSelect = document.getElementById('ota-or-group-select');
+
+    if (key === 'ota') {
+        input.value = 'ota';
+        otaWrap.classList.remove('hidden');
+        if (otaSelect.value === 'Phone') otaSelect.value = '';
+    } else if (key === 'phone') {
+        input.value = 'individual';
+        otaWrap.classList.add('hidden');
+        // Pastikan nilai "Phone" ikut terkirim lewat ota_or_group_name
+        let phoneOpt = Array.from(otaSelect.options).find(o => o.value === 'Phone');
+        if (!phoneOpt) {
+            phoneOpt = new Option('Phone', 'Phone');
+            otaSelect.add(phoneOpt);
+        }
+        otaSelect.value = 'Phone';
+    } else {
+        input.value = key;
+        otaWrap.classList.add('hidden');
+        otaSelect.value = '';
+    }
+}
+</script>
                             </div>
 
                             {{-- Kolom Kanan: Pilih Rooms, Tanggal & Paket Tarif --}}
