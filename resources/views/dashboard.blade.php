@@ -223,7 +223,7 @@
             {{-- Kartu Housekeeping --}}
             <a href="{{ route('hk.index') }}" class="group bg-white text-slate-900 rounded-3xl p-8 shadow-xl border border-slate-100 hover:-translate-y-1 hover:shadow-2xl transition-all duration-200 flex flex-col items-center text-center">
                 <div class="text-2xl font-extrabold text-slate-900 mb-2">Housekeeping</div>
-                <p class="text-xs text-slate-500 mb-6">Room Status Board &amp; Pengaturan Status Kamar</p>
+                <p class="text-xs text-slate-500 mb-6">Room Status Board &amp; Pengaturan Status Rooms</p>
                 <span class="px-6 py-2.5 rounded-xl bg-slate-900 group-hover:bg-slate-800 text-white text-sm font-bold transition shadow-sm">
                     Masuk Housekeeping
                 </span>

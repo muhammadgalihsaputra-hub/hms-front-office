@@ -74,19 +74,19 @@ function smoothGoBack(fallbackUrl) {
             </div>
 
             <nav class="p-3 pt-1 space-y-2 text-sm">
-                {{-- 1. REKAPITULASI & AKADEMIK --}}
+                {{-- 1. RECAP & ACADEMIC --}}
                 <div class="sidebar-group" data-group="rekap-akademik"><button type="button" onclick="toggleSidebarGroup('rekap-akademik', this)" title="Rekapitulasi & Akademik" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Rekapitulasi & Akademik</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><a href="{{ route('fo.index') }}#dashboard" title="Dashboard Utama" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Dashboard Utama</span></a>
-                        <a href="{{ route('fo.index') }}#lecturer-attendance" title="Presensi Pengajar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Presensi Pengajar</span></a>
+                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><a href="{{ route('fo.index') }}#dashboard" title="Main Dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Main Dashboard</span></a>
+                        <a href="{{ route('fo.index') }}#lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span></a>
                     </div>
                 </div>
 
-                {{-- 2. OPERASIONAL FRONT OFFICE --}}
+                {{-- 2. FRONT OFFICE OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="Operasional Front Office" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Front Office</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -116,7 +116,7 @@ function smoothGoBack(fallbackUrl) {
                     </div>
                 </div>
 
-                {{-- 4. OPERASIONAL HOUSEKEEPING --}}
+                {{-- 4. HOUSEKEEPING OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-hk"><button type="button" onclick="toggleSidebarGroup('modul-hk', this)" title="Operasional Housekeeping" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Housekeeping</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -194,7 +194,7 @@ function smoothGoBack(fallbackUrl) {
         @endif
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">{{-- KOLOM KIRI (4 KOLOM): PILIH TAMU & STATUS PELUNASAN --}}
-            <div class="lg:col-span-4 space-y-3"><div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div><h2 class="text-sm font-extrabold text-slate-900">Pilih Tamu Aktif ({{ $activeReservations->count() }})</h2>
+            <div class="lg:col-span-4 space-y-3"><div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div><h2 class="text-sm font-extrabold text-slate-900">Pilih Tamu Active ({{ $activeReservations->count() }})</h2>
                         <p class="text-[11px] text-slate-500">Klik tamu untuk melihat rincian charge & riwayat cicilan pembayaran</p>
                     </div>
 
@@ -204,7 +204,7 @@ function smoothGoBack(fallbackUrl) {
                                 $isSelected = $selectedReservation && $selectedReservation->id === $r->id;
                             @endphp
                             <a href="{{ route('fo.payments.index', ['reservation_id' => $r->id]) }}" class="block p-3.5 rounded-2xl border transition {{ $isSelected ? 'border-2 border-emerald-600 bg-emerald-50/70 shadow-xs' : 'border-slate-200 bg-white hover:border-emerald-400' }}">
-                                <div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">Kamar {{ $r->room->room_number }}</span>
+                                <div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">Room {{ $r->room->room_number }}</span>
                                     @if($bal > 0)
                                         <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">BELUM LUNAS</span>
                                     @else
@@ -238,7 +238,7 @@ function smoothGoBack(fallbackUrl) {
                     @endphp
 
                     {{-- Kartu Ringkasan Tagihan & Progres Pelunasan --}}
-                    <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-sm space-y-4"><div class="flex flex-wrap items-start justify-between gap-3"><div><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-xs font-extrabold">Kamar {{ $selectedReservation->room->room_number }}</span>
+                    <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-sm space-y-4"><div class="flex flex-wrap items-start justify-between gap-3"><div><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-xs font-extrabold">Room {{ $selectedReservation->room->room_number }}</span>
                                     <h2 class="text-base font-extrabold">{{ $selectedReservation->guest->full_name }}</h2>
                                     <span class="text-xs text-amber-300 font-bold">({{ $selectedReservation->booking_code }})</span>
                                 </div>
@@ -269,7 +269,7 @@ function smoothGoBack(fallbackUrl) {
                         </div>
 
                         {{-- 3 Angka Kunci Settlement --}}
-                        <div class="grid grid-cols-3 gap-3 pt-2 border-t border-slate-800"><div class="p-3 rounded-xl bg-slate-800/80"><div class="text-[10px] uppercase text-slate-400 font-bold">Total Charge (Kamar + Tambahan)</div>
+                        <div class="grid grid-cols-3 gap-3 pt-2 border-t border-slate-800"><div class="p-3 rounded-xl bg-slate-800/80"><div class="text-[10px] uppercase text-slate-400 font-bold">Total Charge (Room + Tambahan)</div>
                                 <div class="text-sm md:text-base font-extrabold text-white mt-0.5">Rp {{ number_format($totalCharge, 0, ',', '.') }}</div>
                             </div>
                             <div class="p-3 rounded-xl bg-slate-800/80"><div class="text-[10px] uppercase text-emerald-300 font-bold">Sudah Dibayar ({{ $paymentCount }}x Termin)</div>

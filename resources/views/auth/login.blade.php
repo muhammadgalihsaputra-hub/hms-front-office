@@ -196,7 +196,7 @@
             @endif
 
             <div>
-                <label class="block text-xs font-extrabold text-slate-700 mb-1">Email atau NIM</label>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">Email or Student ID</label>
                 <input type="text" name="email" value="{{ old('email') }}" required autofocus
                     placeholder="Masukkan email atau NIM"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
@@ -211,17 +211,17 @@
 
             <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
                 <input type="checkbox" name="remember" class="rounded border-slate-300 text-emerald-700 focus:ring-emerald-600">
-                <span>Ingat sesi login</span>
+                <span>Remember me</span>
             </label>
 
             <button type="submit"
                 class="w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-sm transition shadow-sm">
-                Masuk ke Sistem PMS
+                Sign In to PMS
             </button>
 
             <p class="text-center text-xs text-slate-500 pt-2">
-                Belum punya akun?
-                <a href="{{ route('register', [], false) }}" class="font-extrabold text-emerald-800 hover:underline">Daftar Akun Baru</a>
+                Don't have an account?
+                <a href="{{ route('register', [], false) }}" class="font-extrabold text-emerald-800 hover:underline">Register New Account</a>
             </p>
         </form>
     </div>

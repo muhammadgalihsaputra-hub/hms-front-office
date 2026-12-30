@@ -74,19 +74,19 @@ function smoothGoBack(fallbackUrl) {
             </div>
 
             <nav class="p-3 pt-1 space-y-2 text-sm">
-                {{-- 1. REKAPITULASI & AKADEMIK --}}
+                {{-- 1. RECAP & ACADEMIC --}}
                 <div class="sidebar-group" data-group="rekap-akademik"><button type="button" onclick="toggleSidebarGroup('rekap-akademik', this)" title="Rekapitulasi & Akademik" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Rekapitulasi & Akademik</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><a href="{{ route('fo.index') }}#dashboard" title="Dashboard Utama" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Dashboard Utama</span></a>
-                        <a href="{{ route('fo.index') }}#lecturer-attendance" title="Presensi Pengajar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Presensi Pengajar</span></a>
+                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><a href="{{ route('fo.index') }}#dashboard" title="Main Dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Main Dashboard</span></a>
+                        <a href="{{ route('fo.index') }}#lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span></a>
                     </div>
                 </div>
 
-                {{-- 2. OPERASIONAL FRONT OFFICE --}}
+                {{-- 2. FRONT OFFICE OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="Operasional Front Office" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Front Office</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -116,7 +116,7 @@ function smoothGoBack(fallbackUrl) {
                     </div>
                 </div>
 
-                {{-- 4. OPERASIONAL HOUSEKEEPING --}}
+                {{-- 4. HOUSEKEEPING OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-hk"><button type="button" onclick="toggleSidebarGroup('modul-hk', this)" title="Operasional Housekeeping" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Housekeeping</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -213,7 +213,7 @@ function smoothGoBack(fallbackUrl) {
             </form>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><h2 class="text-sm font-extrabold text-slate-900">Daftar Indikator Charge Aktif ({{ $chargeIndicators->count() }})</h2>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><h2 class="text-sm font-extrabold text-slate-900">Daftar Indikator Charge Active ({{ $chargeIndicators->count() }})</h2>
             <div class="overflow-x-auto"><table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                         <tr>

@@ -30,7 +30,7 @@
     #app-sidebar [data-group="master-akun"] { display: none !important; }
     #app-sidebar [data-group="modul-hk"] .sidebar-group-items { display: block !important; }
 
-    /* 7 Warna Status Kamar Standar Bu Ayu */
+    /* 7 Warna Status Room Standar Bu Ayu */
     [data-room-status="vci"], [data-room-status="vacant_clean"] { background-color: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
     [data-room-status="vdi"] { background-color: #dcfce7 !important; border-color: #4ade80 !important; color: #14532d !important; }
     [data-room-status="vcn"] { background-color: #e0f2fe !important; border-color: #38bdf8 !important; color: #0c4a6e !important; }
@@ -451,7 +451,7 @@
                     <select id="edit-report-room" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                         <option value="">Area Umum / Non-Kamar</option>
                         @foreach($rooms as $r)
-                            <option value="{{ $r->id }}">Kamar {{ $r->room_number }}</option>
+                            <option value="{{ $r->id }}">Room {{ $r->room_number }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -519,19 +519,19 @@
             </div>
 
             <nav class="p-3 pt-1 space-y-2 text-sm">
-                {{-- 1. REKAPITULASI & AKADEMIK --}}
+                {{-- 1. RECAP & ACADEMIC --}}
                 <div class="sidebar-group" data-group="rekap-akademik"><button type="button" onclick="toggleSidebarGroup('rekap-akademik', this)" title="Rekapitulasi & Akademik" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Rekapitulasi & Akademik</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><a href="{{ route('fo.index') }}#dashboard" title="Dashboard Utama" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Dashboard Utama</span></a>
-                        <a href="{{ route('fo.index') }}#lecturer-attendance" title="Presensi Pengajar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Presensi Pengajar</span></a>
+                    <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><a href="{{ route('fo.index') }}#dashboard" title="Main Dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Main Dashboard</span></a>
+                        <a href="{{ route('fo.index') }}#lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span></a>
                     </div>
                 </div>
 
-                {{-- 2. OPERASIONAL FRONT OFFICE --}}
+                {{-- 2. FRONT OFFICE OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="Operasional Front Office" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Front Office</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -565,7 +565,7 @@
                     </div>
                 </div>
 
-                {{-- 4. OPERASIONAL HOUSEKEEPING --}}
+                {{-- 4. HOUSEKEEPING OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-hk"><button type="button" onclick="toggleSidebarGroup('modul-hk', this)" title="Operasional Housekeeping" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-emerald-950/70 border border-emerald-700/70 hover:bg-emerald-950 transition"><span class="sidebar-label truncate">Operasional Housekeeping</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -644,11 +644,11 @@
 
         {{-- KPI SUMMARY CARDS --}}
         <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs"><div class="text-[11px] font-bold text-slate-400 uppercase">Total Kamar</div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs"><div class="text-[11px] font-bold text-slate-400 uppercase">Total Rooms</div>
                 <div class="text-2xl font-black text-slate-800 mt-1">{{ $stats['total_rooms'] }}</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Total Kamar</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Total Rooms</div>
             </div>
-            <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 shadow-xs"><div class="text-[11px] font-bold text-emerald-700 uppercase">Siap Jual (VCI)</div>
+            <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 shadow-xs"><div class="text-[11px] font-bold text-emerald-700 uppercase">Ready to Sell (VCI)</div>
                 <div class="text-2xl font-black text-emerald-800 mt-1">{{ $stats['vacant_clean'] }}</div>
                 <div class="text-[11px] text-emerald-600 mt-0.5">Vacant Clean Inspected</div>
             </div>
@@ -672,7 +672,7 @@
 
         {{-- TAB 1: ROOM STATUS BOARD --}}
         <section id="tab-room-status" class="hk-tab-panel space-y-5">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs"><div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h2 class="text-base font-extrabold text-slate-900">Room Status Board (Status Kebersihan Kamar)</h2>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs"><div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h2 class="text-base font-extrabold text-slate-900">Room Status Board (Status Kebersihan Rooms)</h2>
                         <p class="text-xs text-slate-500">Pilih status kamar sesuai hasil pemeriksaan lapangan.</p>
                     </div>
                     <div class="flex flex-wrap gap-1.5 text-[11px] font-bold"><button type="button" onclick="filterRooms('all', this)" class="room-filter-btn px-3 py-1.5 rounded-lg bg-emerald-800 text-white">Semua</button>
@@ -690,7 +690,7 @@
                 </div>
 
                 @if($rooms->isEmpty())
-                    <div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">Belum ada data kamar di tabel <code>rooms</code>. @if(in_array(auth()->user()->role, ['admin', 'master'])) Silakan tambahkan kamar melalui menu <strong>Front Office → Master Kamar & Vacation</strong>. @else Hubungi Admin / Dosen Pengampu untuk menambahkan master kamar. @endif
+                    <div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-300">Belum ada data kamar di tabel <code>rooms</code>. @if(in_array(auth()->user()->role, ['admin', 'master'])) Silakan tambahkan kamar melalui menu <strong>Front Office → Master Room & Vacation</strong>. @else Hubungi Admin / Dosen Pengampu untuk menambahkan master kamar. @endif
                     </div>
                 @else
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">@foreach($rooms as $room)
@@ -717,7 +717,7 @@
                                 $meta = $badgeMap[$room->status] ?? [$room->status, 'bg-slate-100 text-slate-800', 'border-slate-200'];
                             @endphp
                             <div data-room-status="{{ $room->status }}" class="room-card rounded-2xl p-4 border {{ $meta[2] }} flex flex-col justify-between gap-3 transition hover:shadow-md">
-                                <div><div class="flex items-start justify-between gap-2"><div><div class="text-lg font-black text-slate-900">Kamar {{ $room->room_number }}</div>
+                                <div><div class="flex items-start justify-between gap-2"><div><div class="text-lg font-black text-slate-900">Room {{ $room->room_number }}</div>
                                             <div class="text-[11px] font-semibold text-slate-500">Lantai {{ $room->floor }} • {{ $room->roomType->name ?? 'Standard' }}</div>
                                         </div>
                                         <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold border {{ $meta[1] }}">{{ $meta[0] }}</span>
@@ -894,7 +894,7 @@
                                         <td class="py-3 px-2 text-center"><span class="px-2 py-1 rounded-lg font-extrabold bg-amber-100 text-amber-800">{{ $item->stock_dirty }}</span></td>
                                         <td class="py-3 px-2">
                                             <div class="flex flex-wrap items-center gap-1"><input type="number" min="1" value="1" id="qty-lin-{{ $item->id }}" class="w-12 rounded-lg border border-slate-300 px-1.5 py-1 text-xs font-bold">
-                                                <button type="button" onclick="mutateItem({{ $item->id }}, 'linen_to_room', 'lin')" class="px-2 py-1 rounded-lg bg-sky-700 text-white font-bold hover:bg-sky-800">→ Kamar</button>
+                                                <button type="button" onclick="mutateItem({{ $item->id }}, 'linen_to_room', 'lin')" class="px-2 py-1 rounded-lg bg-sky-700 text-white font-bold hover:bg-sky-800">→ Rooms</button>
                                                 <button type="button" onclick="mutateItem({{ $item->id }}, 'linen_to_dirty', 'lin')" class="px-2 py-1 rounded-lg bg-amber-600 text-white font-bold hover:bg-amber-700">→ Kotor</button>
                                                 <button type="button" onclick="mutateItem({{ $item->id }}, 'linen_laundry_done', 'lin')" class="px-2 py-1 rounded-lg bg-emerald-700 text-white font-bold hover:bg-emerald-800">✓ Bersih</button>
                                                 <button type="button" onclick="mutateItem({{ $item->id }}, 'restock', 'lin')" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-800 font-bold hover:bg-slate-300">+Beli</button>
@@ -923,7 +923,7 @@
                                 <th class="py-2 px-2">Item</th>
                                 <th class="py-2 px-2">Aktivitas</th>
                                 <th class="py-2 px-2">Jumlah</th>
-                                <th class="py-2 px-2">Kamar / Petugas</th>
+                                <th class="py-2 px-2">Room / Petugas</th>
                                 <th class="py-2 px-2 text-right">Hapus</th>
                             </tr>
                         </thead>
@@ -934,7 +934,7 @@
                                     <td class="py-2 px-2 font-bold text-slate-800">{{ $log->item->name ?? '-' }}</td>
                                     <td class="py-2 px-2 uppercase font-semibold text-emerald-700">{{ str_replace('_', ' ', $log->action_type) }}</td>
                                     <td class="py-2 px-2 font-extrabold">{{ $log->qty }} {{ $log->item->unit ?? '' }}</td>
-                                    <td class="py-2 px-2 text-slate-600">{{ $log->room_number ? "Kamar {$log->room_number} • " : '' }}{{ $log->actor_name }}</td>
+                                    <td class="py-2 px-2 text-slate-600">{{ $log->room_number ? "Room {$log->room_number} • " : '' }}{{ $log->actor_name }}</td>
                                     <td class="py-2 px-2 text-right">
                                         @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/stock-logs/{{ $log->id }}', 'Hapus baris riwayat stok ini?')" class="text-rose-600 hover:underline font-bold">Hapus</button> @endif
                                     </td>
@@ -948,17 +948,17 @@
 
         {{-- TAB 4: LOG PEMBERSIHAN KAMAR & LAPORAN LOST & FOUND / MAINTENANCE --}}
         <section id="tab-tasks-reports" class="hk-tab-panel hidden space-y-5">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5"><div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs"><h3 class="font-extrabold text-slate-900 text-base mb-1">Catat Log Pembersihan Kamar</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5"><div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs"><h3 class="font-extrabold text-slate-900 text-base mb-1">Catat Log Pembersihan Rooms</h3>
                     <p class="text-xs text-slate-500 mb-4">Pencatatan praktikum mahasiswa saat membersihkan kamar sekaligus memperbarui status kamar.</p>
                     <form id="task-create-form" class="space-y-3">
-                        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-600 mb-1">Pilih Kamar</label>
+                        <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-600 mb-1">Pilih Rooms</label>
                                 <select name="room_id" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                                     @foreach($rooms as $r)
-                                        <option value="{{ $r->id }}">Kamar {{ $r->room_number }} ({{ strtoupper(str_replace('_', ' ', $r->status)) }})</option>
+                                        <option value="{{ $r->id }}">Room {{ $r->room_number }} ({{ strtoupper(str_replace('_', ' ', $r->status)) }})</option>
                                     @endforeach
                                 </select>
                             </div>
-                            <div><label class="block text-xs font-bold text-slate-600 mb-1">Status Akhir Kamar</label>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">Status Akhir Rooms</label>
                                 <select name="status_after" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                                     <option value="vacant_clean">VC (Vacant Clean)</option>
                                     <option value="occupied_clean">OC (Occupied Clean)</option>
@@ -983,7 +983,7 @@
                         <div><label class="block text-xs font-bold text-slate-600 mb-1">Amenities & Linen Digunakan</label>
                             <input type="text" name="amenities_used" placeholder="Contoh: 2 Sabun, 2 Sampo, 2 Air Mineral, 1 Set Sprei" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                         </div>
-                        <div><label class="block text-xs font-bold text-slate-600 mb-1">Catatan Kondisi Kamar</label>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">Catatan Kondisi Rooms</label>
                             <input type="text" name="notes" placeholder="Opsional..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                         </div>
                         <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-emerald-700 text-white hover:bg-emerald-800 shadow-xs">Simpan Log Pembersihan</button>
@@ -999,11 +999,11 @@
                                     <option value="maintenance">Maintenance (Kerusakan Fasilitas)</option>
                                 </select>
                             </div>
-                            <div><label class="block text-xs font-bold text-slate-600 mb-1">Lokasi Kamar</label>
+                            <div><label class="block text-xs font-bold text-slate-600 mb-1">Lokasi Rooms</label>
                                 <select name="room_id" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                                     <option value="">Area Umum / Koridor</option>
                                     @foreach($rooms as $r)
-                                        <option value="{{ $r->id }}">Kamar {{ $r->room_number }}</option>
+                                        <option value="{{ $r->id }}">Room {{ $r->room_number }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -1027,7 +1027,7 @@
             </div>
 
             {{-- TABEL LOG PEMBERSIHAN KAMAR --}}
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs overflow-x-auto"><h3 class="font-extrabold text-slate-900 text-sm mb-3">Riwayat Pembersihan Kamar (Room Attendant Log)</h3>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs overflow-x-auto"><h3 class="font-extrabold text-slate-900 text-sm mb-3">Riwayat Pembersihan Room (Room Attendant Log)</h3>
                 @if($tasks->isEmpty())
                     <p class="text-xs text-slate-500">Belum ada log pembersihan kamar tercatat.</p>
                 @else
@@ -1046,7 +1046,7 @@
                             @foreach($tasks as $task)
                                 <tr>
                                     <td class="py-2.5 px-2 text-slate-500">{{ $task->created_at->format('d/m H:i') }}</td>
-                                    <td class="py-2.5 px-2 font-extrabold text-slate-900">Kamar {{ $task->room->room_number ?? '-' }}</td>
+                                    <td class="py-2.5 px-2 font-extrabold text-slate-900">Room {{ $task->room->room_number ?? '-' }}</td>
                                     <td class="py-2.5 px-2 font-semibold">{{ $task->attendant_name }}</td>
                                     <td class="py-2.5 px-2 uppercase font-bold text-emerald-700">{{ str_replace('_', ' ', $task->status_before) }} → {{ str_replace('_', ' ', $task->status_after) }}</td>
                                     <td class="py-2.5 px-2 text-slate-600">{{ $task->amenities_used ?: '-' }} {{ $task->notes ? "({$task->notes})" : '' }}</td>
@@ -1085,7 +1085,7 @@
                                             {{ $rep->report_type === 'lost_found' ? 'Lost & Found' : 'Maintenance' }}
                                         </span>
                                     </td>
-                                    <td class="py-2.5 px-2 font-bold">{{ $rep->room ? "Kamar {$rep->room->room_number}" : 'Area Umum' }}</td>
+                                    <td class="py-2.5 px-2 font-bold">{{ $rep->room ? "Room {$rep->room->room_number}" : 'Area Umum' }}</td>
                                     <td class="py-2.5 px-2">
                                         <div class="font-bold text-slate-900">{{ $rep->title }}</div>
                                         <div class="text-slate-500">{{ $rep->description }}</div>
@@ -1093,7 +1093,7 @@
                                     <td class="py-2.5 px-2">{{ $rep->reported_by }}</td>
                                     <td class="py-2.5 px-2 text-center">
                                         <button type="button" onclick="toggleReport({{ $rep->id }})" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold {{ $rep->status === 'open' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
-                                            {{ $rep->status === 'open' ? '⏳ Aktif (Klik Selesai)' : 'Selesai' }}
+                                            {{ $rep->status === 'open' ? '⏳ Active (Klik Selesai)' : 'Selesai' }}
                                         </button>
                                     </td>
                                     <td class="py-2.5 px-2 text-right whitespace-nowrap space-x-1">

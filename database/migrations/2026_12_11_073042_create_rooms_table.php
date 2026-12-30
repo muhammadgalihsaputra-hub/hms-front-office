@@ -12,12 +12,7 @@ return new class extends Migration {
             $table->foreignId('room_type_id')->constrained()->cascadeOnDelete();
             $table->string('room_number')->unique(); // Contoh: 101, 102, 201
             $table->string('floor')->default('1');
-            $table->enum('status', [
-                'vacant_clean',
-                'vacant_dirty',
-                'occupied',
-                'out_of_order'
-            ])->default('vacant_clean');
+            $table->string('status', 20)->default('vc');
             $table->timestamps();
         });
     }
@@ -27,3 +22,4 @@ return new class extends Migration {
         Schema::dropIfExists('rooms');
     }
 };
+

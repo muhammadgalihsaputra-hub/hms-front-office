@@ -413,19 +413,19 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             </div>
 
             <nav class="p-3 pt-1 space-y-2 text-sm">
-                {{-- 1. REKAPITULASI & AKADEMIK --}}
+                {{-- 1. RECAP & ACADEMIC --}}
                 <div class="sidebar-group" data-group="rekap-akademik"><button type="button" onclick="toggleSidebarGroup('rekap-akademik', this)" title="Rekapitulasi & Akademik" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-amber-300 bg-emerald-950/70 border border-emerald-700/70 hover:bg-emerald-950 transition"><span class="sidebar-label truncate">Rekapitulasi & Akademik</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Dashboard Utama" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Dashboard Utama</span></button>
-                        <button type="button" onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" title="Presensi Pengajar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Presensi Pengajar</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Aktif</span></button>
+                    <div class="sidebar-group-items mt-1.5 space-y-1"><button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" title="Main Dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Main Dashboard</span></button>
+                        <button type="button" onclick="switchTab('lecturer-attendance')" data-tab="lecturer-attendance" title="Instructor Attendance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Instructor Attendance</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $activeAttendances->count() }} Active</span></button>
                     </div>
                 </div>
 
-                {{-- 2. OPERASIONAL FRONT OFFICE --}}
+                {{-- 2. FRONT OFFICE OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="Operasional Front Office" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Front Office</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -455,7 +455,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     </div>
                 </div>
 
-                {{-- 4. OPERASIONAL HOUSEKEEPING --}}
+                {{-- 4. HOUSEKEEPING OPERATIONS --}}
                 <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-hk"><button type="button" onclick="toggleSidebarGroup('modul-hk', this)" title="Operasional Housekeeping" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Housekeeping</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -504,7 +504,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
     {{-- KONTEN UTAMA --}}
     <div class="flex-1 flex flex-col min-w-0"><header class="bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20">
             <div class="flex items-center gap-3"><button onclick="window.handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition">☰</button>
-                <div><h1 id="pageTitle" class="text-base md:text-lg font-extrabold text-slate-900">Dashboard Utama</h1>
+                <div><h1 id="pageTitle" class="text-base md:text-lg font-extrabold text-slate-900">Main Dashboard</h1>
                     <p class="text-[11px] text-slate-500 hidden sm:block">Front Office Management — PMS</p>
                 </div>
             </div>
@@ -537,7 +537,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                 {{-- Kartu KPI Utama --}}
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"><div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Pelunasan Hari Ini</div>
                         <div class="text-lg md:text-2xl font-extrabold text-emerald-700 mt-1">Rp {{ number_format($stats['today_revenue'], 0, ',', '.') }}</div>
-                        <div class="text-[11px] text-slate-500 mt-1">Tercatat otomatis dari Folio</div>
+                        <div class="text-[11px] text-slate-500 mt-1">Auto-recorded from Folio</div>
                     </div>
 
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Sisa Tagihan Berjalan</div>
@@ -545,21 +545,21 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                         <div class="text-[11px] text-slate-500 mt-1">Dari {{ $stats['inhouse_count'] }} kamar In-House</div>
                     </div>
 
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Okupansi Kamar</div>
-                        <div class="text-lg md:text-2xl font-extrabold text-slate-900 mt-1">{{ $stats['occupied'] }} <span class="text-sm font-semibold text-slate-400">/ {{ $stats['total_rooms'] }} Kamar</span></div>
-                        <div class="text-[11px] text-emerald-700 font-semibold mt-1">{{ $stats['vacant_clean'] }} Siap Jual &bull; {{ $stats['vacant_dirty'] }} Dirty</div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Okupansi Rooms</div>
+                        <div class="text-lg md:text-2xl font-extrabold text-slate-900 mt-1">{{ $stats['occupied'] }} <span class="text-sm font-semibold text-slate-400">/ {{ $stats['total_rooms'] }} Rooms</span></div>
+                        <div class="text-[11px] text-emerald-700 font-semibold mt-1">{{ $stats['vacant_clean'] }} Ready to Sell &bull; {{ $stats['vacant_dirty'] }} Dirty</div>
                     </div>
 
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Pengajar Aktif</div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Pengajar Active</div>
                         <div class="text-lg md:text-2xl font-extrabold text-indigo-700 mt-1">{{ $activeAttendances->count() }} <span class="text-sm font-semibold text-slate-400">Sesi</span></div>
-                        <div class="text-[11px] text-slate-500 mt-1"><button onclick="switchTab('lecturer-attendance')" class="text-indigo-700 font-bold hover:underline">Kelola Presensi Pengajar →</button>
+                        <div class="text-[11px] text-slate-500 mt-1"><button onclick="switchTab('lecturer-attendance')" class="text-indigo-700 font-bold hover:underline">Kelola Instructor Attendance →</button>
                         </div>
                     </div>
                 </div>
 
-                {{-- Status Dosen Mengajar & Daftar Tamu Aktif --}}
+                {{-- Status Dosen Mengajar & Daftar Tamu Active --}}
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">{{-- Widget Dosen Mengajar --}}
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div class="flex items-center justify-between"><h2 class="text-sm font-extrabold text-slate-900">Pengajar Sedang Mengajar</h2>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div class="flex items-center justify-between"><h2 class="text-sm font-extrabold text-slate-900">Active Instructor</h2>
                             <button onclick="switchTab('lecturer-attendance')" class="text-xs font-bold text-emerald-800 hover:underline">Check-In/Out</button>
                         </div>
                         @forelse($activeAttendances as $att)
@@ -570,20 +570,20 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 <div class="text-[11px] text-slate-500">Check-In: {{ $att->checked_in_at->format('H:i') }} WIB</div>
                             </div>
                         @empty
-                            <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">Belum ada dosen yang Check-In mengajar saat ini.
+                            <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">No instructor has checked in yet.
                             </div>
                         @endforelse
                     </div>
 
                     {{-- Widget Tamu Reservasi & In-House Terhubung --}}
-                    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div class="flex items-center justify-between"><h2 class="text-sm font-extrabold text-slate-900">Daftar Tamu Reservasi & In-House Aktif</h2>
-                            <button onclick="switchTab('reservation')" class="px-3 py-1.5 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900">+ Input Tamu</button>
+                    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div class="flex items-center justify-between"><h2 class="text-sm font-extrabold text-slate-900">Active Reservations & In-House Guests</h2>
+                            <button onclick="switchTab('reservation')" class="px-3 py-1.5 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900">+ New Guest</button>
                         </div>
 
                         <div class="overflow-x-auto"><table class="w-full text-left text-xs">
                                 <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                                     <tr>
-                                        <th class="p-2.5">Kamar & Tamu</th>
+                                        <th class="p-2.5">Room & Tamu</th>
                                         <th class="p-2.5">Jadwal Inap</th>
                                         <th class="p-2.5">Status</th>
                                         <th class="p-2.5 text-right">Saldo Tagihan</th>
@@ -594,7 +594,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     @forelse($reservations as $res)
                                         <tr>
                                             <td class="p-2.5">
-                                                <div class="font-extrabold text-slate-900">Kamar {{ $res->room->room_number }} &bull; {{ $res->guest->full_name }}</div>
+                                                <div class="font-extrabold text-slate-900">Room {{ $res->room->room_number }} &bull; {{ $res->guest->full_name }}</div>
                                                 <div class="text-[11px] text-slate-500">{{ $res->booking_code }} ({{ $res->rate_plan }})</div>
                                             </td>
                                             <td class="p-2.5 text-slate-600">
@@ -633,7 +633,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                 </div>
 
                 {{-- Transaksi Pelunasan Terbaru di Dashboard --}}
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div class="flex items-center justify-between"><h2 class="text-sm font-extrabold text-slate-900">Riwayat Pelunasan & Pembayaran Terkini</h2>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3"><div class="flex items-center justify-between"><h2 class="text-sm font-extrabold text-slate-900">Recent Settlements & Payments</h2>
                                         <a href="{{ route('fo.payments.index') }}" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="flex items-center gap-3"><span class="sidebar-label whitespace-nowrap">FO Cashier & DSR</span>
                     </span>
                     
@@ -644,13 +644,13 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     
                 @endif
 
-                <button onclick="switchTab('reports')" class="text-xs font-bold text-emerald-800 hover:underline">Lihat Laporan Lengkap →</button>
+                <button onclick="switchTab('reports')" class="text-xs font-bold text-emerald-800 hover:underline">View Full Report →</button>
                     </div>
                     <div class="overflow-x-auto"><table class="w-full text-left text-xs">
                             <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                                 <tr>
                                     <th class="p-2.5">Waktu</th>
-                                    <th class="p-2.5">Kamar & Tamu</th>
+                                    <th class="p-2.5">Room & Tamu</th>
                                     <th class="p-2.5">Keterangan Pelunasan</th>
                                     <th class="p-2.5">Metode</th>
                                     <th class="p-2.5 text-right">Nominal Masuk</th>
@@ -661,7 +661,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     <tr>
                                         <td class="p-2.5 text-slate-500">{{ $pay->created_at->format('d/m H:i') }}</td>
                                         <td class="p-2.5 font-bold text-slate-800">
-                                            Kamar {{ $pay->reservation?->room?->room_number ?? '-' }} — {{ $pay->reservation?->guest?->full_name ?? 'Tamu' }}
+                                            Room {{ $pay->reservation?->room?->room_number ?? '-' }} — {{ $pay->reservation?->guest?->full_name ?? 'Tamu' }}
                                         </td>
                                         <td class="p-2.5 text-slate-600">{{ $pay->description }}</td>
                                         <td class="p-2.5 uppercase font-bold text-slate-700">{{ $pay->payment_method }}</td>
@@ -698,7 +698,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400"></span>
                             </span>
                             <div><h2 class="text-sm sm:text-base font-extrabold tracking-tight flex items-center gap-2"><span>📡 LIVE MONITOR: Dosen Masih Mengajar (Belum Check-Out)</span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-400 text-slate-950">{{ $activeAttendances->count() }} Aktif
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-400 text-slate-950">{{ $activeAttendances->count() }} Active
                                     </span>
                                 </h2>
                                 <p class="text-[11px] text-emerald-200/80">Timer berjalan otomatis secara real-time. Klik <strong>Check-Out Sekarang</strong> saat dosen selesai mengajar (bersifat final & terkunci).</p>
@@ -729,7 +729,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     </div>
 
                                     <form action="{{ route('fo.lecturer.checkout', $act, false) }}" method="POST" data-no-ajax="true"
-                                          data-confirm-checkout="Konfirmasi Check-Out final untuk {{ addslashes($act->displayName()) }}? Sesi yang sudah di-Check-Out tidak dapat dibuka kembali. Sesi yang sudah di-Check-Out bersifat final dan tidak dapat dibuka kembali."
+                                          data-confirm-checkout="Konfirmasi Check-Out final untuk {{ addslashes($act->displayName()) }}? Sessions yang sudah di-Check-Out tidak dapat dibuka kembali. Sessions yang sudah di-Check-Out bersifat final dan tidak dapat dibuka kembali."
                                           class="pt-2.5 border-t border-white/15 flex items-center justify-between gap-2">
                                         @csrf
                                         <input type="time" name="check_out_time" value="{{ now()->format('H:i') }}" class="rounded-lg bg-slate-900 border border-slate-600 text-white px-2 py-1 text-xs font-bold">
@@ -792,7 +792,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 </div>
                             </div>
 
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Mata Kuliah / Sesi Praktik *</label>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Mata Kuliah / Sessions Praktik *</label>
                                 <input type="text" name="course_name" required placeholder="Masukkan nama mata kuliah atau sesi praktik" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                             </div>
 
@@ -839,7 +839,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                         <div class="pt-1"><button type="submit" id="btn-checkin-live"
                                     onclick="document.getElementById('lec-submit-mode').value='checkin'"
                                     class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"><span>▶</span>
-                                    <span>Check-In Mengajar (Mulai Sesi)</span>
+                                    <span>Check-In Mengajar (Mulai Sessions)</span>
                                 </button>
                             </div>
                         </form>
@@ -1020,7 +1020,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
         </div>
         @if(in_array(auth()->user()->role, ['admin', 'master']))
             @if(auth()->user()->isMaster())<button onclick="switchTab('master-data')" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 transition shadow-xs">
-                + Kelola / Tambah Kamar
+                + Kelola / Tambah Rooms
             </button>@endif
         @endif
     </div>
@@ -1057,7 +1057,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                  class="p-4 rounded-2xl border {{ $cardStyle }} flex flex-col justify-between space-y-3 transition-all duration-200">
                 <div class="flex items-start justify-between gap-2">
                     <div>
-                        <div class="text-lg font-black leading-tight">Kamar {{ $room->room_number }}</div>
+                        <div class="text-lg font-black leading-tight">Room {{ $room->room_number }}</div>
                         <div class="text-xs font-semibold opacity-75 mt-0.5">{{ $room->roomType->name }} &bull; Lt. {{ $room->floor }}</div>
                     </div>
                     <span id="room-badge-{{ $room->id }}" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/90 border border-current/20 uppercase tracking-wide shrink-0">
@@ -1143,8 +1143,8 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 </div>
                             </div>
 
-                            {{-- Kolom Kanan: Pilih Kamar, Tanggal & Paket Tarif --}}
-                            <div class="space-y-3.5"><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">2. Kamar, Jadwal & Paket Tarif</div>
+                            {{-- Kolom Kanan: Pilih Rooms, Tanggal & Paket Tarif --}}
+                            <div class="space-y-3.5"><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">2. Rooms, Jadwal & Paket Tarif</div>
 
                                 <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Check-In *</label>
                                         <input type="date" id="res-checkin-date" name="check_in_date" value="{{ today()->toDateString() }}" onchange="updateRatePreview()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
@@ -1154,12 +1154,12 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     </div>
                                 </div>
 
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Kamar Siap Jual (Vacant Clean) *</label>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Room Ready to Sell (Vacant Clean) *</label>
                                     @php $firstClean = $vacantCleanRooms->first(); @endphp
                                     <input type="hidden" name="room_id" id="res-room-input" value="{{ $firstClean?->id }}" data-rate="{{ $firstClean?->roomType?->base_rate ?? 0 }}">
                                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-40 overflow-y-auto p-1">@forelse($vacantCleanRooms as $vRoom)
                                             <button type="button" onclick="pickRoomCard(this, '{{ $vRoom->id }}', '{{ $vRoom->roomType->base_rate }}')" class="room-pick-card p-2.5 rounded-xl text-left border transition {{ $loop->first ? 'border-2 border-emerald-600 bg-emerald-50 text-emerald-950' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400' }}">
-                                                <div class="text-xs font-extrabold">Kamar {{ $vRoom->room_number }}</div>
+                                                <div class="text-xs font-extrabold">Room {{ $vRoom->room_number }}</div>
                                                 <div class="text-[10px] opacity-80">{{ $vRoom->roomType->name }}</div>
                                                 
                                             </button>
@@ -1180,7 +1180,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
     </div>
     <div>
-        <label class="block text-xs font-extrabold text-slate-700 mb-1">Harga Kamar / Malam (Manual)</label>
+        <label class="block text-xs font-extrabold text-slate-700 mb-1">Harga Room / Malam (Manual)</label>
         <input type="number" id="custom-room-rate" name="custom_room_rate" min="0" step="1000"
             placeholder="Masukkan harga kamar (Rp)" oninput="if(typeof updateRatePreview==='function') updateRatePreview();"
             class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
@@ -1197,7 +1197,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 </div>
 
                                 {{-- Ringkasan Kalkulasi Biaya Otomatis --}}
-                                <div id="rate-preview-box" class="p-3.5 rounded-2xl bg-slate-900 text-white space-y-1"><div id="rate-preview-text" class="flex items-center justify-between text-xs text-emerald-300 font-semibold"><span>Estimasi Tarif Kamar:</span>
+                                <div id="rate-preview-box" class="p-3.5 rounded-2xl bg-slate-900 text-white space-y-1"><div id="rate-preview-text" class="flex items-center justify-between text-xs text-emerald-300 font-semibold"><span>Estimasi Tarif Rooms:</span>
                                         <span>Rp 0 / malam</span>
                                     </div>
                                     <div id="rate-total-text" class="flex items-center justify-between text-sm font-extrabold text-amber-300 pt-1 border-t border-slate-700"><span>Total Tagihan (1 Malam):</span>
@@ -1224,7 +1224,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
                 @forelse($reservations as $res)
                     @php $sisaTagihan = max(0, (float) $res->balance); @endphp
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"><div class="p-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3"><div><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-xs font-extrabold">Kamar {{ $res->room->room_number }}</span>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"><div class="p-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3"><div><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-xs font-extrabold">Room {{ $res->room->room_number }}</span>
                                     <span class="font-extrabold text-sm">{{ $res->guest->full_name }}</span>
                                     <span class="text-[11px] text-amber-300 font-bold">({{ $res->booking_code }})</span>
                                 </div>
@@ -1299,7 +1299,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                             @endforeach
                                         </select>
                                     </div>
-                                    <input type="text" name="description" value="Pelunasan Tagihan Kamar" required placeholder="Keterangan transaksi" class="folio-desc-input w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
+                                    <input type="text" name="description" value="Pelunasan Tagihan Rooms" required placeholder="Keterangan transaksi" class="folio-desc-input w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
 
                                     <div class="flex gap-1.5"><div class="relative flex-1"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">Rp</span>
                                             <input type="hidden" name="amount" class="folio-amount-raw">
@@ -1325,10 +1325,10 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3"><div class="text-xs font-extrabold text-slate-700 uppercase">Room Move & Extend Stay</div>
                                 <form action="{{ route('fo.reservations.room-move', $res, false) }}" method="POST" class="space-y-1.5">
                                     @csrf
-                                    <label class="block text-[11px] font-semibold text-slate-500">Pindah ke Kamar Kosong:</label>
+                                    <label class="block text-[11px] font-semibold text-slate-500">Pindah ke Room Kosong:</label>
                                     <div class="flex gap-1.5"><select name="new_room_id" class="flex-1 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-semibold">
                                             @foreach($vacantCleanRooms as $vRoom)
-                                                <option value="{{ $vRoom->id }}">Kamar {{ $vRoom->room_number }} ({{ $vRoom->roomType->name }})</option>
+                                                <option value="{{ $vRoom->id }}">Room {{ $vRoom->room_number }} ({{ $vRoom->roomType->name }})</option>
                                             @endforeach
                                         </select>
                                         <button class="bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold">Move</button>
@@ -1385,7 +1385,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                                 <tr>
                                     <th class="p-2.5">Tanggal & Jam</th>
-                                    <th class="p-2.5">Tamu & Kamar</th>
+                                    <th class="p-2.5">Tamu & Rooms</th>
                                     <th class="p-2.5">Rincian Pelunasan</th>
                                     <th class="p-2.5">Metode</th>
                                     <th class="p-2.5 text-right">Jumlah Diterima</th>
@@ -1395,7 +1395,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 @forelse($filteredPayments as $pay)
                                     <tr>
                                         <td class="p-2.5 text-slate-500">{{ $pay->created_at->format('d/m/Y H:i') }}</td>
-                                        <td class="p-2.5 font-bold">{{ $pay->reservation?->guest?->full_name ?? '-' }} (Kamar {{ $pay->reservation?->room?->room_number ?? '-' }})</td>
+                                        <td class="p-2.5 font-bold">{{ $pay->reservation?->guest?->full_name ?? '-' }} (Room {{ $pay->reservation?->room?->room_number ?? '-' }})</td>
                                         <td class="p-2.5 text-slate-600">{{ $pay->description }}</td>
                                         <td class="p-2.5 uppercase font-bold">{{ $pay->payment_method }}</td>
                                         <td class="p-2.5 text-right font-extrabold text-emerald-700">Rp {{ number_format($pay->amount, 0, ',', '.') }}</td>
@@ -1413,7 +1413,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             <section id="tab-master-data" class="tab-panel hidden space-y-6">
 
                 {{-- A. CRUD TIPE KAMAR (ROOM TYPES) — KLIK PRESET / DATABASE ATAU CUSTOM --}}
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-base font-extrabold text-slate-900">Master Tipe Kamar & Harga Dasar</h2>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-base font-extrabold text-slate-900">Master Tipe Room & Harga Dasar</h2>
                             <p class="text-xs text-slate-500">Klik preset / salin dari database untuk isi cepat, atau ketik tipe kamar custom</p>
                         </div>
                     </div>
@@ -1445,7 +1445,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                         <input type="text" id="rt-name-inp" name="name" required placeholder="Nama tipe kamar (custom / preset)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
                         <input type="number" id="rt-rate-inp" name="base_rate" required min="0" placeholder="Tarif Dasar / Malam (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
                         <input type="text" id="rt-desc-inp" name="description" placeholder="Fasilitas / Deskripsi singkat" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                        <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-xs transition">+ Tambah Tipe Kamar</button>
+                        <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-xs transition">+ Tambah Tipe Rooms</button>
                     </form>
 
                     <div class="overflow-x-auto"><table class="w-full text-left text-xs">
@@ -1454,7 +1454,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     <th class="p-2.5">Nama Tipe</th>
                                     <th class="p-2.5">Tarif Dasar (Rp)</th>
                                     <th class="p-2.5">Deskripsi</th>
-                                    <th class="p-2.5">Jumlah Kamar</th>
+                                    <th class="p-2.5">Jumlah Rooms</th>
                                     <th class="p-2.5 text-right">Aksi</th>
                                 </tr>
                             </thead>
@@ -1466,7 +1466,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                             <td class="p-2"><input type="text" name="name" value="{{ $rt->name }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold w-full"></td>
                                             <td class="p-2"><input type="number" name="base_rate" value="{{ (int) $rt->base_rate }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold w-32"></td>
                                             <td class="p-2"><input type="text" name="description" value="{{ $rt->description }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs w-full"></td>
-                                            <td class="p-2 font-bold text-slate-600">{{ $rt->rooms_count }} Kamar</td>
+                                            <td class="p-2 font-bold text-slate-600">{{ $rt->rooms_count }} Rooms</td>
                                             <td class="p-2 text-right whitespace-nowrap space-x-1">
                                                 <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
                                         </form>
@@ -1483,14 +1483,14 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                 </div>
 
                 {{-- B. CRUD KAMAR DINAMIS (ROOMS) — AUTO NOMOR DATABASE, KLIK LANTAI & TIPE, ATAU CUSTOM --}}
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-base font-extrabold text-slate-900">Master Daftar Kamar Dinamis</h2>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-base font-extrabold text-slate-900">Master Daftar Room Dinamis</h2>
                             <p class="text-xs text-slate-500">Pilih lantai & tipe kamar dari database (nomor otomatis terisi), atau ketik nomor kamar custom</p>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold">Total Terdaftar: {{ $rooms->count() }} Kamar
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold">Total Terdaftar: {{ $rooms->count() }} Rooms
                         </span>
                     </div>
 
-                    {{-- Panel Klik-Klik Cepat Lantai & Tipe Kamar dari Database --}}
+                    {{-- Panel Klik-Klik Cepat Lantai & Tipe Room dari Database --}}
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-extrabold uppercase text-slate-500 mr-1">1. Pilih Lantai (Auto-Nomor):</span>
                                 @foreach([1, 2, 3, 4, 5] as $fl)
                                     <button type="button" onclick="selectFloorAutoRoom({{ $fl }})"
@@ -1499,11 +1499,11 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 @endforeach
                             </div>
                             <button type="button" onclick="quickGenerateNextRoom()"
-                                class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shadow-xs transition">1-Klik Tambah Kamar Berikutnya
+                                class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shadow-xs transition">1-Klik Tambah Room Berikutnya
                             </button>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-extrabold uppercase text-slate-500 mr-1">2. Pilih Tipe Kamar (Database):</span>
+                        <div class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-extrabold uppercase text-slate-500 mr-1">2. Pilih Tipe Room (Database):</span>
                             @foreach($roomTypes as $rtChip)
                                 <button type="button" onclick="selectRoomTypeChip({{ $rtChip->id }})"
                                     class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-200 border border-emerald-200 text-[11px] font-bold text-emerald-950 transition">
@@ -1515,13 +1515,13 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
                     <form id="quick-room-form" action="{{ route('fo.rooms.store', [], false) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
                         @csrf
-                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Nomor Kamar (Auto / Custom)</label>
+                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Nomor Room (Auto / Custom)</label>
                             <input type="text" id="rm-number-inp" name="room_number" required placeholder="Nomor kamar" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-extrabold text-slate-900">
                         </div>
                         <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Lantai</label>
                             <input type="number" id="rm-floor-inp" name="floor" required min="1" value="1" oninput="updateAutoRoomNumber(this.value)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
                         </div>
-                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Tipe Kamar</label>
+                        <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Tipe Rooms</label>
                             <select id="rm-type-select" name="room_type_id" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                 @foreach($roomTypes as $rt)
                                     <option value="{{ $rt->id }}">{{ $rt->name }} (Rp {{ number_format($rt->base_rate, 0, ',', '.') }})</option>
@@ -1535,7 +1535,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 <option value="out_of_order">Out of Order</option>
                             </select>
                         </div>
-                        <div class="flex items-end"><button type="submit" class="w-full py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-xs transition">+ Tambah Kamar</button>
+                        <div class="flex items-end"><button type="submit" class="w-full py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-xs transition">+ Tambah Rooms</button>
                         </div>
                     </form>
 
@@ -1582,9 +1582,9 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     <div class="overflow-x-auto"><table class="w-full text-left text-xs">
                             <thead class="bg-slate-50 text-slate-500 uppercase text-[10px]">
                                 <tr>
-                                    <th class="p-2.5">No. Kamar</th>
+                                    <th class="p-2.5">No. Rooms</th>
                                     <th class="p-2.5">Lantai</th>
-                                    <th class="p-2.5">Tipe Kamar</th>
+                                    <th class="p-2.5">Tipe Rooms</th>
                                     <th class="p-2.5">Status</th>
                                     <th class="p-2.5 text-right">Aksi</th>
                                 </tr>
@@ -1633,14 +1633,14 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             <p class="text-xs text-slate-600 max-w-2xl">
                                 Gunakan fitur ini setelah mahasiswa selesai melakukan simulasi / pelatihan Front Office agar seluruh data latihan
                                 (<strong>Profil Tamu, Reservasi, Check-In, Transaksi Folio & Saldo Keuangan</strong>) dibersihkan kembali ke <strong>Rp 0</strong>
-                                dan seluruh status kamar otomatis kembali menjadi <strong>Vacant Clean</strong>. Master Tipe Kamar, Nomor Kamar, dan Akun User tetap aman.
+                                dan seluruh status kamar otomatis kembali menjadi <strong>Vacant Clean</strong>. Master Tipe Rooms, Nomor Rooms, dan Akun User tetap aman.
                             </p>
                         </div>
                     </div>
 
                     <form action="{{ route('fo.sandbox.reset', [], false) }}" method="POST"
                           data-confirm-title="Reset & Hapus Semua Data Dummy Praktikum?"
-                          data-confirm-message="Seluruh data simulasi tamu, reservasi, transaksi folio, dan saldo Rp akan dihapus permanen serta status semua kamar dikembalikan ke Vacant Clean. Master Kamar & Akun User tetap aman."
+                          data-confirm-message="Seluruh data simulasi tamu, reservasi, transaksi folio, dan saldo Rp akan dihapus permanen serta status semua kamar dikembalikan ke Vacant Clean. Master Room & Akun User tetap aman."
                           data-confirm-btn="Ya, Bersihkan Data Praktikum"
                           class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-rose-200/70">
                         @csrf
@@ -1661,13 +1661,13 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
 <script>
 const TAB_TITLES = {
-    'dashboard': 'Dashboard Utama',
+    'dashboard': 'Main Dashboard',
     'lecturer-attendance': 'Presensi Mengajar Dosen',
     'room-rack': 'Visual Room Rack',
     'reservation': 'Reservasi & Check-In Tamu',
     'inhouse': 'In-House & Guest Folio',
     'reports': 'Cash Report & Keuangan',
-    'master-data': 'Master Kamar & Tipe Kamar'
+    'master-data': 'Master Room & Tipe Rooms'
 };
 
 function _legacy_handleSidebarToggle() {
@@ -1774,7 +1774,7 @@ function updateRatePreview() {
         nights = diff > 0 ? diff : 1;
     }
 
-    o.innerHTML = '<span>Tarif Kamar (' + p.value + '):</span><span>Rp ' + ratePerNight.toLocaleString('id-ID') + ' / malam</span>';
+    o.innerHTML = '<span>Tarif Room (' + p.value + '):</span><span>Rp ' + ratePerNight.toLocaleString('id-ID') + ' / malam</span>';
     if (tot) {
         tot.innerHTML = '<span>Total Estimasi (' + nights + ' Malam):</span><span>Rp ' + (ratePerNight * nights).toLocaleString('id-ID') + '</span>';
     }
@@ -1794,11 +1794,11 @@ function pickFolioType(btn, val) {
     if (val === 'payment') {
         pmBox?.classList.remove('hidden');
         ciBox?.classList.add('hidden');
-        if (descInp && descInp.value === '') descInp.value = 'Pelunasan Tagihan Kamar';
+        if (descInp && descInp.value === '') descInp.value = 'Pelunasan Tagihan Rooms';
     } else {
         pmBox?.classList.add('hidden');
         ciBox?.classList.remove('hidden');
-        if (descInp && descInp.value === 'Pelunasan Tagihan Kamar') descInp.value = '';
+        if (descInp && descInp.value === 'Pelunasan Tagihan Rooms') descInp.value = '';
     }
     calcFolioChange(form.querySelector('.folio-amount-input'));
 }
@@ -1987,7 +1987,7 @@ document.addEventListener('submit', async function(e) {
         loaderText = 'Menyelesaikan Check-Out...';
     } else if (form.action.includes('lecturer-attendance')) {
         targetTab = 'lecturer-attendance';
-        loaderText = 'Mencatat Presensi Pengajar...';
+        loaderText = 'Mencatat Instructor Attendance...';
     }
 
     toggleHmsLoader(true, loaderText);
@@ -2828,16 +2828,16 @@ setInterval(function() {
     <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
-                <h3 class="font-extrabold text-slate-900 text-base">Input Reservasi Cepat — Kamar <span id="rack-modal-room-num" class="text-emerald-800">-</span></h3>
+                <h3 class="font-extrabold text-slate-900 text-base">Input Reservasi Cepat — Room <span id="rack-modal-room-num" class="text-emerald-800">-</span></h3>
                 <p id="rack-modal-rts" class="text-xs text-slate-500">Indikator RTS: -</p>
             </div>
             <button type="button" onclick="closeRackModal()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">Tutup</button>
         </div>
         <div class="space-y-3 text-xs">
-            <p class="text-slate-600 leading-relaxed">Kamar ini siap jual. Lanjutkan ke form <strong>Reservasi &amp; Check-In</strong> dengan kamar ini otomatis terpilih?</p>
+            <p class="text-slate-600 leading-relaxed">Room ini siap jual. Lanjutkan ke form <strong>Reservasi &amp; Check-In</strong> dengan kamar ini otomatis terpilih?</p>
             <div class="flex justify-end gap-2 pt-2">
                 <button type="button" onclick="closeRackModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold">Batal</button>
-                <button type="button" onclick="goToReservationFromRack()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold">Pilih Kamar &amp; Input Reservasi</button>
+                <button type="button" onclick="goToReservationFromRack()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold">Pilih Room &amp; Input Reservasi</button>
             </div>
         </div>
     </div>
@@ -2847,7 +2847,7 @@ setInterval(function() {
     function openRackModal(roomId, roomNum, rtsPrice) {
         _selectedRackRoomId = roomId;
         document.getElementById('rack-modal-room-num').textContent = roomNum;
-        document.getElementById('rack-modal-rts').textContent = 'Kamar siap jual — harga diinput manual di form reservasi.';
+        document.getElementById('rack-modal-rts').textContent = 'Room siap jual — harga diinput manual di form reservasi.';
         const m = document.getElementById('pms-rack-modal');
         m.classList.remove('hidden'); m.classList.add('flex');
     }
