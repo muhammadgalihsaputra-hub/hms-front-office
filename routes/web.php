@@ -75,3 +75,8 @@ Route::prefix("hk")->name("hk.")->middleware("auth")->group(function () {
     Route::delete("/reports/{report}", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "destroyReport"])->name("reports.destroy");
     Route::post("/sandbox/reset", [\App\Http\Controllers\Housekeeping\HousekeepingController::class, "resetSandbox"])->name("sandbox.reset");
 });
+
+// Public Instructor Attendance (No Login Required)
+Route::get('/attendance', [\App\Http\Controllers\PublicAttendanceController::class, 'index'])->name('attendance.public');
+Route::post('/attendance/checkin', [\App\Http\Controllers\PublicAttendanceController::class, 'checkIn'])->name('attendance.public.checkin');
+Route::post('/attendance/{attendance}/checkout', [\App\Http\Controllers\PublicAttendanceController::class, 'checkOut'])->name('attendance.public.checkout');

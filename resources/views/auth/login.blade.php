@@ -226,6 +226,12 @@
                 <a href="{{ route('register', [], false) }}" class="font-extrabold text-emerald-800 hover:underline">Register New Account</a>
             </p>
         </form>
+            <div class="mt-4 pt-4 border-t border-slate-200 text-center">
+                <a href="{{ route('attendance.public') }}" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold py-2.5 px-4 text-xs transition">
+                    Instructor Attendance (No Login)
+                </a>
+            </div>
+
     </div>
 </body>
 </html>
