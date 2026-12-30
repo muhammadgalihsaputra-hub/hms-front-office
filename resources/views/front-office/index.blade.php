@@ -1249,25 +1249,25 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                         <div>
     <label class="block text-xs font-bold text-slate-700 mb-1">Country</label>
     <select name="country" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:outline-none">
-        <option value="ID" selected>ID — Indonesia</option>
-        <option value="MY">MY — Malaysia</option>
-        <option value="SG">SG — Singapore</option>
-        <option value="TH">TH — Thailand</option>
-        <option value="PH">PH — Philippines</option>
-        <option value="VN">VN — Vietnam</option>
-        <option value="BN">BN — Brunei</option>
-        <option value="JP">JP — Japan</option>
-        <option value="KR">KR — South Korea</option>
-        <option value="CN">CN — China</option>
-        <option value="AU">AU — Australia</option>
-        <option value="US">US — United States</option>
-        <option value="GB">GB — United Kingdom</option>
-        <option value="FR">FR — France</option>
-        <option value="DE">DE — Germany</option>
-        <option value="NL">NL — Netherlands</option>
-        <option value="SA">SA — Saudi Arabia</option>
-        <option value="AE">AE — United Arab Emirates</option>
-        <option value="OTHER">OTHER — Other Country</option>
+        <option value="IND" selected>IND — Indonesia</option>
+        <option value="MYS">MYS — Malaysia</option>
+        <option value="SGP">SGP — Singapore</option>
+        <option value="THA">THA — Thailand</option>
+        <option value="PHL">PHL — Philippines</option>
+        <option value="VNM">VNM — Vietnam</option>
+        <option value="BRN">BRN — Brunei</option>
+        <option value="JPN">JPN — Japan</option>
+        <option value="KOR">KOR — South Korea</option>
+        <option value="CHN">CHN — China</option>
+        <option value="AUS">AUS — Australia</option>
+        <option value="USA">USA — United States</option>
+        <option value="GBR">GBR — United Kingdom</option>
+        <option value="FRA">FRA — France</option>
+        <option value="DEU">DEU — Germany</option>
+        <option value="NLD">NLD — Netherlands</option>
+        <option value="SAU">SAU — Saudi Arabia</option>
+        <option value="ARE">ARE — United Arab Emirates</option>
+        <option value="OTH">OTH — Other Country</option>
     </select>
 </div>
                                     <div><label class="block text-xs font-bold text-slate-700 mb-1">Preferences / Special Requests</label>
