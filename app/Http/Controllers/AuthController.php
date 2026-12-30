@@ -50,39 +50,6 @@ class AuthController extends Controller
         return back()->withErrors(['email' => 'Email / NIM atau password tidak sesuai.'])->onlyInput('email');
     }
 
-    public function showRegister()
-    {
-        if (Auth::check()) {
-            return redirect()->route('fo.index');
-        }
-        return view('auth.register');
-    }
-
-    public function register(Request $request)
-    {
-        // Registrasi publik KHUSUS untuk Dosen (role = 'admin'). Master/Developer tidak bisa diregister.
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'nidn_nim' => 'required|string|max:50',
-            'password' => 'required|string|min:6|confirmed',
-        ]);
-
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'nidn_nim' => $validated['nidn_nim'],
-            'role' => 'admin',
-            'password' => Hash::make($validated['password']),
-        ]);
-
-        Auth::login($user);
-        $request->session()->regenerate();
-        session(['app_mode' => 'practice', 'active_module' => 'fo']);
-
-        return redirect()->route('fo.index')->with('success', 'Registrasi Dosen berhasil! Selamat datang, ' . $user->name . '.');
-    }
-
     public function logout(Request $request)
     {
         Auth::logout();
