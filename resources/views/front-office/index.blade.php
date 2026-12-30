@@ -535,14 +535,14 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             {{-- ==================== 1. DASHBOARD UTAMA TERINTEGRASI ==================== --}}
             <section id="tab-dashboard" class="tab-panel space-y-6">
                 {{-- Kartu KPI Utama --}}
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"><div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Pelunasan Hari Ini</div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"><div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Pelunasan Today</div>
                         <div class="text-lg md:text-2xl font-extrabold text-emerald-700 mt-1">Rp {{ number_format($stats['today_revenue'], 0, ',', '.') }}</div>
                         <div class="text-[11px] text-slate-500 mt-1">Auto-recorded from Folio</div>
                     </div>
 
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Sisa Tagihan Berjalan</div>
                         <div class="text-lg md:text-2xl font-extrabold text-amber-600 mt-1">Rp {{ number_format($stats['outstanding_balance'], 0, ',', '.') }}</div>
-                        <div class="text-[11px] text-slate-500 mt-1">Dari {{ $stats['inhouse_count'] }} kamar In-House</div>
+                        <div class="text-[11px] text-slate-500 mt-1">Dari {{ $stats['inhouse_count'] }} In-House rooms</div>
                     </div>
 
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Okupansi Rooms</div>
@@ -552,7 +552,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><div class="text-[11px] font-bold uppercase text-slate-400">Pengajar Active</div>
                         <div class="text-lg md:text-2xl font-extrabold text-indigo-700 mt-1">{{ $activeAttendances->count() }} <span class="text-sm font-semibold text-slate-400">Sesi</span></div>
-                        <div class="text-[11px] text-slate-500 mt-1"><button onclick="switchTab('lecturer-attendance')" class="text-indigo-700 font-bold hover:underline">Kelola Instructor Attendance →</button>
+                        <div class="text-[11px] text-slate-500 mt-1"><button onclick="switchTab('lecturer-attendance')" class="text-indigo-700 font-bold hover:underline">Manage Instructor Attendance →</button>
                         </div>
                     </div>
                 </div>
@@ -669,7 +669,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="p-4 text-center text-slate-400">Belum ada transaksi pelunasan pada tanggal ini.</td>
+                                        <td colspan="5" class="p-4 text-center text-slate-400">No settlement transactions on this date.</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -697,7 +697,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                 <div class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-2xl p-5 border border-emerald-700/60 shadow-md"><div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div class="flex items-center gap-3"><span class="relative flex h-3.5 w-3.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400"></span>
                             </span>
-                            <div><h2 class="text-sm sm:text-base font-extrabold tracking-tight flex items-center gap-2"><span>📡 LIVE MONITOR: Dosen Masih Mengajar (Belum Check-Out)</span>
+                            <div><h2 class="text-sm sm:text-base font-extrabold tracking-tight flex items-center gap-2"><span>📡 LIVE MONITOR: Active Instructors (Not Checked Out)</span>
                                     <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-400 text-slate-950">{{ $activeAttendances->count() }} Active
                                     </span>
                                 </h2>
@@ -709,7 +709,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     </div>
 
                     @if($activeAttendances->isEmpty())
-                        <div class="rounded-xl bg-white/5 border border-dashed border-emerald-700/70 p-4 text-center text-xs text-emerald-200/80">Semua sesi dosen hari ini telah selesai di-Check-Out. Tidak ada dosen yang sedang mengajar saat ini.
+                        <div class="rounded-xl bg-white/5 border border-dashed border-emerald-700/70 p-4 text-center text-xs text-emerald-200/80">All instructor sessions today have checked out. No instructor is currently teaching.
                         </div>
                     @else
                         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">@foreach($activeAttendances as $act)
@@ -744,7 +744,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">{{-- KIRI (5 KOLOM): FORM INPUT PRESENSI & STATUS MENGAJAR DOSEN --}}
                     <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4"><div class="border-b border-slate-100 pb-3"><h2 class="text-base font-extrabold text-slate-900">Input Presensi & Status Mengajar</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Catat Check-In sesi berlangsung atau rekap kehadiran mengajar dosen</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Record live session Check-In or recap instructor attendance</p>
                         </div>
 
                         <form action="{{ route('fo.lecturer.checkin', [], false) }}" method="POST" class="space-y-3.5" id="lecturer-form" data-no-ajax="true">
@@ -754,34 +754,34 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             {{-- STATUS KEHADIRAN MENGAJAR --}}
                             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"><label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Status Kehadiran Dosen *</label>
                                 <div class="grid grid-cols-2 gap-1.5 text-xs"><label class="flex items-center gap-2 p-2 rounded-lg border border-emerald-300 bg-emerald-50 font-bold text-emerald-950 cursor-pointer"><input type="radio" name="teaching_status" value="mengajar" checked onchange="toggleTeachingFields(this.value)" class="accent-emerald-700">
-                                        <span>Hadir Mengajar</span>
+                                        <span>Present</span>
                                     </label>
                                     <label class="flex items-center gap-2 p-2 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 font-bold text-rose-800 cursor-pointer"><input type="radio" name="teaching_status" value="tidak_mengajar" onchange="toggleTeachingFields(this.value)" class="accent-rose-600">
-                                        <span>Tidak Mengajar</span>
+                                        <span>Absent</span>
                                     </label>
                                     <label class="flex items-center gap-2 p-2 rounded-lg border border-amber-200 bg-white hover:bg-amber-50 font-bold text-amber-900 cursor-pointer"><input type="radio" name="teaching_status" value="izin" onchange="toggleTeachingFields(this.value)" class="accent-amber-600">
-                                        <span>Izin / Tugas</span>
+                                        <span>Leave / Duty</span>
                                     </label>
                                     <label class="flex items-center gap-2 p-2 rounded-lg border border-indigo-200 bg-white hover:bg-indigo-50 font-bold text-indigo-900 cursor-pointer"><input type="radio" name="teaching_status" value="digantikan" onchange="toggleTeachingFields(this.value)" class="accent-indigo-600">
-                                        <span>Digantikan</span>
+                                        <span>Substituted</span>
                                     </label>
                                 </div>
                             </div>
 
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Pilih dari Daftar Pengajar (Opsional)</label>
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Select from Instructor List (Optional)</label>
                                 <select name="user_id" onchange="if(this.selectedIndex>0){ document.getElementById('lec-name-inp').value = this.options[this.selectedIndex].dataset.name; }" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50 focus:bg-white">
-                                    <option value="">-- Pilih akun pengajar atau ketik manual --</option>
+                                    <option value="">-- Select instructor account or type manually --</option>
                                     @foreach($users as $u)
                                         <option value="{{ $u->id }}" data-name="{{ $u->name }}">{{ $u->name }} ({{ strtoupper($u->role) }})</option>
                                     @endforeach
                                 </select>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengajar / Dosen *</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Instructor Name *</label>
                                     <input type="text" id="lec-name-inp" name="lecturer_name" required placeholder="Masukkan nama lengkap & gelar pengajar" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                 </div>
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1">Program Studi (Prodi) *</label>
-                                    <input type="text" name="study_program" required list="prodi-list" placeholder="Pilih atau ketik prodi" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1">Study Program *</label>
+                                    <input type="text" name="study_program" required list="prodi-list" placeholder="Select or type study program" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                     <datalist id="prodi-list">
                                         <option value="Perhotelan">
                                         <option value="Perbankan">
@@ -792,16 +792,16 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 </div>
                             </div>
 
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Mata Kuliah / Sessions Praktik *</label>
-                                <input type="text" name="course_name" required placeholder="Masukkan nama mata kuliah atau sesi praktik" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Course / Practical Session *</label>
+                                <input type="text" name="course_name" required placeholder="Enter course name or practical session" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                             </div>
 
-                            <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Kelas / Shift</label>
-                                    <input type="text" name="class_group" placeholder="Masukkan nama kelas atau shift" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Class / Shift</label>
+                                    <input type="text" name="class_group" placeholder="Enter class name or shift" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
                                 </div>
                                 <div><label class="block text-xs font-bold text-slate-700 mb-1">Semester</label>
                                     <select name="semester" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-                                        <option value="">-- Pilih Semester --</option>
+                                        <option value="">-- Select Semester --</option>
                                         @for($s = 1; $s <= 8; $s++)
                                             <option value="Semester {{ $s }}">Semester {{ $s }}</option>
                                         @endfor
@@ -814,32 +814,32 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 <div class="grid grid-cols-3 gap-2"><div><label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal *</label>
                                         <input type="date" name="teaching_date" value="{{ today()->format('Y-m-d') }}" required class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold">
                                     </div>
-                                    <div><label class="block text-[10px] font-bold text-slate-600 mb-1">Jam Masuk *</label>
+                                    <div><label class="block text-[10px] font-bold text-slate-600 mb-1">Start Time *</label>
                                         <input type="time" name="check_in_time" value="{{ now()->format('H:i') }}" required class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold">
                                     </div>
-                                    <div id="wrap-checkout-time"><label class="block text-[10px] font-bold text-slate-600 mb-1">Jam Keluar</label>
+                                    <div id="wrap-checkout-time"><label class="block text-[10px] font-bold text-slate-600 mb-1">End Time</label>
                                         <input type="time" name="check_out_time" class="w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold">
                                     </div>
                                 </div>
 
-                                <div id="wrap-manual-duration" class="grid grid-cols-2 gap-2 pt-1"><div><label class="block text-[10px] font-bold text-slate-600 mb-1">Durasi Manual (Jam)</label>
+                                <div id="wrap-manual-duration" class="grid grid-cols-2 gap-2 pt-1"><div><label class="block text-[10px] font-bold text-slate-600 mb-1">Manual Duration (Hours)</label>
                                         <input type="number" name="duration_hours" min="0" max="24" placeholder="0" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold">
                                     </div>
-                                    <div><label class="block text-[10px] font-bold text-slate-600 mb-1">Durasi Manual (Menit)</label>
+                                    <div><label class="block text-[10px] font-bold text-slate-600 mb-1">Manual Duration (Minutes)</label>
                                         <input type="number" name="duration_minutes" min="0" max="1440" placeholder="0" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold">
                                     </div>
                                 </div>
                             </div>
 
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Catatan / Keterangan (Alasan Izin / Dosen Pengganti)</label>
-                                <input type="text" name="notes" placeholder="Catatan topik atau keterangan ketidakhadiran" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
+                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Notes / Remarks (Leave Reason / Substitute)</label>
+                                <input type="text" name="notes" placeholder="Topic notes or absence remarks" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
                             </div>
 
                             {{-- 2 TOMBOL AKSI JELAS: CHECK-IN BERLANGSUNG VS SIMPAN REKAP SELESAI --}}
                                                         <div class="pt-1"><button type="submit" id="btn-checkin-live"
                                     onclick="document.getElementById('lec-submit-mode').value='checkin'"
                                     class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"><span>▶</span>
-                                    <span>Check-In Mengajar (Mulai Sessions)</span>
+                                    <span>Check-In (Start Session)</span>
                                 </button>
                             </div>
                         </form>
@@ -853,20 +853,20 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
                                 {{-- TOMBOL MUNDUR / HARI INI / BULAN INI / MAJU --}}
                                 <div class="flex flex-wrap items-center gap-1.5 text-xs"><a href="{{ route('fo.index', ['tab' => 'lecturer-attendance', 'att_start' => $prevStart, 'att_end' => $prevEnd]) }}"
-                                        class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold transition" title="Mundur {{ $spanDays }} hari">
-                                        ◀ Mundur
+                                        class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold transition" title="Prev {{ $spanDays }} hari">
+                                        ◀ Prev
                                     </a>
                                     <a href="{{ route('fo.index', ['tab' => 'lecturer-attendance', 'att_start' => today()->toDateString(), 'att_end' => today()->toDateString()]) }}"
                                         class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold transition">
-                                        Hari Ini
+                                        Today
                                     </a>
                                     <a href="{{ route('fo.index', ['tab' => 'lecturer-attendance', 'att_start' => today()->startOfMonth()->toDateString(), 'att_end' => today()->endOfMonth()->toDateString()]) }}"
                                         class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold transition">
-                                        Bulan Ini
+                                        This Month
                                     </a>
                                     <a href="{{ route('fo.index', ['tab' => 'lecturer-attendance', 'att_start' => $nextStart, 'att_end' => $nextEnd]) }}"
-                                        class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold transition" title="Maju {{ $spanDays }} hari">
-                                        Maju ▶
+                                        class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold transition" title="Next {{ $spanDays }} hari">
+                                        Next ▶
                                     </a>
                                 </div>
                             </div>
@@ -880,20 +880,20 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 <div><label class="block text-[10px] font-bold text-slate-500 mb-0.5">Sampai Tanggal</label>
                                     <input type="date" name="att_end" value="{{ $attEndDate }}" class="border border-slate-300 bg-white rounded-lg px-2.5 py-1 text-xs font-bold">
                                 </div>
-                                <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs">Terapkan Rentang
+                                <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs">Apply Range
                                 </button>
                             </form>
 
                             {{-- KARTU RINGKASAN REKAPITULASI --}}
-                            <div class="grid grid-cols-3 gap-2.5"><div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold uppercase text-emerald-700">Hadir Mengajar</div>
+                            <div class="grid grid-cols-3 gap-2.5"><div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold uppercase text-emerald-700">Present</div>
                                     <div class="text-lg font-black text-emerald-950">{{ $attendanceRecap['mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
                                     <div class="text-[10px] font-semibold text-emerald-800">{{ $recapHours }}j {{ $recapMins }}m total</div>
                                 </div>
-                                <div class="p-3 rounded-xl bg-red-50/80 border border-red-200"><div class="text-[10px] font-bold uppercase text-rose-700">Tidak Mengajar</div>
+                                <div class="p-3 rounded-xl bg-red-50/80 border border-red-200"><div class="text-[10px] font-bold uppercase text-rose-700">Absent</div>
                                     <div class="text-lg font-black text-rose-900">{{ $attendanceRecap['tidak_mengajar_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
                                     <div class="text-[10px] font-semibold text-rose-700">Kelas kosong</div>
                                 </div>
-                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-[10px] font-bold uppercase text-amber-800">Izin / Digantikan</div>
+                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-[10px] font-bold uppercase text-amber-800">Izin / Substituted</div>
                                     <div class="text-lg font-black text-amber-950">{{ $attendanceRecap['izin_count'] ?? 0 }} <span class="text-xs font-bold">Sesi</span></div>
                                     <div class="text-[10px] font-semibold text-amber-800">Tercatat alasan</div>
                                 </div>
@@ -945,7 +945,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                     @endif
                                                 </td>
                                                 <td class="p-2.5">
-                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold {{ $badgeClass }}">{{ $isLive ? '🟡 Masih Mengajar' : (in_array($st, ['mengajar', 'selesai']) ? 'Sudah Beres Mengajar' : $att->statusLabel()) }}
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold {{ $badgeClass }}">{{ $isLive ? '🟡 Masih Mengajar' : (in_array($st, ['mengajar', 'selesai']) ? 'Completed Mengajar' : $att->statusLabel()) }}
                                                     </span>
                                                 </td>
                                                 <td class="p-2.5 whitespace-nowrap">
@@ -967,7 +967,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                                 </button>
                                                             </form>
                                                         @else
-                                                            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold" title="Sesi telah selesai & dikunci">Selesai</span>
+                                                            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold" title="Sesi telah selesai & dikunci">Done</span>
                                                         @endif
                                                         @if(in_array(auth()->user()->role, ['admin', 'master']))
                                                     <form action="{{ route('fo.lecturer.destroy', $att, false) }}" method="POST" data-no-ajax="true" class="inline">
@@ -1016,7 +1016,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h2 class="text-base font-extrabold text-slate-900">Visual Room Rack</h2>
-            <p class="text-xs text-slate-500">Klik kartu kamar yang siap jual untuk input Reservasi &amp; Check-In cepat</p>
+            <p class="text-xs text-slate-500">Click a ready-to-sell room card for quick Reservation &amp; Check-In</p>
         </div>
         @if(in_array(auth()->user()->role, ['admin', 'master']))
             @if(auth()->user()->isMaster())<button onclick="switchTab('master-data')" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 transition shadow-xs">
@@ -1073,13 +1073,13 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                 @elseif($isAvailable)
                     <div class="pt-1">
                         <span class="inline-flex w-full items-center justify-center py-1.5 rounded-xl bg-emerald-800/95 text-white text-[11px] font-bold">
-                            + Input Reservasi
+                            + New Reservation
                         </span>
                     </div>
                 @else
                     <div class="pt-1">
                         <span class="inline-flex w-full items-center justify-center py-1.5 rounded-xl bg-black/5 text-[11px] font-bold opacity-75">
-                            Status diatur Housekeeping
+                            Status managed by Housekeeping
                         </span>
                     </div>
                 @endif
@@ -1090,12 +1090,12 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
             {{-- ==================== 4. RESERVASI & WALK-IN (FRIENDLY UI + AUTOFILL TAMU) ==================== --}}
             <section id="tab-reservation" class="tab-panel hidden">
-                <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4"><div><h2 class="text-base font-extrabold text-slate-900">Form Reservasi &amp; Check-In Tamu</h2><button type="button" onclick="document.querySelector('#tab-reservation button[value=\'checkin_now\']')?.scrollIntoView({behavior:'smooth',block:'center'});" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold transition shadow-xs shrink-0">+ Input Check-In</button>
-                            <p class="text-xs text-slate-500">Pilih tamu lama untuk pengisian otomatis, atau lengkapi data tamu baru di bawah</p>
+                <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4"><div><h2 class="text-base font-extrabold text-slate-900">Form Guest Reservation &amp; Check-In</h2><button type="button" onclick="document.querySelector('#tab-reservation button[value=\'checkin_now\']')?.scrollIntoView({behavior:'smooth',block:'center'});" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold transition shadow-xs shrink-0">+ Input Check-In</button>
+                            <p class="text-xs text-slate-500">Select a returning guest to auto-fill, or complete new guest details below</p>
                         </div>
                         @if($guests->count() > 0)
                             <div class="w-full sm:w-72"><select onchange="autofillGuest(this)" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/70 px-3 py-2 text-xs font-bold text-emerald-950">
-                                    <option value="">Isi Otomatis dari Tamu Lama ({{ $guests->count() }})...</option>
+                                    <option value="">Auto-fill from Returning Guest ({{ $guests->count() }})...</option>
                                     @foreach($guests as $g)
                                         <option value='@json($g)'>{{ $g->full_name }} {{ $g->phone ? '(' . $g->phone . ')' : '' }}</option>
                                     @endforeach
@@ -1109,27 +1109,27 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">{{-- Kolom Kiri: Data Tamu --}}
                             <div class="space-y-3.5"><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">1. Identitas Tamu</div>
 
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Tamu *</label>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1">Full Guest Name *</label>
                                     <input type="text" id="g-full-name" name="full_name" required placeholder="Nama lengkap tamu" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                 </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">No. KTP / Paspor</label>
-                                        <input type="text" id="g-id-number" name="id_number" placeholder="Nomor identitas (KTP / Paspor)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">ID Card / Passport No.</label>
+                                        <input type="text" id="g-id-number" name="id_number" placeholder="ID / Passport number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                     </div>
-                                    <div><label class="block text-xs font-bold text-slate-700 mb-1">No. HP / WhatsApp</label>
-                                        <input type="text" id="g-phone" name="phone" placeholder="Nomor telepon / WhatsApp" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Email Tamu</label>
-                                        <input type="email" id="g-email" name="email" placeholder="Alamat email tamu" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
-                                    </div>
-                                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Preferensi / Permintaan Khusus</label>
-                                        <input type="text" id="g-preferences" name="preferences" placeholder="Permintaan khusus tamu" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp No.</label>
+                                        <input type="text" id="g-phone" name="phone" placeholder="Phone / WhatsApp number" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                     </div>
                                 </div>
 
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Sumber Reservasi (Booking Source)</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Guest Email</label>
+                                        <input type="email" id="g-email" name="email" placeholder="Guest email address" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                    </div>
+                                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Preferences / Special Requests</label>
+                                        <input type="text" id="g-preferences" name="preferences" placeholder="Guest special requests" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
+                                    </div>
+                                </div>
+
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Booking Source</label>
                                     <input type="hidden" name="booking_source" id="res-source-input" value="walk_in">
                                     <div class="grid grid-cols-3 gap-2.5">@foreach(['walk_in' => 'Walk-In', 'individual' => 'Direct', 'ota' => 'OTA', 'group' => 'Corporate / Group'] as $srcKey => $srcLabel)
                                             <button type="button" onclick="pickBookingSource(this, '{{ $srcKey }}')" class="src-card py-2 px-2 rounded-xl text-[11px] font-bold border {{ $srcKey === 'walk_in' ? 'border-2 border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-white text-slate-600' }}">{{ $srcLabel }}
@@ -1138,23 +1138,23 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     </div>
                                 </div>
 
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1">Nama OTA / Instansi Group (Jika ada)</label>
-                                    <input type="text" name="ota_or_group_name" placeholder="Nama agen OTA / instansi" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1">OTA / Group Agency Name (If any)</label>
+                                    <input type="text" name="ota_or_group_name" placeholder="OTA / agency name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs">
                                 </div>
                             </div>
 
                             {{-- Kolom Kanan: Pilih Rooms, Tanggal & Paket Tarif --}}
                             <div class="space-y-3.5"><div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">2. Rooms, Jadwal & Paket Tarif</div>
 
-                                <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Check-In *</label>
+                                <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Check-In Date *</label>
                                         <input type="date" id="res-checkin-date" name="check_in_date" value="{{ today()->toDateString() }}" onchange="updateRatePreview()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
                                     </div>
-                                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Check-Out *</label>
+                                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Check-Out Date *</label>
                                         <input type="date" id="res-checkout-date" name="check_out_date" value="{{ today()->addDay()->toDateString() }}" onchange="updateRatePreview()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
                                     </div>
                                 </div>
 
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Room Ready to Sell (Vacant Clean) *</label>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Select Ready to Sell Room (Vacant Clean) *</label>
                                     @php $firstClean = $vacantCleanRooms->first(); @endphp
                                     <input type="hidden" name="room_id" id="res-room-input" value="{{ $firstClean?->id }}" data-rate="{{ $firstClean?->roomType?->base_rate ?? 0 }}">
                                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-40 overflow-y-auto p-1">@forelse($vacantCleanRooms as $vRoom)
@@ -1170,7 +1170,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                     </div>
                                 </div>
 
-                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Paket Tarif (Rate Plan)</label>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1.5">Rate Plan</label>
                                     <input type="hidden" name="rate_plan" id="res-plan-input" value="RO" data-supp="0">
                                     {{-- INPUT MANUAL GUEST SEGMENT & HARGA KAMAR (RTS INDIKATOR) --}}
 <div id="pms-manual-rate-box" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 mt-3">
@@ -1180,11 +1180,11 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600">
     </div>
     <div>
-        <label class="block text-xs font-extrabold text-slate-700 mb-1">Harga Room / Malam (Manual)</label>
+        <label class="block text-xs font-extrabold text-slate-700 mb-1">Room Rate / Night (Manual)</label>
         <input type="number" id="custom-room-rate" name="custom_room_rate" min="0" step="1000"
-            placeholder="Masukkan harga kamar (Rp)" oninput="if(typeof updateRatePreview==='function') updateRatePreview();"
+            placeholder="Enter room rate (Rp)" oninput="if(typeof updateRatePreview==='function') updateRatePreview();"
             class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-        <div id="rts-indicator-text" class="text-[10px] text-slate-500 mt-1">Harga kamar diinput manual sesuai kesepakatan.</div>
+        <div id="rts-indicator-text" class="text-[10px] text-slate-500 mt-1">Room rate is entered manually as agreed.</div>
     </div>
 </div>
 <div class="grid grid-cols-2 gap-2.5 mt-3">@foreach(\App\Models\Reservation::RATE_PLANS as $code => $plan)
@@ -1207,9 +1207,9 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                             </div>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100"><button type="submit" name="action_type" value="reserve" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-xs transition">Simpan Sebagai Reservasi (Booking)
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100"><button type="submit" name="action_type" value="reserve" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-xs transition">Save as Reservation (Booking)
                             </button>
-                            <button type="submit" name="action_type" value="checkin_now" class="flex-1 py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-sm transition">Proses Check-In
+                            <button type="submit" name="action_type" value="checkin_now" class="flex-1 py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs shadow-sm transition">Process Check-In
                             </button>
                         </div>
                     </form>
@@ -1662,7 +1662,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 <script>
 const TAB_TITLES = {
     'dashboard': 'Main Dashboard',
-    'lecturer-attendance': 'Presensi Mengajar Dosen',
+    'lecturer-attendance': 'Instructor Teaching Attendance',
     'room-rack': 'Visual Room Rack',
     'reservation': 'Reservasi & Check-In Tamu',
     'inhouse': 'In-House & Guest Folio',

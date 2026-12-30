@@ -252,7 +252,7 @@ function smoothGoBack(fallbackUrl) {
                             <div>@if($selectedReservation->status === 'reserved')
                                     <form action="{{ route('fo.reservations.checkin', $selectedReservation, false) }}" method="POST">
                                         @csrf
-                                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Proses Check-In Tamu
+                                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Process Check-In Tamu
                                         </button>
                                     </form>
                                 @elseif($sisaTagihan > 0)

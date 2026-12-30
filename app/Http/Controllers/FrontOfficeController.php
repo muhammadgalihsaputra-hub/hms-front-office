@@ -85,7 +85,7 @@ class FrontOfficeController extends Controller
             ->latest()
             ->get();
 
-        // Filter Rentang Tanggal Laporan Keuangan (Default: Hari Ini)
+        // Filter Rentang Tanggal Laporan Keuangan (Default: Today)
         $startDate = $request->input('start_date', today()->toDateString());
         $endDate = $request->input('end_date', today()->toDateString());
 
@@ -125,7 +125,7 @@ class FrontOfficeController extends Controller
             'outstanding_balance' => $reservations->where('status', 'checked_in')->sum(fn($r) => max(0, $r->balance)),
         ];
 
-                // Data Presensi Mengajar Dosen + Filter Rentang Tanggal Maju/Mundur & Rekapitulasi
+                // Data Instructor Teaching Attendance + Filter Rentang Tanggal Next/Prev & Rekapitulasi
         $attStartDate = $request->input('att_start', today()->startOfMonth()->toDateString());
         $attEndDate = $request->input('att_end', today()->endOfMonth()->toDateString());
         if ($attEndDate < $attStartDate) {
@@ -493,7 +493,7 @@ class FrontOfficeController extends Controller
 
         $checkedOutAt = null;
 
-        // Jika status bukan hadir mengajar (Tidak Mengajar / Izin / Digantikan) atau mode Simpan Selesai
+        // Jika status bukan hadir mengajar (Absent / Izin / Substituted) atau mode Simpan Done
         if ($teachingStatus !== 'mengajar') {
             $checkedOutAt = $checkedInAt->copy();
             $totalMinutes = 0;

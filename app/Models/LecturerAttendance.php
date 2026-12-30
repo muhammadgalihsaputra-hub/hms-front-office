@@ -46,13 +46,13 @@ class LecturerAttendance extends Model
     {
         $st = $this->teaching_status ?? 'mengajar';
         if (in_array($st, ['mengajar', 'selesai'], true)) {
-            return $this->checked_out_at ? 'Sudah Beres Mengajar' : 'Masih Mengajar';
+            return $this->checked_out_at ? 'Completed Mengajar' : 'Masih Mengajar';
         }
         return match ($st) {
-            'tidak_mengajar' => 'Tidak Mengajar',
-            'izin' => 'Izin / Tugas',
-            'digantikan' => 'Digantikan',
-            default => 'Sudah Beres Mengajar',
+            'tidak_mengajar' => 'Absent',
+            'izin' => 'Leave / Duty',
+            'digantikan' => 'Substituted',
+            default => 'Completed Mengajar',
         };
     }
 

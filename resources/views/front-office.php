@@ -107,7 +107,7 @@
             <form action="{{ route('fo.reservations.store') }}" method="POST" class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 @csrf
                 <div>
-                    <label class="block text-xs font-medium mb-1">Nama Lengkap Tamu *</label>
+                    <label class="block text-xs font-medium mb-1">Full Guest Name *</label>
                     <input type="text" name="full_name" required class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">
                 </div>
                 <div>
@@ -142,11 +142,11 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium mb-1">Tanggal Check-In *</label>
+                    <label class="block text-xs font-medium mb-1">Check-In Date *</label>
                     <input type="date" name="check_in_date" value="{{ date('Y-m-d') }}" required class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium mb-1">Tanggal Check-Out *</label>
+                    <label class="block text-xs font-medium mb-1">Check-Out Date *</label>
                     <input type="date" name="check_out_date" value="{{ date('Y-m-d', strtotime('+1 day')) }}" required class="w-full rounded-lg border-slate-300 border px-3 py-2 text-sm">
                 </div>
                 <div class="md:col-span-2">
@@ -269,10 +269,10 @@
             </div>
         </div>
 
-        {{-- Front Office Cash Report Hari Ini & Guest Profile (CRM) --}}
+        {{-- Front Office Cash Report Today & Guest Profile (CRM) --}}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-3">
-                <h2 class="text-lg font-semibold">Front Office Cash Report (Hari Ini)</h2>
+                <h2 class="text-lg font-semibold">Front Office Cash Report (Today)</h2>
                 <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-lg">
                     <div>Cash: <b>Rp {{ number_format($cashSummary['cash'], 0, ',', '.') }}</b></div>
                     <div>QRIS: <b>Rp {{ number_format($cashSummary['qris'], 0, ',', '.') }}</b></div>
@@ -280,7 +280,7 @@
                     <div>Debit: <b>Rp {{ number_format($cashSummary['debit'], 0, ',', '.') }}</b></div>
                 </div>
                 <div class="text-sm font-bold text-slate-900">
-                    Total Pembayaran Masuk Hari Ini: Rp {{ number_format($cashSummary['total'], 0, ',', '.') }}
+                    Total Pembayaran Masuk Today: Rp {{ number_format($cashSummary['total'], 0, ',', '.') }}
                 </div>
             </div>
 

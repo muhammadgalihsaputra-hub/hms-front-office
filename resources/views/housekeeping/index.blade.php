@@ -418,7 +418,7 @@
                     <option value="checkout_clean">Check-Out Cleaning (VD → VC)</option>
                     <option value="makeup_room">Make-Up Room (OD → OC)</option>
                     <option value="deep_clean">General / Deep Cleaning</option>
-                    <option value="ooo_release">Perbaikan Selesai (OOO → VC)</option>
+                    <option value="ooo_release">Perbaikan Done (OOO → VC)</option>
                     <option value="status_update">Perubahan Status Cepat</option>
                 </select>
             </div>
@@ -468,7 +468,7 @@
                 <div><label class="block text-xs font-bold text-slate-600 mb-1">Status</label>
                     <select id="edit-report-status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
                         <option value="open">Aktif (Open)</option>
-                        <option value="resolved">Selesai (Resolved)</option>
+                        <option value="resolved">Done (Resolved)</option>
                     </select>
                 </div>
             </div>
@@ -730,11 +730,11 @@
 
                                 <div class="pt-2 border-t border-slate-200/80 space-y-1.5"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Aksi Cepat Petugas HK:</div>
                                     <div class="grid grid-cols-2 gap-1.5">@if($room->status === 'vacant_dirty')
-                                            <button type="button" onclick="quickRoomStatus({{ $room->id }}, 'vacant_clean', 'checkout_clean')" class="col-span-2 py-1.5 px-2.5 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800">Selesai Bersih (VD → VC)</button>
+                                            <button type="button" onclick="quickRoomStatus({{ $room->id }}, 'vacant_clean', 'checkout_clean')" class="col-span-2 py-1.5 px-2.5 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800">Done Bersih (VD → VC)</button>
                                         @elseif($room->status === 'occupied_dirty')
                                             <button type="button" onclick="quickRoomStatus({{ $room->id }}, 'occupied_clean', 'makeup_room')" class="col-span-2 py-1.5 px-2.5 rounded-lg text-xs font-bold bg-sky-700 text-white hover:bg-sky-800">Make-Up Room (OD → OC)</button>
                                         @elseif($room->status === 'out_of_order')
-                                            <button type="button" onclick="quickRoomStatus({{ $room->id }}, 'vacant_clean', 'ooo_release')" class="col-span-2 py-1.5 px-2.5 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800">🔧 Perbaikan Selesai (→ VC)</button>
+                                            <button type="button" onclick="quickRoomStatus({{ $room->id }}, 'vacant_clean', 'ooo_release')" class="col-span-2 py-1.5 px-2.5 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800">🔧 Perbaikan Done (→ VC)</button>
                                         @endif
 
                                         <select onchange="if(this.value){ quickRoomStatus({{ $room->id }}, this.value, 'status_update'); this.value=''; }" class="col-span-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700">
@@ -976,7 +976,7 @@
                                     <option value="checkout_clean">Check-Out Cleaning (VD → VC)</option>
                                     <option value="makeup_room">Make-Up Room (OD → OC)</option>
                                     <option value="deep_clean">General / Deep Cleaning</option>
-                                    <option value="ooo_release">Perbaikan Selesai (OOO → VC)</option>
+                                    <option value="ooo_release">Perbaikan Done (OOO → VC)</option>
                                 </select>
                             </div>
                         </div>
@@ -1093,7 +1093,7 @@
                                     <td class="py-2.5 px-2">{{ $rep->reported_by }}</td>
                                     <td class="py-2.5 px-2 text-center">
                                         <button type="button" onclick="toggleReport({{ $rep->id }})" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold {{ $rep->status === 'open' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
-                                            {{ $rep->status === 'open' ? '⏳ Active (Klik Selesai)' : 'Selesai' }}
+                                            {{ $rep->status === 'open' ? '⏳ Active (Klik Done)' : 'Done' }}
                                         </button>
                                     </td>
                                     <td class="py-2.5 px-2 text-right whitespace-nowrap space-x-1">

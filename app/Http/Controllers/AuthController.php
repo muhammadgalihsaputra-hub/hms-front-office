@@ -88,7 +88,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login')->with('success', 'Anda telah keluar dari sistem.');
+        return redirect()->route('login')->with('success', 'You have been logged out.');
     }
 
     public function changePassword(Request $request)
