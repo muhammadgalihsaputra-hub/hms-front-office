@@ -2582,7 +2582,8 @@ document.addEventListener('submit', async function(e) {
         loaderText = 'Mencatat Instructor Attendance...';
     }
 
-    toggleHmsLoader(true, loaderText);
+    // Overlay loading dinonaktifkan agar simpan terasa ringan tanpa nge-blok layar
+    // toggleHmsLoader(true, loaderText);
 
     try {
         const fd = new FormData(form);
