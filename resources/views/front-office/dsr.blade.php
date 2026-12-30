@@ -10,7 +10,7 @@
     <style>
         @media print {
             body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .no-print { display: none !important; }
+            .no-print, #app-sidebar, #sidebar-backdrop { display: none !important; }
             .print-only-sheet {
                 box-shadow: none !important;
                 border: none !important;
@@ -27,7 +27,9 @@
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex">
+    <div class="no-print contents">@include("layouts.sidebar")</div>
+    <div class="flex-1 min-w-0 flex flex-col">
 
     {{-- Top Navbar (disembunyikan saat cetak) --}}
     <header class="no-print bg-emerald-950 text-white px-6 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
@@ -352,5 +354,6 @@
         buildPreviewTable();
         updateReport();
     </script>
+    </div>
 </body>
 </html>

@@ -13,15 +13,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .sidebar-mini { width: 5.25rem !important; }
-        .sidebar-mini .sidebar-label,
-        .sidebar-mini .sidebar-badge,
-        .sidebar-mini .sidebar-chevron,
-        .sidebar-mini .sidebar-info-box,
-        .sidebar-mini .reset-btn-text,
-        .sidebar-mini .module-header-label { display: none !important; }
-        .sidebar-mini .sidebar-mini-icon { display: inline-block !important; }
-        .sidebar-mini .nav-btn { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
     </style>
 <style id="pms-hk-isolation">
     
@@ -1294,7 +1285,7 @@ window.addEventListener('hashchange', syncHkFromHash);
         position: fixed;
         top: 1.15rem;
         right: 1.15rem;
-        z-index: 999999;
+        z-index: 35;
         display: flex;
         flex-direction: column;
         gap: 0.65rem;
