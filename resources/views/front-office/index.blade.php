@@ -1212,7 +1212,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 
             {{-- ==================== 4. RESERVASI & WALK-IN (FRIENDLY UI + AUTOFILL TAMU) ==================== --}}
             <section id="tab-reservation" class="tab-panel hidden">
-                <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4"><div><h2 class="text-base font-extrabold text-slate-900">Form Guest Reservation &amp; Check-In</h2><button type="button" onclick="document.querySelector('#tab-reservation button[value=\'checkin_now\']')?.scrollIntoView({behavior:'smooth',block:'center'});" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold transition shadow-xs shrink-0">+ Input Check-In</button>
+                <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4"><div><h2 class="text-base font-extrabold text-slate-900">Form Guest Reservation &amp; Check-In</h2>
                             <p class="text-xs text-slate-500">Select a returning guest to auto-fill, or complete new guest details below</p>
                         </div>
                         @if($guests->count() > 0)
@@ -1246,6 +1246,30 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Guest Email</label>
                                         <input type="email" id="g-email" name="email" placeholder="Guest email address" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                     </div>
+                        <div>
+    <label class="block text-xs font-bold text-slate-700 mb-1">Country</label>
+    <select name="country" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:outline-none">
+        <option value="ID" selected>ID — Indonesia</option>
+        <option value="MY">MY — Malaysia</option>
+        <option value="SG">SG — Singapore</option>
+        <option value="TH">TH — Thailand</option>
+        <option value="PH">PH — Philippines</option>
+        <option value="VN">VN — Vietnam</option>
+        <option value="BN">BN — Brunei</option>
+        <option value="JP">JP — Japan</option>
+        <option value="KR">KR — South Korea</option>
+        <option value="CN">CN — China</option>
+        <option value="AU">AU — Australia</option>
+        <option value="US">US — United States</option>
+        <option value="GB">GB — United Kingdom</option>
+        <option value="FR">FR — France</option>
+        <option value="DE">DE — Germany</option>
+        <option value="NL">NL — Netherlands</option>
+        <option value="SA">SA — Saudi Arabia</option>
+        <option value="AE">AE — United Arab Emirates</option>
+        <option value="OTHER">OTHER — Other Country</option>
+    </select>
+</div>
                                     <div><label class="block text-xs font-bold text-slate-700 mb-1">Preferences / Special Requests</label>
                                         <input type="text" id="g-preferences" name="preferences" placeholder="Guest special requests" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs">
                                     </div>
