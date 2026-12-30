@@ -24,10 +24,7 @@
         .sidebar-mini .nav-btn { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
     </style>
 <style id="pms-hk-isolation">
-    #app-sidebar [data-group="rekap-akademik"],
-    #app-sidebar [data-group="modul-fo"],
-    #app-sidebar [data-group="kasir-settlement"],
-    #app-sidebar [data-group="master-akun"] { display: none !important; }
+    
     #app-sidebar [data-group="modul-hk"] .sidebar-group-items { display: block !important; }
 
     /* 7 Warna Status Room Standar Bu Ayu */
