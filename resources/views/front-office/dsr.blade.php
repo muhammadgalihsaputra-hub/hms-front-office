@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link rel="icon" type="image/png" href="{{ asset('images/-1.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daily Sales Report — Hotel Politeknik Pajajaran</title>
@@ -33,7 +33,7 @@
     <header class="no-print bg-emerald-950 text-white px-6 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
             <a href="{{ route('fo.payments.index') }}" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-bold transition">
-                ← Kembali ke FO Cashier
+                ← Back to FO Cashier
             </a>
             <a href="{{ route('fo.index') }}" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-xs font-semibold text-emerald-100 transition">
                 Front Office

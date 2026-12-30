@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link rel="icon" type="image/png" href="{{ asset('images/-1.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
     <meta charset="UTF-8">
     
     <title>Front Office — PMS Room Division Prodi Perhotelan</title>
@@ -346,7 +346,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 <body class="bg-stone-100 text-slate-800 antialiased">
 <!-- PMS Global Loading Screen -->
 <div id="pms-loader" style="position:fixed;inset:0;z-index:99999;background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.45s ease,visibility 0.45s ease;">
-    <img src="/images/-1.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
+    <img src="/images/logo-hms.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
     <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
         <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
         <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Room Division Prodi Perhotelan</div>
@@ -495,7 +495,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             <form action="{{ route('logout', [], false) }}" method="POST" data-no-ajax="true">
                 @csrf
                 <button type="submit" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 hover:bg-rose-500/30 transition flex items-center justify-center gap-1.5"><span></span>
-                    <span class="reset-btn-text">Keluar (Logout)</span>
+                    <span class="reset-btn-text">Logout</span>
                 </button>
             </form>
         </div>
@@ -623,7 +623,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="5" class="p-6 text-center text-slate-400">Belum ada tamu reservasi maupun in-house.</td>
+                                            <td colspan="5" class="p-6 text-center text-slate-400">No reserved or in-house guests yet.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>
@@ -1468,11 +1468,11 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                             <td class="p-2"><input type="text" name="description" value="{{ $rt->description }}" class="border border-slate-200 rounded-lg px-2 py-1 text-xs w-full"></td>
                                             <td class="p-2 font-bold text-slate-600">{{ $rt->rooms_count }} Rooms</td>
                                             <td class="p-2 text-right whitespace-nowrap space-x-1">
-                                                <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
+                                                <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Save</button>
                                         </form>
                                         <form action="{{ route('fo.room-types.destroy', $rt, false) }}" method="POST" class="inline" data-no-ajax="true">
                                             @csrf @method('DELETE')
-                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
+                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Delete</button>
                                         </form>
                                             </td>
                                     </tr>
@@ -1611,11 +1611,11 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                 </select>
                                             </td>
                                             <td class="p-2 text-right whitespace-nowrap space-x-1">
-                                                <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Simpan</button>
+                                                <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold hover:bg-amber-200">Save</button>
                                         </form>
                                         <form action="{{ route('fo.rooms.destroy', $rm, false) }}" method="POST" class="inline" data-no-ajax="true">
                                             @csrf @method('DELETE')
-                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button>
+                                            <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Delete</button>
                                         </form>
                                             </td>
                                     </tr>
@@ -2150,7 +2150,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 {{-- ==================== MODAL KONFIRMASI HAPUS CUSTOM (TENGAH LAYAR) ==================== --}}
 <div id="hms-delete-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs transition-opacity"><div id="hms-delete-modal-card" class="bg-white w-full max-w-md rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4 transform transition-all scale-95 opacity-0"><div class="flex items-start gap-3.5"><div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shrink-0"></div>
-            <div class="space-y-1"><h3 id="hms-del-title" class="text-base font-extrabold text-slate-900">Konfirmasi Hapus Data</h3>
+            <div class="space-y-1"><h3 id="hms-del-title" class="text-base font-extrabold text-slate-900">Confirm Delete Data</h3>
                 <p id="hms-del-msg" class="text-xs text-slate-600 leading-relaxed">
                     Apakah Anda yakin ingin menghapus data ini secara permanen? Tindakan ini tidak dapat dibatalkan.
                 </p>
@@ -2197,7 +2197,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        titleEl.textContent = customTitle || (itemLabel ? `Hapus "${itemLabel}"?` : 'Konfirmasi Hapus Data?');
+        titleEl.textContent = customTitle || (itemLabel ? `Hapus "${itemLabel}"?` : 'Confirm Delete Data?');
         msgEl.textContent = customMsg || (itemLabel
             ? `Data "${itemLabel}" akan dihapus permanen dari sistem HMS. Lanjutkan penghapusan?`
             : 'Data yang dipilih akan dihapus permanen dari sistem HMS. Apakah Anda yakin ingin melanjutkan?');
@@ -2756,7 +2756,7 @@ setInterval(function() {
             ? 'bg-rose-500/25 text-rose-200 border-rose-400/40'
             : 'bg-emerald-400/25 text-emerald-200 border-emerald-400/40';
         const iconChar = kind === 'error' ? '!' : '✓';
-        const titleText = kind === 'error' ? 'Perhatian' : 'Berhasil';
+        const titleText = kind === 'error' ? 'Warning' : 'Success';
 
         item.innerHTML =
             '<div class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ' + iconBg + '">' + iconChar + '</div>' +
@@ -2764,7 +2764,7 @@ setInterval(function() {
                 '<div class="text-[11px] font-extrabold uppercase tracking-wider opacity-80">' + titleText + '</div>' +
                 '<div class="text-xs font-semibold leading-snug mt-0.5 break-words">' + cleanMsg + '</div>' +
             '</div>' +
-            '<button type="button" aria-label="Tutup" class="text-xs opacity-65 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>' +
+            '<button type="button" aria-label="Close" class="text-xs opacity-65 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>' +
             '<div class="hms-stack-progress"></div>';
 
         stack.appendChild(item);
@@ -2836,7 +2836,7 @@ setInterval(function() {
         <div class="space-y-3 text-xs">
             <p class="text-slate-600 leading-relaxed">Room ini siap jual. Lanjutkan ke form <strong>Reservasi &amp; Check-In</strong> dengan kamar ini otomatis terpilih?</p>
             <div class="flex justify-end gap-2 pt-2">
-                <button type="button" onclick="closeRackModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold">Batal</button>
+                <button type="button" onclick="closeRackModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold">Cancel</button>
                 <button type="button" onclick="goToReservationFromRack()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold">Pilih Room &amp; Input Reservasi</button>
             </div>
         </div>

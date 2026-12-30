@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link rel="icon" type="image/png" href="{{ asset('images/-1.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register Akun — PMS — Room Division Prodi Perhotelan</title>
@@ -13,7 +13,7 @@
 <body class="min-h-screen bg-slate-950 flex items-center justify-center p-4">
 <!-- PMS Global Loading Screen -->
 <div id="pms-loader" style="position:fixed;inset:0;z-index:99999;background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.45s ease,visibility 0.45s ease;">
-    <img src="/images/-1.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
+    <img src="/images/logo-hms.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
     <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
         <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
         <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Room Division Prodi Perhotelan</div>
@@ -86,7 +86,7 @@
     </button>
 </div>
                 </div>
-                <div><label class="block text-xs font-bold text-slate-700 mb-1">Konfirmasi Password</label>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">Confirm Password</label>
                     <div class="relative"><input id="reg-password-confirm" type="password" name="password_confirmation" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none pr-10">
     <button type="button" onclick="togglePwd('reg-password-confirm', this)" aria-label="Lihat password" tabindex="-1" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-emerald-700 focus:outline-none transition"><svg class="eye-open w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
         <svg class="eye-closed hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
@@ -225,7 +225,7 @@ function togglePwd(inputId, btn) {
             ? 'bg-rose-500/25 text-rose-200 border-rose-400/40'
             : 'bg-emerald-400/25 text-emerald-200 border-emerald-400/40';
         const iconChar = kind === 'error' ? '!' : '✓';
-        const titleText = kind === 'error' ? 'Perhatian' : 'Berhasil';
+        const titleText = kind === 'error' ? 'Warning' : 'Success';
 
         item.innerHTML =
             '<div class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ' + iconBg + '">' + iconChar + '</div>' +
@@ -233,7 +233,7 @@ function togglePwd(inputId, btn) {
                 '<div class="text-[11px] font-extrabold uppercase tracking-wider opacity-80">' + titleText + '</div>' +
                 '<div class="text-xs font-semibold leading-snug mt-0.5 break-words">' + cleanMsg + '</div>' +
             '</div>' +
-            '<button type="button" aria-label="Tutup" class="text-xs opacity-65 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>' +
+            '<button type="button" aria-label="Close" class="text-xs opacity-65 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>' +
             '<div class="hms-stack-progress"></div>';
 
         stack.appendChild(item);

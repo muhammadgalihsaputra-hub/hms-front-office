@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link rel="icon" type="image/png" href="{{ asset('images/-1.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
     <meta charset="UTF-8">
     
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -322,7 +322,7 @@
 <body class="bg-slate-50 text-slate-800 antialiased">
 <!-- PMS Global Loading Screen -->
 <div id="pms-loader" style="position:fixed;inset:0;z-index:99999;background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.45s ease,visibility 0.45s ease;">
-    <img src="/images/-1.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
+    <img src="/images/logo-hms.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
     <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
         <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
         <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Room Division Prodi Perhotelan</div>
@@ -367,13 +367,13 @@
 
 {{-- FLOATING DELETE CONFIRMATION MODAL --}}
 <div id="delete-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"><div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200"><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg font-bold"></div>
-            <div><h3 class="font-extrabold text-slate-900 text-base">Konfirmasi Hapus Data</h3>
+            <div><h3 class="font-extrabold text-slate-900 text-base">Confirm Delete Data</h3>
                 <p class="text-xs text-slate-500">Tindakan ini tidak dapat dibatalkan</p>
             </div>
         </div>
         <p id="delete-modal-text" class="text-sm text-slate-600 mb-5">Apakah Anda yakin ingin menghapus data ini?</p>
-        <div class="flex justify-end gap-2.5"><button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Batal</button>
-            <button type="button" id="delete-modal-confirm" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-sm">Ya, Hapus</button>
+        <div class="flex justify-end gap-2.5"><button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Cancel</button>
+            <button type="button" id="delete-modal-confirm" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-sm">Yes, Delete</button>
         </div>
     </div>
 </div>
@@ -397,7 +397,7 @@
             <div><label class="block text-xs font-bold text-slate-600 mb-1">Batas Minimum Stok (Alert)</label>
                 <input type="number" min="0" id="edit-item-min" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
             </div>
-            <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('edit-item-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Batal</button>
+            <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('edit-item-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Cancel</button>
                 <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800">Simpan Perubahan</button>
             </div>
         </form>
@@ -428,8 +428,8 @@
             <div><label class="block text-xs font-bold text-slate-600 mb-1">Catatan</label>
                 <textarea id="edit-task-notes" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
             </div>
-            <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('edit-task-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800">Simpan</button>
+            <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('edit-task-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Cancel</button>
+                <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800">Save</button>
             </div>
         </form>
     </div>
@@ -472,8 +472,8 @@
                     </select>
                 </div>
             </div>
-            <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('edit-report-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800">Simpan</button>
+            <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal('edit-report-modal')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Cancel</button>
+                <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800">Save</button>
             </div>
         </form>
     </div>
@@ -572,7 +572,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
-                    <div class="sidebar-group-items mt-1.5 space-y-1"><a href="{{ route('dashboard') }}" title="Kembali ke Dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-bold transition text-left text-amber-200 bg-emerald-950/50 border border-emerald-700/70 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">← Kembali ke Dashboard</span></a>@if(in_array(auth()->user()->role, ['admin', 'master']))
+                    <div class="sidebar-group-items mt-1.5 space-y-1"><a href="{{ route('dashboard') }}" title="Back to Dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-bold transition text-left text-amber-200 bg-emerald-950/50 border border-emerald-700/70 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">← Back to Dashboard</span></a>@if(in_array(auth()->user()->role, ['admin', 'master']))
                         <a href="{{ route('fo.index') }}" title="Kembali ke Front Office" class="nav-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-bold transition text-left text-emerald-100 bg-emerald-950/40 border border-emerald-800/70 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">← Front Office</span></a>
                         @endif<button type="button" onclick="switchHkTab('room-status')" data-hktab="room-status" title="Room Status Board" class="hk-nav-btn nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold transition text-left bg-emerald-700 text-white shadow-sm"><span class="sidebar-label flex-1 truncate">Room Status Board</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">{{ $stats['vacant_dirty'] + $stats['occupied_dirty'] }} Dirty</span></button>
                     </div>
@@ -605,7 +605,7 @@
             <form action="{{ route('logout', [], false) }}" method="POST" data-no-ajax="true">
                 @csrf
                 <button type="submit" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 hover:bg-rose-500/30 transition flex items-center justify-center gap-1.5"><span></span>
-                    <span class="reset-btn-text">Keluar (Logout)</span>
+                    <span class="reset-btn-text">Logout</span>
                 </button>
             </form>
         </div>
@@ -821,7 +821,7 @@
                                         </td>
                                         <td class="py-3 px-2 text-right whitespace-nowrap space-x-1">
                                             <button type="button" onclick='openEditItem(@json($item))' class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">Edit</button>
-                                            @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/items/{{ $item->id }}', 'Hapus amenity {{ $item->name }}?')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button> @endif
+                                            @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/items/{{ $item->id }}', 'Hapus amenity {{ $item->name }}?')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Delete</button> @endif
                                         </td>
                                     </tr>
                                 @endforeach
@@ -902,7 +902,7 @@
                                         </td>
                                         <td class="py-3 px-2 text-right whitespace-nowrap space-x-1">
                                             <button type="button" onclick='openEditItem(@json($item))' class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">Edit</button>
-                                            @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/items/{{ $item->id }}', 'Hapus linen {{ $item->name }}?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Hapus</button> @endif
+                                            @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/items/{{ $item->id }}', 'Hapus linen {{ $item->name }}?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold hover:bg-rose-200">Delete</button> @endif
                                         </td>
                                     </tr>
                                 @endforeach
@@ -924,7 +924,7 @@
                                 <th class="py-2 px-2">Aktivitas</th>
                                 <th class="py-2 px-2">Jumlah</th>
                                 <th class="py-2 px-2">Room / Petugas</th>
-                                <th class="py-2 px-2 text-right">Hapus</th>
+                                <th class="py-2 px-2 text-right">Delete</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -936,7 +936,7 @@
                                     <td class="py-2 px-2 font-extrabold">{{ $log->qty }} {{ $log->item->unit ?? '' }}</td>
                                     <td class="py-2 px-2 text-slate-600">{{ $log->room_number ? "Room {$log->room_number} • " : '' }}{{ $log->actor_name }}</td>
                                     <td class="py-2 px-2 text-right">
-                                        @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/stock-logs/{{ $log->id }}', 'Hapus baris riwayat stok ini?')" class="text-rose-600 hover:underline font-bold">Hapus</button> @endif
+                                        @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/stock-logs/{{ $log->id }}', 'Hapus baris riwayat stok ini?')" class="text-rose-600 hover:underline font-bold">Delete</button> @endif
                                     </td>
                                 </tr>
                             @endforeach
@@ -1052,7 +1052,7 @@
                                     <td class="py-2.5 px-2 text-slate-600">{{ $task->amenities_used ?: '-' }} {{ $task->notes ? "({$task->notes})" : '' }}</td>
                                     <td class="py-2.5 px-2 text-right whitespace-nowrap space-x-1">
                                         <button type="button" onclick='openEditTask(@json($task))' class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Edit</button>
-                                        @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/tasks/{{ $task->id }}', 'Hapus log pembersihan ini?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Hapus</button> @endif
+                                        @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/tasks/{{ $task->id }}', 'Hapus log pembersihan ini?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Delete</button> @endif
                                     </td>
                                 </tr>
                             @endforeach
@@ -1098,7 +1098,7 @@
                                     </td>
                                     <td class="py-2.5 px-2 text-right whitespace-nowrap space-x-1">
                                         <button type="button" onclick='openEditReport(@json($rep))' class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Edit</button>
-                                        @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/reports/{{ $rep->id }}', 'Hapus laporan {{ $rep->title }}?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Hapus</button> @endif
+                                        @if(in_array(auth()->user()->role, ['admin', 'master'])) <button type="button" onclick="confirmDelete('/hk/reports/{{ $rep->id }}', 'Hapus laporan {{ $rep->title }}?')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Delete</button> @endif
                                     </td>
                                 </tr>
                             @endforeach
@@ -1532,7 +1532,7 @@ window.addEventListener('hashchange', syncHkFromHash);
             ? 'bg-rose-500/25 text-rose-200 border-rose-400/40'
             : 'bg-emerald-400/25 text-emerald-200 border-emerald-400/40';
         const iconChar = kind === 'error' ? '!' : '✓';
-        const titleText = kind === 'error' ? 'Perhatian' : 'Berhasil';
+        const titleText = kind === 'error' ? 'Warning' : 'Success';
 
         item.innerHTML =
             '<div class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ' + iconBg + '">' + iconChar + '</div>' +
@@ -1540,7 +1540,7 @@ window.addEventListener('hashchange', syncHkFromHash);
                 '<div class="text-[11px] font-extrabold uppercase tracking-wider opacity-80">' + titleText + '</div>' +
                 '<div class="text-xs font-semibold leading-snug mt-0.5 break-words">' + cleanMsg + '</div>' +
             '</div>' +
-            '<button type="button" aria-label="Tutup" class="text-xs opacity-65 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>' +
+            '<button type="button" aria-label="Close" class="text-xs opacity-65 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>' +
             '<div class="hms-stack-progress"></div>';
 
         stack.appendChild(item);

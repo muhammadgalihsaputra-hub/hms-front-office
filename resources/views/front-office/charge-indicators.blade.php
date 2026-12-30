@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link rel="icon" type="image/png" href="{{ asset('images/-1.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/-1.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo-hms.png') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Master Indikator Charge Tamu — PMS — Room Division Prodi Perhotelan</title>
@@ -156,7 +156,7 @@ function smoothGoBack(fallbackUrl) {
             <form action="{{ route('logout', [], false) }}" method="POST" data-no-ajax="true">
                 @csrf
                 <button type="submit" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 hover:bg-rose-500/30 transition flex items-center justify-center gap-1.5"><span></span>
-                    <span class="reset-btn-text">Keluar (Logout)</span>
+                    <span class="reset-btn-text">Logout</span>
                 </button>
             </form>
         </div>
@@ -164,7 +164,7 @@ function smoothGoBack(fallbackUrl) {
 <div class="flex-1 flex flex-col min-w-0 pb-16 lg:pb-0"><header class="bg-white border-b border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-20 shadow-2xs">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0"><button type="button" onclick="window.handleSidebarToggle()" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-emerald-50 transition shrink-0" title="Menu Navigasi">☰</button>
             <button type="button" onclick="smoothGoBack('{{ route('fo.index') }}#dashboard')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 hover:border-emerald-300 text-xs font-bold transition shrink-0"><span>←</span>
-                <span>Kembali</span>
+                <span>Back</span>
             </button>
             <div class="min-w-0"><h1 class="text-sm sm:text-base md:text-lg font-extrabold text-slate-900 truncate">Master Indikator Charge</h1>
                 <p class="text-[11px] text-slate-500 hidden sm:block truncate">FO Cashier • Daftar Tarif Layanan & Extra Charge</p>
@@ -208,7 +208,7 @@ function smoothGoBack(fallbackUrl) {
                 </select>
                 <input type="number" name="default_amount" required min="0" placeholder="Tarif default (Rp)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
                 <input type="text" name="description" placeholder="Keterangan ketentuan" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
-                <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs transition">Simpan Indikator
+                <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs transition">Save Indicator
                 </button>
             </form>
         </div>
@@ -234,17 +234,17 @@ function smoothGoBack(fallbackUrl) {
                                     <td class="p-2.5"><input type="number" name="default_amount" value="{{ (int) $ci->default_amount }}" required class="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-extrabold w-36"></td>
                                     <td class="p-2.5"><input type="text" name="description" value="{{ $ci->description }}" class="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs w-full"></td>
                                     <td class="p-2.5 text-right whitespace-nowrap space-x-1">
-                                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs">Simpan</button>
+                                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs">Save</button>
                                 </form>
                                 <form action="{{ route('fo.charge-indicators.destroy', $ci, false) }}" method="POST" class="inline" data-no-ajax="true">
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xs">Hapus</button>
+                                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xs">Delete</button>
                                 </form>
                                     </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="p-6 text-center text-slate-400">Belum ada data indikator charge. Tambahkan indikator baru pada form di atas.</td>
+                                <td colspan="5" class="p-6 text-center text-slate-400">No charge indicators yet. Add a new indicator using the form above.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -253,12 +253,12 @@ function smoothGoBack(fallbackUrl) {
         </div>
     </main>
 <div id="hms-delete-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"><div class="bg-white w-full max-w-md rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-4"><div class="flex items-start gap-3.5"><div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shrink-0"></div>
-            <div class="space-y-1"><h3 id="hms-del-title" class="text-base font-extrabold text-slate-900">Konfirmasi Hapus Data</h3>
+            <div class="space-y-1"><h3 id="hms-del-title" class="text-base font-extrabold text-slate-900">Confirm Delete Data</h3>
                 <p id="hms-del-msg" class="text-xs text-slate-600 leading-relaxed">Data yang dipilih akan dihapus permanen. Lanjutkan?</p>
             </div>
         </div>
-        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100"><button type="button" id="hms-del-cancel" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-extrabold">Batal</button>
-            <button type="button" id="hms-del-confirm" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">Ya, Hapus</button>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100"><button type="button" id="hms-del-cancel" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-extrabold">Cancel</button>
+            <button type="button" id="hms-del-confirm" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">Yes, Delete</button>
         </div>
     </div>
 </div>
@@ -275,7 +275,7 @@ function smoothGoBack(fallbackUrl) {
             const tr = f.closest('tr');
             const inp = tr ? tr.querySelector('input[type="text"]') : null;
             const lbl = inp && inp.value ? inp.value.trim() : '';
-            document.getElementById('hms-del-title').textContent = lbl ? `Hapus "${lbl}"?` : 'Konfirmasi Hapus Data?';
+            document.getElementById('hms-del-title').textContent = lbl ? `Hapus "${lbl}"?` : 'Confirm Delete Data?';
             document.getElementById('hms-del-msg').textContent = lbl ? `Data "${lbl}" akan dihapus permanen dari sistem. Lanjutkan?` : 'Data yang dipilih akan dihapus permanen. Lanjutkan?';
             const modal = document.getElementById('hms-delete-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
@@ -291,7 +291,7 @@ function smoothGoBack(fallbackUrl) {
     </div>
     {{-- Mobile Friendly Floating Bottom Back Bar --}}
     <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-xs border-t border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 shadow-lg"><button type="button" onclick="smoothGoBack('{{ route('fo.index') }}#dashboard')" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 active:scale-[0.99] text-white font-bold text-xs shadow-xs transition"><span>←</span>
-            <span>Kembali ke Dashboard</span>
+            <span>Back to Dashboard</span>
         </button>
         <button type="button" onclick="window.handleSidebarToggle()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs">☰ Menu
         </button>
@@ -491,7 +491,7 @@ function smoothGoBack(fallbackUrl) {
             ? 'bg-rose-500/25 text-rose-200 border-rose-400/40'
             : 'bg-emerald-400/25 text-emerald-200 border-emerald-400/40';
         const iconChar = kind === 'error' ? '!' : '✓';
-        const titleText = kind === 'error' ? 'Perhatian' : 'Berhasil';
+        const titleText = kind === 'error' ? 'Warning' : 'Success';
 
         item.innerHTML =
             '<div class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ' + iconBg + '">' + iconChar + '</div>' +
@@ -499,7 +499,7 @@ function smoothGoBack(fallbackUrl) {
                 '<div class="text-[11px] font-extrabold uppercase tracking-wider opacity-80">' + titleText + '</div>' +
                 '<div class="text-xs font-semibold leading-snug mt-0.5 break-words">' + cleanMsg + '</div>' +
             '</div>' +
-            '<button type="button" aria-label="Tutup" class="text-xs opacity-65 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>' +
+            '<button type="button" aria-label="Close" class="text-xs opacity-65 hover:opacity-100 font-bold px-1 cursor-pointer">✕</button>' +
             '<div class="hms-stack-progress"></div>';
 
         stack.appendChild(item);
