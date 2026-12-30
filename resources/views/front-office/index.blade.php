@@ -719,7 +719,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                         </div>
                                         <div class="text-xs text-emerald-200 font-semibold mt-1">{{ $act->course_name }}</div>
                                         <div class="text-[11px] text-slate-300 mt-0.5">@if($act->study_program) {{ $act->study_program }} &bull; @endif
-                                            @if($act->class_group) Kelas {{ $act->class_group }} &bull; @endif
+                                            @if($act->class_group) Class {{ $act->class_group }} &bull; @endif
                                             Check-In: <strong class="text-white">{{ $act->checked_in_at?->format('H:i') }}</strong>
                                         </div>
                                         <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/70 border border-emerald-600/50 text-[11px] font-mono font-bold text-amber-300 live-stopwatch"
@@ -937,7 +937,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                                                 </td>
                                                 <td class="p-2.5">
                                                     <div class="font-bold text-slate-800">{{ $att->course_name }}</div>
-                                                    <div class="text-[10px] text-slate-500">@if($att->class_group) Kelas {{ $att->class_group }} @endif
+                                                    <div class="text-[10px] text-slate-500">@if($att->class_group) Class {{ $att->class_group }} @endif
                                                         @if($att->semester) &bull; {{ $att->semester }} @endif
                                                     </div>
                                                     @if($att->notes)

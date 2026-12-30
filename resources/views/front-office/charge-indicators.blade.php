@@ -275,7 +275,7 @@ function smoothGoBack(fallbackUrl) {
             const tr = f.closest('tr');
             const inp = tr ? tr.querySelector('input[type="text"]') : null;
             const lbl = inp && inp.value ? inp.value.trim() : '';
-            document.getElementById('hms-del-title').textContent = lbl ? `Hapus "${lbl}"?` : 'Confirm Delete Data?';
+            document.getElementById('hms-del-title').textContent = lbl ? `Delete "${lbl}"?` : 'Confirm Delete Data?';
             document.getElementById('hms-del-msg').textContent = lbl ? `Data "${lbl}" akan dihapus permanen dari sistem. Lanjutkan?` : 'Data yang dipilih akan dihapus permanen. Lanjutkan?';
             const modal = document.getElementById('hms-delete-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
