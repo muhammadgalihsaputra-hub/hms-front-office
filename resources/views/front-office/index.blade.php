@@ -426,6 +426,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
                     <div class="sidebar-group-items mt-1.5 space-y-1 {{ in_array(auth()->user()->role, ['admin', 'master']) ? '' : 'hidden' }}"><button type="button" onclick="switchTab('room-rack')" data-tab="room-rack" title="Room Available" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Room Available</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $stats['vacant_clean'] }}/{{ $stats['total_rooms'] }}</span></button>
                         <button type="button" onclick="switchTab('reservation')" data-tab="reservation" title="Reservation" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Reservation</span></button>
                         <button type="button" onclick="switchTab('inhouse')" data-tab="inhouse" title="In-House" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">In-House</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $reservations->count() }}</span></button>
+                        <button type="button" onclick="switchTab('guest-list')" data-tab="guest-list" title="Guest List" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition text-left text-emerald-100 hover:bg-emerald-800"><span class="sidebar-label flex-1 truncate">Guest List</span><span class="sidebar-badge ml-auto shrink-0 text-[11px] bg-emerald-950/70 text-emerald-200 px-2 py-0.5 rounded-full">{{ $guests->count() }}</span></button>
                     </div>
                 </div>
 
@@ -1853,7 +1854,61 @@ function selectResSource(btn, key) {
                 </div>
             </section>
 
-        </main>
+        
+            {{-- TAB: GUEST LIST --}}
+            <div id="tab-guest-list" class="tab-panel hidden space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="p-4 md:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div>
+                            <h2 class="text-base md:text-lg font-extrabold text-slate-900">Guest List</h2>
+                            <p class="text-xs text-slate-500">Database tamu yang pernah melakukan reservasi / menginap</p>
+                        </div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Total: {{ $guests->count() }} Tamu
+                        </span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold border-b border-slate-200">
+                                    <th class="px-4 py-3">No</th>
+                                    <th class="px-4 py-3">Full Name</th>
+                                    <th class="px-4 py-3">ID / Passport</th>
+                                    <th class="px-4 py-3">Phone</th>
+                                    <th class="px-4 py-3">Email</th>
+                                    <th class="px-4 py-3">Special Requests</th>
+                                    <th class="px-4 py-3 text-center">Total Stays</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                @forelse($guests as $i => $guest)
+                                    <tr class="hover:bg-slate-50/80 transition">
+                                        <td class="px-4 py-3 text-slate-500 font-semibold">{{ $i + 1 }}</td>
+                                        <td class="px-4 py-3 font-bold text-slate-900">{{ $guest->full_name }}</td>
+                                        <td class="px-4 py-3 text-slate-600">{{ $guest->id_number ?: '-' }}</td>
+                                        <td class="px-4 py-3 text-slate-600">{{ $guest->phone ?: '-' }}</td>
+                                        <td class="px-4 py-3 text-slate-600">{{ $guest->email ?: '-' }}</td>
+                                        <td class="px-4 py-3 text-slate-600">{{ $guest->preferences ?: '-' }}</td>
+                                        <td class="px-4 py-3 text-center">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                {{ $guest->reservations_count }}x
+                                            </span>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="7" class="px-4 py-8 text-center text-slate-400">
+                                            Belum ada data tamu di database.
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+</main>
     </div>
 </div>
 
