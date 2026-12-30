@@ -132,49 +132,7 @@
 </style>
 </head>
 <body class="min-h-screen bg-[#070b14] text-white flex flex-col font-sans antialiased">
-<!-- PMS Global Loading Screen -->
-<div id="pms-loader" style="position:fixed;inset:0;z-index:99999;background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.45s ease,visibility 0.45s ease;">
-    <img src="/images/logo-hms.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
-    <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
-        <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
-        <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Room Division Prodi Perhotelan</div>
-    </div>
-    <div style="width:120px;height:3px;background:rgba(255,255,255,0.12);border-radius:9999px;overflow:hidden;margin-top:4px;">
-        <div style="width:45%;height:100%;background:#10b981;border-radius:9999px;animation:pmsBar 1.1s ease-in-out infinite;"></div>
-    </div>
-</div>
-<style>
-    @keyframes pmsPulse {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.07); opacity: 0.85; }
-    }
-    @keyframes pmsBar {
-        0% { transform: translateX(-100%); }
-        100% { transform: translateX(300%); }
-    }
-</style>
-<script>
-    window.addEventListener('load', function () {
-        var el = document.getElementById('pms-loader');
-        if (el) {
-            setTimeout(function () {
-                el.style.opacity = '0';
-                el.style.visibility = 'hidden';
-                setTimeout(function () { el.remove(); }, 500);
-            }, 250);
-        }
-    });
-    // Cadangan jika load event lambat
-    setTimeout(function () {
-        var el = document.getElementById('pms-loader');
-        if (el) {
-            el.style.opacity = '0';
-            el.style.visibility = 'hidden';
-        }
-    }, 2500);
-</script>
-
-    {{-- NAVBAR ATAS: Kiri (Logo + Judul), Kanan (User + Keluar) --}}
+{{-- NAVBAR ATAS: Kiri (Logo + Judul), Kanan (User + Keluar) --}}
     <header class="w-full bg-[#064e3b] border-b border-emerald-900/60 shadow-md">
         <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
             {{-- Kiri --}}

@@ -132,49 +132,7 @@
 </style>
 </head>
 <body class="min-h-screen bg-slate-950 flex items-center justify-center p-4">
-<!-- PMS Global Loading Screen -->
-<div id="pms-loader" style="position:fixed;inset:0;z-index:99999;background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.45s ease,visibility 0.45s ease;">
-    <img src="/images/logo-hms.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
-    <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
-        <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
-        <div style="font-size:12px;font-weight:700;color:#6ee7b7;margin-top:2px;">Property Management System</div>
-        <div style="font-size:10px;font-weight:500;color:#a7f3d0;margin-top:1px;">Room Division Prodi Perhotelan</div>
-    </div>
-    <div style="width:120px;height:3px;background:rgba(255,255,255,0.12);border-radius:9999px;overflow:hidden;margin-top:4px;">
-        <div style="width:45%;height:100%;background:#10b981;border-radius:9999px;animation:pmsBar 1.1s ease-in-out infinite;"></div>
-    </div>
-</div>
-<style>
-    @keyframes pmsPulse {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.07); opacity: 0.85; }
-    }
-    @keyframes pmsBar {
-        0% { transform: translateX(-100%); }
-        100% { transform: translateX(300%); }
-    }
-</style>
-<script>
-    window.addEventListener('load', function () {
-        var el = document.getElementById('pms-loader');
-        if (el) {
-            setTimeout(function () {
-                el.style.opacity = '0';
-                el.style.visibility = 'hidden';
-                setTimeout(function () { el.remove(); }, 500);
-            }, 250);
-        }
-    });
-    // Cadangan jika load event lambat
-    setTimeout(function () {
-        var el = document.getElementById('pms-loader');
-        if (el) {
-            el.style.opacity = '0';
-            el.style.visibility = 'hidden';
-        }
-    }, 2500);
-</script>
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-800/40">
+<div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-800/40">
         <div class="bg-slate-900 text-center px-6 py-7">
             <img src="/images/logo-hms.png" alt="Logo Poljan" class="w-20 h-20 mx-auto mb-3 object-contain drop-shadow-md">
 <h1 class="text-2xl font-black tracking-wide text-white">PMS</h1>

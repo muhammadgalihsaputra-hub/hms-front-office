@@ -344,55 +344,6 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
 </script>
 </head>
 <body class="bg-stone-100 text-slate-800 antialiased">
-<!-- PMS Global Loading Screen -->
-<div id="pms-loader" style="position:fixed;inset:0;z-index:99999;background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 0.45s ease,visibility 0.45s ease;">
-    <img src="/images/logo-hms.png" alt="Logo Poljan" style="width:76px;height:76px;object-fit:contain;animation:pmsPulse 1.6s ease-in-out infinite;">
-    <div style="text-align:center;font-family:ui-sans-serif,system-ui,sans-serif;">
-        <div style="font-size:18px;font-weight:800;letter-spacing:0.08em;color:#ffffff;">PMS</div>
-        <div style="font-size:11px;font-weight:500;color:#6ee7b7;margin-top:2px;">Room Division Prodi Perhotelan</div>
-    </div>
-    <div style="width:120px;height:3px;background:rgba(255,255,255,0.12);border-radius:9999px;overflow:hidden;margin-top:4px;">
-        <div style="width:45%;height:100%;background:#10b981;border-radius:9999px;animation:pmsBar 1.1s ease-in-out infinite;"></div>
-    </div>
-</div>
-<style>
-    @keyframes pmsPulse {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.07); opacity: 0.85; }
-    }
-    @keyframes pmsBar {
-        0% { transform: translateX(-100%); }
-        100% { transform: translateX(300%); }
-    }
-</style>
-<script>
-    window.addEventListener('load', function () {
-        var el = document.getElementById('pms-loader');
-        if (el) {
-            setTimeout(function () {
-                el.style.opacity = '0';
-                el.style.visibility = 'hidden';
-                setTimeout(function () { el.remove(); }, 500);
-            }, 250);
-        }
-    });
-    // Cadangan jika load event lambat
-    setTimeout(function () {
-        var el = document.getElementById('pms-loader');
-        if (el) {
-            el.style.opacity = '0';
-            el.style.visibility = 'hidden';
-        }
-    }, 2500);
-</script>
-
-{{-- FLOATING EMBLEM LOADING SCREEN (TANPA KOTAK FRAME) --}}
-<div id="hms-global-loader" class="hidden fixed inset-0 z-[100] flex flex-col items-center justify-center text-center bg-slate-950/60 backdrop-blur-xs transition-opacity duration-200">@if(true)
-        <img src="{{ asset('images/logo-hms.png') }}" alt="HMS Logo" style="display:block;margin:0 auto;transform-origin:center center;" class="mx-auto block w-32 h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 object-contain hms-logo-pulse">
-    @endif
-    <div id="hms-loader-title" class="mt-3 w-full text-center text-xs font-extrabold tracking-wider uppercase text-amber-300 drop-shadow">Memuat Sistem HMS...</div>
-</div>
-
 <div id="mobileOverlay" onclick="window.handleSidebarToggle()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
 
 <div class="min-h-screen flex">{{-- SIDEBAR NAVIGASI --}}
@@ -2619,7 +2570,7 @@ document.addEventListener('submit', async function(e) {
 
 document.addEventListener('DOMContentLoaded', () => {
     updateRatePreview();
-    setTimeout(() => toggleHmsLoader(false), 350);
+    
 });
 function setLecturerPreset(totalMins) {
     const h = Math.floor(totalMins / 60);
