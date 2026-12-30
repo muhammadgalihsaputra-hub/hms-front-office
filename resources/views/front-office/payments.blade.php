@@ -66,7 +66,7 @@ function smoothGoBack(fallbackUrl) {
                 <button type="button" onclick="window.handleSidebarToggle()" class="lg:hidden text-emerald-200 hover:text-white p-1">✕</button>
             </div>
 
-            <div class="px-3 pt-2.5 pb-1 flex items-center justify-between"><span class="sidebar-label text-[10px] font-bold uppercase tracking-widest text-emerald-300/60">Navigasi Terpadu</span>
+            <div class="px-3 pt-2.5 pb-1 flex items-center justify-between"><span class="sidebar-label text-[10px] font-bold uppercase tracking-widest text-emerald-300/60">Integrated Navigation</span>
                 <button type="button" onclick="window.toggleDesktopSidebarMini()" title="Perkecil / Perlebar Sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-950/60 text-emerald-200 hover:bg-emerald-700 hover:text-white transition mx-auto lg:mx-0"><svg id="sidebar-collapse-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
                     </svg>
@@ -75,7 +75,7 @@ function smoothGoBack(fallbackUrl) {
 
             <nav class="p-3 pt-1 space-y-2 text-sm">
                 {{-- 1. RECAP & ACADEMIC --}}
-                <div class="sidebar-group" data-group="rekap-akademik"><button type="button" onclick="toggleSidebarGroup('rekap-akademik', this)" title="Rekapitulasi & Akademik" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Rekapitulasi & Akademik</span>
+                <div class="sidebar-group" data-group="rekap-akademik"><button type="button" onclick="toggleSidebarGroup('rekap-akademik', this)" title="Recap & Academics" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Recap & Academics</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -87,7 +87,7 @@ function smoothGoBack(fallbackUrl) {
                 </div>
 
                 {{-- 2. FRONT OFFICE OPERATIONS --}}
-                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="Operasional Front Office" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Front Office</span>
+                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-fo"><button type="button" onclick="toggleSidebarGroup('modul-fo', this)" title="Front Office Operations" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Front Office Operations</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -117,7 +117,7 @@ function smoothGoBack(fallbackUrl) {
                 </div>
 
                 {{-- 4. HOUSEKEEPING OPERATIONS --}}
-                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-hk"><button type="button" onclick="toggleSidebarGroup('modul-hk', this)" title="Operasional Housekeeping" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Operasional Housekeeping</span>
+                <div class="sidebar-group pt-1.5 border-t border-emerald-800/70" data-group="modul-hk"><button type="button" onclick="toggleSidebarGroup('modul-hk', this)" title="Housekeeping Operations" class="sidebar-group-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 bg-emerald-950/40 border border-emerald-800/80 hover:bg-emerald-800/70 transition"><span class="sidebar-label truncate">Housekeeping Operations</span>
                         <span class="sidebar-mini-icon hidden text-sm mx-auto"></span>
                         <svg class="sidebar-chevron w-3.5 h-3.5 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -213,7 +213,7 @@ function smoothGoBack(fallbackUrl) {
                                 </div>
                                 <div class="text-sm font-extrabold text-slate-900 mt-1.5">{{ $r->guest->full_name }}</div>
                                 <div class="text-[11px] text-slate-500">{{ $r->booking_code }} &bull; {{ strtoupper($r->status) }}</div>
-                                <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs"><span class="text-slate-500 font-semibold">Sisa Tagihan:</span>
+                                <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs"><span class="text-slate-500 font-semibold">Balance Due:</span>
                                     <span class="font-extrabold {{ $bal > 0 ? 'text-rose-600' : 'text-emerald-700' }}">
                                         Rp {{ number_format($bal, 0, ',', '.') }}
                                     </span>
@@ -256,7 +256,7 @@ function smoothGoBack(fallbackUrl) {
                                         </button>
                                     </form>
                                 @elseif($sisaTagihan > 0)
-                                    <button type="button" disabled title="Lunasi seluruh sisa tagihan terlebih dahulu untuk membuka tombol Check-Out" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-rose-500/40 text-rose-300 text-xs font-extrabold cursor-not-allowed opacity-85">Check-Out Terkunci (Sisa Rp {{ number_format($sisaTagihan, 0, ',', '.') }})
+                                    <button type="button" disabled title="Settle the full remaining balance first to unlock the Check-Out button" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-rose-500/40 text-rose-300 text-xs font-extrabold cursor-not-allowed opacity-85">Check-Out Locked (Balance Rp {{ number_format($sisaTagihan, 0, ',', '.') }})
                                     </button>
                                 @else
                                     <form action="{{ route('fo.reservations.checkout', $selectedReservation, false) }}" method="POST">
@@ -339,7 +339,7 @@ function smoothGoBack(fallbackUrl) {
                             </div>
 
                             {{-- Kotak Kalkulator Kembalian / Sisa Tagihan --}}
-                            <div id="pay-change-box" class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold flex items-center justify-between text-slate-700"><span>Sisa Tagihan Saat Ini:</span>
+                            <div id="pay-change-box" class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold flex items-center justify-between text-slate-700"><span>Current Balance Due:</span>
                                 <span>Rp {{ number_format($sisaTagihan, 0, ',', '.') }}</span>
                             </div>
 

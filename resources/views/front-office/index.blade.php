@@ -1882,7 +1882,7 @@ function calcFolioChange(inp, overrideVal = null) {
     } else {
         const sisa = Math.max(0, balance - val);
         preview.className = 'folio-change-preview p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-extrabold flex items-center justify-between text-amber-950';
-        preview.innerHTML = '<span>Sisa Tagihan Belum Lunas:</span><span>Rp ' + formatRibuanTitik(sisa) + '</span>';
+        preview.innerHTML = '<span>Unpaid Balance:</span><span>Rp ' + formatRibuanTitik(sisa) + '</span>';
     }
 }
 
