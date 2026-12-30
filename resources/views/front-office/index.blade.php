@@ -1406,8 +1406,8 @@ function selectResSource(btn, key) {
                             </div>
                         </div>
 
-                        <div class="pt-3 border-t border-slate-100">
-                            <button type="submit" name="action_type" value="reserve" class="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-sm transition cursor-pointer">
+                        <div class="pt-3 border-t border-slate-100 flex justify-center">
+                            <button type="submit" name="action_type" value="reserve" class="px-8 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-sm transition cursor-pointer">
                                 Save as Reservation (Booking)
                             </button>
                         </div>
