@@ -1044,15 +1044,6 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             <option value="king">King Bed</option>
             <option value="twin">Twin Bed</option>
         </select>
-
-        <select id="rack-per-page" onchange="filterRoomRack(1)"
-                class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 focus:bg-white focus:border-emerald-600 focus:outline-none">
-            <option value="10">10 / page</option>
-            <option value="15" selected>15 / page</option>
-            <option value="20">20 / page</option>
-            <option value="999">All</option>
-        </select>
-
         <span id="rack-count-info" class="text-[11px] font-bold text-slate-500 ml-auto px-2"></span>
     </div>
 
@@ -1163,7 +1154,7 @@ if (new URLSearchParams(window.location.search).get('tab') === 'master-data' || 
             const q = (document.getElementById('rack-search')?.value || '').trim().toLowerCase();
             const floor = document.getElementById('rack-floor')?.value || '';
             const bed = document.getElementById('rack-bed')?.value || '';
-            const perPage = parseInt(document.getElementById('rack-per-page')?.value || '15', 10);
+            const perPage = 15;
 
             const cards = Array.from(document.querySelectorAll('#rack-grid .rack-card'));
             const matched = cards.filter(card => {

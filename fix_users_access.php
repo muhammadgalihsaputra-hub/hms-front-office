@@ -1,0 +1,1 @@
+php fix_users_access.php && rm -f fix_users_access.php && php artisan route:clear && php artisan view:clear && git add . && git commit -m "fix(auth): allow dosen/FO roles to access Master Data & Accounts" && git push origin main
